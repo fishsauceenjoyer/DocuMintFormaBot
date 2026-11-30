@@ -1,6 +1,6 @@
 {
   "project_name": "DocuMintFormaBot",
-  "generated_at": "2026-11-30T09:32:28.422909+00:00",
+  "generated_at": "2026-11-30T09:33:19.297206+00:00",
   "files": [
     {
       "path": ".clineignore",
@@ -20,7 +20,7 @@
     {
       "path": ".gitignore",
       "is_python": false,
-      "size_bytes": 530
+      "size_bytes": 549
     },
     {
       "path": ".pre-commit-config.yaml",

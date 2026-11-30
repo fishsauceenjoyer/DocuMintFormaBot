@@ -42,3 +42,4 @@ allure-report/
 htmlcov/
 .pytest_cache/
 .coverage
+_check_secrets.py
