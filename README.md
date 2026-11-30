@@ -579,6 +579,45 @@ On Windows, VS Code may store your token in **Windows Credential Manager**:
 
 ---
 
+## Repository Map
+
+The repository includes an automatically generated **Repository Map** in `.project-map/`,
+designed to give external LLM agents a compact, up-to-date overview of the codebase
+without reading every source file.
+
+### Generated files
+
+| File | Contents |
+|------|----------|
+| `.project-map/PROJECT_TREE.md` | Hierarchical directory tree with short purpose notes for key components. |
+| `.project-map/PROJECT_SYMBOLS.md` | Per-module listing of classes, functions, methods, signatures and docstrings. |
+| `.project-map/project_map.json` | Machine-readable JSON with `project_name`, `generated_at`, `files`, `symbols`, `imports`, `relationships`. |
+
+### Manual regeneration
+
+```bash
+uv run python scripts/generate_project_map.py
+```
+
+### Automatic updates (Pre-Commit)
+
+A Git pre-commit hook (`.git/hooks/pre-commit`) runs the generator before every
+commit and stages the three map files so they are included in the same commit.
+If the generator fails with a critical error, the commit is blocked.
+
+### Extending to new languages
+
+The generator (`scripts/generate_project_map.py`) uses an extensible parser
+registry. Add a new language by subclassing `BaseParser`, implementing
+`can_parse()` and `parse()`, and registering the instance in the `PARSERS` list.
+
+### Using the map with LLM agents
+
+Feed `PROJECT_SYMBOLS.md` or `project_map.json` to an external LLM as context
+when asking it to navigate, refactor, or extend the codebase. The map is
+regenerated on every commit, so it always reflects the current state of the
+repository.
+
 ## TODO / Roadmap
 
 - [ ] **LLM-Driven QA Automation**: integrate custom prompt roles (`prompts/`) into the CI pipeline to auto-generate tests, review diffs, and validate `business_config.py` changes against requirements
