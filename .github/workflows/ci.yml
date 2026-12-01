@@ -1,10 +1,11 @@
+
 name: 🤖 AI-Driven Quality Gates (CI/CD)
 
 on:
   push:
-    branches: [ "main", "master", "develop" ]
+    branches: ["main", "master", "develop"]
   pull_request:
-    branches: [ "main", "master", "develop" ]
+    branches: ["main", "master", "develop"]
 
 permissions:
   contents: write
@@ -23,7 +24,7 @@ jobs:
         uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-          enable-cache: true # Включаем кэширование для молниеносной сборки
+          enable-cache: true
 
       - name: 📦 Синхронизация зависимостей
         run: uv sync
@@ -35,11 +36,12 @@ jobs:
           uv run mypy --explicit-package-bases --exclude '^tests/' .
 
       - name: 🕵️‍♂️ Аудит безопасности (Bandit)
-        run: uv run bandit -r handlers/ db/ utils/ data/ services/ fsm/ keyboards/ templates/ -f txt
+        run: |
+          uv run bandit -r handlers/ db/ utils/ data/ services/ fsm/ keyboards/ templates/ -f txt
 
   automated_testing:
     name: 🧪 Тестирование и Покрытие (Pytest)
-    needs: quality_and_security # Тесты запустятся только если линтеры и безопасность чисты
+    needs: quality_and_security
     runs-on: ubuntu-latest
 
     steps:
@@ -55,24 +57,50 @@ jobs:
       - name: 📦 Синхронизация зависимостей
         run: uv sync
 
-      - name: 🟢 Запуск тестов и проверка покрытия (Coverage)
+      - name: 📁 Получение истории Allure
+        uses: actions/checkout@v5
+        if: always()
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: 🟢 Запуск тестов и проверка покрытия
         run: |
-          uv run pytest -v --alluredir=allure-results --cov --cov-report=term-missing
+          uv run pytest -v \
+            --alluredir=allure-results \
+            --cov \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --junitxml=junit.xml
 
       - name: 📊 Сборка Allure отчета
-        id: allure-report
-        uses: simple-elf/allure-report-action@v1.15
         if: always()
+        uses: simple-elf/allure-report-action@v1.15
         with:
           allure_results: allure-results
+          gh_pages: gh-pages
           allure_report: allure-report
           allure_history: allure-history
 
+      - name: 📦 Сохранение результатов тестирования
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ github.run_number }}
+          path: |
+            allure-results/
+            allure-report/
+            allure-history/
+            coverage.xml
+            junit.xml
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: 🚀 Публикация отчета на GitHub Pages
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
-        if: always() && github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./allure-report
+          publish_dir: ./allure-history
           publish_branch: gh-pages
-          keep_files: true  # Сохранять историю отчетов

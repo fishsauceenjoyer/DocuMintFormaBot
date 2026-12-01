@@ -39,7 +39,9 @@ bot.db
 # Allure reports and results
 allure-results/
 allure-report/
+allure-history/
 htmlcov/
 .pytest_cache/
 .coverage
+junit.xml
 _check_secrets.py
