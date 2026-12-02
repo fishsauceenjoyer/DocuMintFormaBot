@@ -716,6 +716,13 @@ Relationships:
     - Linked to an order via *order_id*.
     - Document type references :class:`DocumentType.code`.
 
+## `debug_skip.py`
+
+| Symbol | Type | Line | Signature |
+|--------|------|------|-----------|
+
+### Docstrings
+
 ## `fsm/states.py`
 
 > FSM состояния (Finite State Machine) для управления диалогами бота.
@@ -1588,16 +1595,16 @@ _annotation_str(node: Optional[ast.AST]) -> str |
 | `build_tree` | function | 491 | build_tree(root: Path) -> str |
 | `_collect_dir_lines` | function | 535 | _collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str] |
 | `iter_source_files` | function | 573 | iter_source_files(root: Path) -> list[Path] |
-| `iter_python_files` | function | 597 | iter_python_files(root: Path) -> list[Path] |
-| `extract_symbols` | function | 602 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
-| `build_relationships` | function | 669 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
-| `write_symbols_md` | function | 724 | write_symbols_md(symbols: list[Symbol]) -> str |
-| `write_project_map_json` | function | 787 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
-| `build_map_contents` | function | 816 | build_map_contents(root: Path) -> dict[(str, str)] |
-| `write_files` | function | 861 | write_files(contents: dict[(str, str)], map_dir: Path) -> None |
-| `check_files` | function | 867 | check_files(contents: dict[(str, str)], map_dir: Path) -> list[str] |
-| `generate` | function | 885 | generate(check: bool) -> int |
-| `main` | function | 922 | main() -> None |
+| `iter_python_files` | function | 595 | iter_python_files(root: Path) -> list[Path] |
+| `extract_symbols` | function | 600 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
+| `build_relationships` | function | 667 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
+| `write_symbols_md` | function | 722 | write_symbols_md(symbols: list[Symbol]) -> str |
+| `write_project_map_json` | function | 785 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
+| `build_map_contents` | function | 814 | build_map_contents(root: Path) -> dict[(str, str)] |
+| `write_files` | function | 859 | write_files(contents: dict[(str, str)], map_dir: Path) -> None |
+| `check_files` | function | 865 | check_files(contents: dict[(str, str)], map_dir: Path) -> list[str] |
+| `generate` | function | 883 | generate(check: bool) -> int |
+| `main` | function | 920 | main() -> None |
 
 ### Docstrings
 
@@ -1668,48 +1675,48 @@ Recursively collect lines for a subdirectory.
 
 Return all files eligible for tree inclusion (not ignored, not secret, not binary).
 
-#### `iter_python_files` (function, line 597)
+#### `iter_python_files` (function, line 595)
 
 Return .py files eligible for symbol analysis.
 
-#### `extract_symbols` (function, line 602)
+#### `extract_symbols` (function, line 600)
 
 Extract symbols and import edges from all Python files.
 
 Returns ``(symbols, imports)`` where ``imports`` is a list of
 ``{"from": ..., "import": ..., "file": ...}`` dicts.
 
-#### `build_relationships` (function, line 669)
+#### `build_relationships` (function, line 667)
 
 Build module-level import relationships from resolved imports.
 
-#### `write_symbols_md` (function, line 724)
+#### `write_symbols_md` (function, line 722)
 
 Generate PROJECT_SYMBOLS.md content.
 
-#### `write_project_map_json` (function, line 787)
+#### `write_project_map_json` (function, line 785)
 
 Assemble the project_map.json structure.
 
-#### `build_map_contents` (function, line 816)
+#### `build_map_contents` (function, line 814)
 
 Build all three artefact contents in memory without writing anything.
 
 The output is deterministic: repeated calls with an unchanged repository
 produce byte-identical results.
 
-#### `write_files` (function, line 861)
+#### `write_files` (function, line 859)
 
 Write every artefact in *contents* into *map_dir*.
 
-#### `check_files` (function, line 867)
+#### `check_files` (function, line 865)
 
 Compare *contents* with the files in *map_dir* without writing anything.
 
 Returns a list of human-readable problem messages (empty when everything
 is up to date).
 
-#### `generate` (function, line 885)
+#### `generate` (function, line 883)
 
 Run the full generation pipeline.
 
@@ -1730,17 +1737,17 @@ Usage:
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `iter_files` | function | 61 | iter_files() -> list[Path] |
-| `scan_file` | function | 75 | scan_file(path: Path) -> dict[(str, list[tuple[(int, str)]])] |
-| `main` | function | 93 | main() -> None |
+| `iter_files` | function | 69 | iter_files() -> list[Path] |
+| `scan_file` | function | 87 | scan_file(path: Path) -> dict[(str, list[tuple[(int, str)]])] |
+| `main` | function | 105 | main() -> None |
 
 ### Docstrings
 
-#### `iter_files` (function, line 61)
+#### `iter_files` (function, line 69)
 
 Collect all project files eligible for scanning.
 
-#### `scan_file` (function, line 75)
+#### `scan_file` (function, line 87)
 
 Return {keyword: [(line_no, line_text), ...]} for one file.
 

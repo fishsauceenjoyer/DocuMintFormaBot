@@ -574,9 +574,7 @@ def iter_source_files(root: Path) -> list[Path]:
     """Return all files eligible for tree inclusion (not ignored, not secret, not binary)."""
     files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [
-            d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")
-        ]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         dirpath_path = Path(dirpath)
         for name in filenames:
             path = dirpath_path / name

@@ -22,6 +22,26 @@
       "size_bytes": 90
     },
     {
+      "path": ".github/pull_request_description.md",
+      "is_python": false,
+      "size_bytes": 3034
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "is_python": false,
+      "size_bytes": 1064
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "is_python": false,
+      "size_bytes": 2785
+    },
+    {
+      "path": ".github/workflows/pr_management.yml",
+      "is_python": false,
+      "size_bytes": 2618
+    },
+    {
       "path": ".gitignore",
       "is_python": false,
       "size_bytes": 549
@@ -102,6 +122,11 @@
       "size_bytes": 7515
     },
     {
+      "path": "debug_skip.py",
+      "is_python": true,
+      "size_bytes": 727
+    },
+    {
       "path": "docker-compose.yml",
       "is_python": false,
       "size_bytes": 1831
@@ -139,7 +164,7 @@
     {
       "path": "docs/PD_AUDIT.md",
       "is_python": false,
-      "size_bytes": 43317
+      "size_bytes": 12555
     },
     {
       "path": "docs/README.md",
@@ -284,12 +309,12 @@
     {
       "path": "scripts/generate_project_map.py",
       "is_python": true,
-      "size_bytes": 32256
+      "size_bytes": 32206
     },
     {
       "path": "scripts/pd_audit_search.py",
       "is_python": true,
-      "size_bytes": 4846
+      "size_bytes": 5199
     },
     {
       "path": "scripts/run_mutations.py",
@@ -1228,6 +1253,15 @@
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "OrderItem"
+    },
+    {
+      "name": "debug_skip.py",
+      "kind": "module",
+      "file": "debug_skip.py",
+      "line": 1,
+      "signature": null,
+      "docstring": null,
+      "parent": null
     },
     {
       "name": "fsm/states.py",
@@ -2223,7 +2257,7 @@
       "name": "iter_python_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 597,
+      "line": 595,
       "signature": "iter_python_files(root: Path) -> list[Path]",
       "docstring": "Return .py files eligible for symbol analysis.",
       "parent": null
@@ -2232,7 +2266,7 @@
       "name": "extract_symbols",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 602,
+      "line": 600,
       "signature": "extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])]",
       "docstring": "Extract symbols and import edges from all Python files.\n\nReturns ``(symbols, imports)`` where ``imports`` is a list of\n``{\"from\": ..., \"import\": ..., \"file\": ...}`` dicts.",
       "parent": null
@@ -2241,7 +2275,7 @@
       "name": "build_relationships",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 669,
+      "line": 667,
       "signature": "build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]]",
       "docstring": "Build module-level import relationships from resolved imports.",
       "parent": null
@@ -2250,7 +2284,7 @@
       "name": "write_symbols_md",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 724,
+      "line": 722,
       "signature": "write_symbols_md(symbols: list[Symbol]) -> str",
       "docstring": "Generate PROJECT_SYMBOLS.md content.",
       "parent": null
@@ -2259,7 +2293,7 @@
       "name": "write_project_map_json",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 787,
+      "line": 785,
       "signature": "write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)]",
       "docstring": "Assemble the project_map.json structure.",
       "parent": null
@@ -2268,7 +2302,7 @@
       "name": "build_map_contents",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 816,
+      "line": 814,
       "signature": "build_map_contents(root: Path) -> dict[(str, str)]",
       "docstring": "Build all three artefact contents in memory without writing anything.\n\nThe output is deterministic: repeated calls with an unchanged repository\nproduce byte-identical results.",
       "parent": null
@@ -2277,7 +2311,7 @@
       "name": "write_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 861,
+      "line": 859,
       "signature": "write_files(contents: dict[(str, str)], map_dir: Path) -> None",
       "docstring": "Write every artefact in *contents* into *map_dir*.",
       "parent": null
@@ -2286,7 +2320,7 @@
       "name": "check_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 867,
+      "line": 865,
       "signature": "check_files(contents: dict[(str, str)], map_dir: Path) -> list[str]",
       "docstring": "Compare *contents* with the files in *map_dir* without writing anything.\n\nReturns a list of human-readable problem messages (empty when everything\nis up to date).",
       "parent": null
@@ -2295,7 +2329,7 @@
       "name": "generate",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 885,
+      "line": 883,
       "signature": "generate(check: bool) -> int",
       "docstring": "Run the full generation pipeline.\n\nWhen ``check`` is True nothing is written; the existing artefacts are\ncompared against a fresh in-memory build and a non-zero exit code is\nreturned on any discrepancy.",
       "parent": null
@@ -2304,7 +2338,7 @@
       "name": "main",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 922,
+      "line": 920,
       "signature": "main() -> None",
       "docstring": null,
       "parent": null
@@ -2322,7 +2356,7 @@
       "name": "iter_files",
       "kind": "function",
       "file": "scripts/pd_audit_search.py",
-      "line": 61,
+      "line": 69,
       "signature": "iter_files() -> list[Path]",
       "docstring": "Collect all project files eligible for scanning.",
       "parent": null
@@ -2331,7 +2365,7 @@
       "name": "scan_file",
       "kind": "function",
       "file": "scripts/pd_audit_search.py",
-      "line": 75,
+      "line": 87,
       "signature": "scan_file(path: Path) -> dict[(str, list[tuple[(int, str)]])]",
       "docstring": "Return {keyword: [(line_no, line_text), ...]} for one file.",
       "parent": null
@@ -2340,7 +2374,7 @@
       "name": "main",
       "kind": "function",
       "file": "scripts/pd_audit_search.py",
-      "line": 93,
+      "line": 105,
       "signature": "main() -> None",
       "docstring": null,
       "parent": null
@@ -8911,6 +8945,21 @@
       "level": 0,
       "file": "db/models.py",
       "line": 20
+    },
+    {
+      "from": "pathlib",
+      "import": "Path",
+      "alias": null,
+      "level": 0,
+      "file": "debug_skip.py",
+      "line": 1
+    },
+    {
+      "from": null,
+      "import": "os",
+      "alias": null,
+      "file": "debug_skip.py",
+      "line": 2
     },
     {
       "from": "aiogram.fsm.state",
