@@ -39,7 +39,6 @@ class _FailingBot:
         )
 
 
-@pytest.mark.xfail(reason="TDD: awaiting routing validation and error propagation fix")
 def test_missing_default_routing_id_raises_value_error(monkeypatch):
     """Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization."""
     monkeypatch.setitem(os.environ, "ROUTING_DEFAULT", "-100")
@@ -59,7 +58,6 @@ def test_missing_default_routing_id_raises_value_error(monkeypatch):
         )
 
 
-@pytest.mark.xfail(reason="TDD: awaiting routing validation and error propagation fix")
 @pytest.mark.asyncio
 async def test_send_order_to_manager_propagates_forbidden_error():
     """router._safe_send must propagate TelegramForbiddenError instead of swallowing it."""
