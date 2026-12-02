@@ -2,16 +2,21 @@
 
 Contains table and relationship definitions:
     - User — bot users
-    - DocumentType — document types with prices and routing configuration
+    - DocumentType — document types with prices
     - Order — orders with delivery and payment info
     - OrderItem — individual line items within an order
+
+Alembic migrations (``migrations/versions``) are the single source of truth for
+the database schema. Every column, length and nullability here must be
+reproducible by ``alembic upgrade head``; the invariant is enforced by
+``tests/test_schema_alignment.py``.
 """
 
 import enum
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlalchemy import DateTime, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -62,8 +67,12 @@ class OrderStatus(enum.Enum):
 class User(Base):
     """Bot user model.
 
-    Stores Telegram user information: username, chat_id,
-    phone number, role, and interface language.
+    Stores Telegram user information: username, chat_id, role and
+    interface language.
+
+    Contact data (name / phone / email) is deliberately **not** stored here:
+    it is collected once per order and kept on :class:`Order` only, which keeps
+    the user table free of personal data beyond the Telegram identity.
 
     Relationships:
         - Orders are linked through Order.user_id.
@@ -72,10 +81,9 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    username: Mapped[str] = mapped_column(String(255), unique=True, nullable=True)
+    username: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     chat_id: Mapped[int] = mapped_column(Integer, nullable=True)
-    phone: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
-    role: Mapped[str] = mapped_column(String(20), default="user")
+    role: Mapped[str] = mapped_column(String(50), default="user")
     language: Mapped[str] = mapped_column(String(10), default="en")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow
@@ -91,15 +99,14 @@ class User(Base):
 class DocumentType(Base):
     """Document type / template model.
 
-    Defines the name, price and routing configuration for each
-    document category. The *code* field matches the routing keys
-    used in :mod:`data.business_config`.
+    Defines the name, price and availability for each document category.
+    The *code* field matches the routing keys used in
+    :mod:`data.business_config`.
 
     Attributes:
         code: Unique type code (e.g. ``"poster_terminator1"``).
         name_uk / name_ru / name_en: Display names.
         price: Unit price in PLN.
-        target_chat_id: Manager chat ID for this document type.
         is_active: Whether the type is available for ordering.
     """
 
@@ -109,11 +116,8 @@ class DocumentType(Base):
     code: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     name_uk: Mapped[str] = mapped_column(String(255), nullable=False)
     name_ru: Mapped[str] = mapped_column(String(255), nullable=False)
-    name_en: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    name_en: Mapped[str] = mapped_column(String(255), nullable=False)
     price: Mapped[int] = mapped_column(Integer, default=0)
-    description_uk: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    description_ru: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    target_chat_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     is_active: Mapped[bool] = mapped_column(default=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow
@@ -140,19 +144,21 @@ class Order(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     order_id: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
-    user_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    status: Mapped[str] = mapped_column(String(20), default="pending")
+    user_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("users.id", name="fk_orders_user_id"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(50), default="pending")
     total_price: Mapped[int] = mapped_column(Integer, default=0)
     currency: Mapped[str] = mapped_column(String(20), default="EUR")
-    payment_method: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    payment_method: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
     payment_proof_file_id: Mapped[Optional[str]] = mapped_column(
         String(255), nullable=True
     )
     delivery_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    delivery_phone: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    delivery_phone: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     delivery_email: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     delivery_paczkomat: Mapped[Optional[str]] = mapped_column(
-        String(100), nullable=True
+        String(255), nullable=True
     )
     tracking_number: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     documents_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
@@ -181,11 +187,19 @@ class OrderItem(Base):
     __tablename__ = "order_items"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    order_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    order_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("orders.id", name="fk_order_items_order_id"),
+        nullable=False,
+        index=True,
+    )
     document_type: Mapped[str] = mapped_column(String(50), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, default=1)
     unit_price: Mapped[int] = mapped_column(Integer, default=0)
     data_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow
+    )
 
     def __repr__(self):
         return (
