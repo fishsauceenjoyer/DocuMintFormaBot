@@ -20,12 +20,12 @@ never writes secrets or ``.env`` contents into the generated artefacts.
 
 from __future__ import annotations
 
+import argparse
 import ast
 import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -51,6 +51,7 @@ SKIP_DIRS: set[str] = {
     "allure-results",
     ".idea",
     ".vscode",
+    ".project-map",
 }
 
 # File extensions that are treated as text for the directory tree.
@@ -134,18 +135,33 @@ def load_gitignore_patterns(root: Path) -> list[re.Pattern[str]]:
 GITIGNORE_PATTERNS = load_gitignore_patterns(ROOT)
 
 
-def is_ignored(rel_path: Path) -> bool:
-    """Return True if *rel_path* matches any .gitignore pattern."""
+def is_ignored(
+    rel_path: Path,
+    patterns: Optional[list[re.Pattern[str]]] = None,
+) -> bool:
+    """Return True if *rel_path* matches any .gitignore pattern.
+
+    ``patterns`` overrides the module-level ``GITIGNORE_PATTERNS`` so the
+    function can be tested against a custom ``.gitignore`` without touching
+    the real repository.
+    """
     posix = rel_path.as_posix()
-    for pat in GITIGNORE_PATTERNS:
+    active = patterns if patterns is not None else GITIGNORE_PATTERNS
+    for pat in active:
         if pat.search(posix):
             return True
     return False
 
 
 def is_secret(path: Path) -> bool:
-    """Return True if *path* looks like a secret/config-with-keys file."""
+    """Return True if *path* looks like a secret/config-with-keys file.
+
+    ``.env.example`` is a public template, not a real secret, so it is
+    intentionally excluded here.
+    """
     name = path.name.lower()
+    if name == ".env.example":
+        return False
     return any(p.search(name) for p in SECRET_PATTERNS)
 
 
@@ -512,7 +528,7 @@ def build_tree(root: Path) -> str:
                 suffix = f"  # {purpose}" if purpose else ""
                 lines.append(f"{prefix}{connector}{entry.name}{suffix}")
 
-    walk(ROOT)
+    walk(root)
     return "\n".join(lines)
 
 
@@ -558,9 +574,7 @@ def iter_source_files(root: Path) -> list[Path]:
     """Return all files eligible for tree inclusion (not ignored, not secret, not binary)."""
     files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [
-            d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")
-        ]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         dirpath_path = Path(dirpath)
         for name in filenames:
             path = dirpath_path / name
@@ -778,7 +792,6 @@ def write_project_map_json(
     """Assemble the project_map.json structure."""
     return {
         "project_name": project_name,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
         "files": files,
         "symbols": [s.to_dict() for s in symbols],
         "imports": imports,
@@ -791,8 +804,89 @@ def write_project_map_json(
 # ---------------------------------------------------------------------------
 
 
-def generate() -> int:
-    """Run the full generation pipeline. Returns 0 on success, non-zero on fatal error."""
+MAP_FILES: tuple[str, ...] = (
+    "PROJECT_TREE.md",
+    "PROJECT_SYMBOLS.md",
+    "project_map.json",
+)
+
+
+def build_map_contents(root: Path) -> dict[str, str]:
+    """Build all three artefact contents in memory without writing anything.
+
+    The output is deterministic: repeated calls with an unchanged repository
+    produce byte-identical results.
+    """
+    # Directory tree.
+    tree_md = build_tree(root)
+
+    # Symbols + imports.
+    symbols, imports = extract_symbols(root)
+    symbols_md = write_symbols_md(symbols)
+
+    # Files list + relationships for JSON.
+    python_files = iter_python_files(root)
+    all_files = iter_source_files(root)
+    files_json: list[dict[str, Any]] = []
+    for path in all_files:
+        rel = path.relative_to(root).as_posix()
+        files_json.append(
+            {
+                "path": rel,
+                "is_python": path.suffix.lower() == ".py",
+                "size_bytes": path.stat().st_size if path.exists() else 0,
+            }
+        )
+
+    relationships = build_relationships(imports, python_files, root)
+
+    project_map = write_project_map_json(
+        project_name=root.name,
+        files=files_json,
+        symbols=symbols,
+        imports=imports,
+        relationships=relationships,
+    )
+    json_text = json.dumps(project_map, ensure_ascii=False, indent=2, sort_keys=False)
+
+    return {
+        "PROJECT_TREE.md": tree_md,
+        "PROJECT_SYMBOLS.md": symbols_md,
+        "project_map.json": json_text,
+    }
+
+
+def write_files(contents: dict[str, str], map_dir: Path) -> None:
+    """Write every artefact in *contents* into *map_dir*."""
+    for name in MAP_FILES:
+        (map_dir / name).write_text(contents[name], encoding="utf-8")
+
+
+def check_files(contents: dict[str, str], map_dir: Path) -> list[str]:
+    """Compare *contents* with the files in *map_dir* without writing anything.
+
+    Returns a list of human-readable problem messages (empty when everything
+    is up to date).
+    """
+    problems: list[str] = []
+    for name in MAP_FILES:
+        path = map_dir / name
+        if not path.is_file():
+            problems.append(f"[generate_project_map] --check: {name} is missing")
+            continue
+        existing = path.read_text(encoding="utf-8")
+        if existing != contents[name]:
+            problems.append(f"[generate_project_map] --check: {name} is out of date")
+    return problems
+
+
+def generate(check: bool = False) -> int:
+    """Run the full generation pipeline.
+
+    When ``check`` is True nothing is written; the existing artefacts are
+    compared against a fresh in-memory build and a non-zero exit code is
+    returned on any discrepancy.
+    """
     if not ROOT.is_dir():
         print(
             f"[generate_project_map] ERROR: project root not found: {ROOT}",
@@ -802,55 +896,39 @@ def generate() -> int:
 
     MAP_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Directory tree.
-    tree_md = build_tree(ROOT)
-    tree_path = MAP_DIR / "PROJECT_TREE.md"
-    tree_path.write_text(tree_md, encoding="utf-8")
+    contents = build_map_contents(ROOT)
 
-    # Symbols + imports.
-    symbols, imports = extract_symbols(ROOT)
-    symbols_md = write_symbols_md(symbols)
-    (MAP_DIR / "PROJECT_SYMBOLS.md").write_text(symbols_md, encoding="utf-8")
+    if check:
+        problems = check_files(contents, MAP_DIR)
+        if problems:
+            for msg in problems:
+                print(msg, file=sys.stderr)
+            return 1
+        print("[generate_project_map] --check: all project maps are up to date.")
+        return 0
 
-    # Files list for JSON.
-    python_files = iter_python_files(ROOT)
-    all_files = iter_source_files(ROOT)
-    files_json: list[dict[str, Any]] = []
-    for path in all_files:
-        rel = path.relative_to(ROOT).as_posix()
-        files_json.append(
-            {
-                "path": rel,
-                "is_python": path.suffix.lower() == ".py",
-                "size_bytes": path.stat().st_size if path.exists() else 0,
-            }
-        )
-
-    relationships = build_relationships(imports, python_files, ROOT)
-
-    project_map = write_project_map_json(
-        project_name=ROOT.name,
-        files=files_json,
-        symbols=symbols,
-        imports=imports,
-        relationships=relationships,
-    )
-    json_path = MAP_DIR / "project_map.json"
-    json_path.write_text(
-        json.dumps(project_map, ensure_ascii=False, indent=2, sort_keys=False),
-        encoding="utf-8",
-    )
-
+    write_files(contents, MAP_DIR)
     print(
         f"Repository map generated in {MAP_DIR}: "
-        f"{len(files_json)} files, {len(symbols)} symbols, "
-        f"{len(imports)} imports, {len(relationships)} relationships."
+        f"{len(contents['project_map.json'])} bytes JSON, "
+        f"{len(contents['PROJECT_SYMBOLS.md'])} bytes symbols, "
+        f"{len(contents['PROJECT_TREE.md'])} bytes tree."
     )
     return 0
 
 
 def main() -> None:
-    sys.exit(generate())
+    parser = argparse.ArgumentParser(
+        prog="generate_project_map.py",
+        description="Generate the DocuMintFormaBot project map artefacts.",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify the maps are up to date without writing any files.",
+    )
+    args = parser.parse_args()
+    sys.exit(generate(check=args.check))
 
 
 if __name__ == "__main__":
