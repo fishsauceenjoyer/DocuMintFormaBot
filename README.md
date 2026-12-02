@@ -342,9 +342,23 @@ uv run bandit -r . -f txt
 
 ## Database migrations
 
-This project uses **Alembic** for schema versioning. The initial migration
-`migrations/versions/138da28f5512_initial_schema.py` captures the current SQLAlchemy
-models (`users`, `document_types`, `orders`, `order_items`).
+This project uses **Alembic** as the single source of truth for the database
+schema. `migrations/versions/` builds `users`, `document_types`, `orders` and
+`order_items`, and the SQLAlchemy models in `db/models.py` are kept identical to
+that chain — see [docs/DB_SCHEMA.md](docs/DB_SCHEMA.md) for the target schema
+and the per-field decisions (issue #5). The invariant is enforced by
+`tests/test_schema_alignment.py`, which fails when autogenerate would produce a
+difference between the migrated schema and the models.
+
+> **Existing `bot.db` created by `Base.metadata.create_all()`**
+> (before the alignment migration) lacks `order_items.created_at`, so ORM
+> writes to `order_items` fail with `no such column`. Recreate the development
+> database from the migration chain instead of patching it by hand:
+>
+> ```bash
+> rm bot.db            # PowerShell: Remove-Item bot.db
+> uv run alembic upgrade head
+> ```
 
 ### First-time setup
 
