@@ -612,38 +612,43 @@ Args:
 
 Contains table and relationship definitions:
     - User — bot users
-    - DocumentType — document types with prices and routing configuration
+    - DocumentType — document types with prices
     - Order — orders with delivery and payment info
     - OrderItem — individual line items within an order
 
+Alembic migrations (``migrations/versions``) are the single source of truth for
+the database schema. Every column, length and nullability here must be
+reproducible by ``alembic upgrade head``; the invariant is enforced by
+``tests/test_schema_alignment.py``.
+
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `utcnow` | function | 18 | utcnow() -> datetime |
-| `Base` | class | 23 | (DeclarativeBase) |
-| `UserRole` | class | 32 | (enum.Enum) |
-| `OrderStatus` | class | 46 | (enum.Enum) |
-| `User` | class | 62 | (Base) |
-| `User.__repr__` | method | 87 | __repr__(self) |
-| `DocumentType` | class | 91 | (Base) |
-| `DocumentType.__repr__` | method | 122 | __repr__(self) |
-| `Order` | class | 126 | (Base) |
-| `Order.__repr__` | method | 166 | __repr__(self) |
-| `OrderItem` | class | 170 | (Base) |
-| `OrderItem.__repr__` | method | 190 | __repr__(self) |
+| `utcnow` | function | 23 | utcnow() -> datetime |
+| `Base` | class | 28 | (DeclarativeBase) |
+| `UserRole` | class | 37 | (enum.Enum) |
+| `OrderStatus` | class | 51 | (enum.Enum) |
+| `User` | class | 67 | (Base) |
+| `User.__repr__` | method | 95 | __repr__(self) |
+| `DocumentType` | class | 99 | (Base) |
+| `DocumentType.__repr__` | method | 126 | __repr__(self) |
+| `Order` | class | 130 | (Base) |
+| `Order.__repr__` | method | 172 | __repr__(self) |
+| `OrderItem` | class | 176 | (Base) |
+| `OrderItem.__repr__` | method | 204 | __repr__(self) |
 
 ### Docstrings
 
-#### `utcnow` (function, line 18)
+#### `utcnow` (function, line 23)
 
 Return the current UTC time as an aware datetime (Python 3.12 safe).
 
-#### `Base` (class, line 23)
+#### `Base` (class, line 28)
 
 Base class for all SQLAlchemy models.
 
 All models inherit from this class for unified metadata and table configuration.
 
-#### `UserRole` (class, line 32)
+#### `UserRole` (class, line 37)
 
 User roles within the system.
 
@@ -652,39 +657,42 @@ Possible values:
     - MANAGER: staff member working with orders
     - ADMIN: full-access administrator
 
-#### `OrderStatus` (class, line 46)
+#### `OrderStatus` (class, line 51)
 
 Order statuses throughout processing.
 
 Sequence: pending → paid → processing → ready → shipped → completed.
 Orders can also be cancelled at any stage.
 
-#### `User` (class, line 62)
+#### `User` (class, line 67)
 
 Bot user model.
 
-Stores Telegram user information: username, chat_id,
-phone number, role, and interface language.
+Stores Telegram user information: username, chat_id, role and
+interface language.
+
+Contact data (name / phone / email) is deliberately **not** stored here:
+it is collected once per order and kept on :class:`Order` only, which keeps
+the user table free of personal data beyond the Telegram identity.
 
 Relationships:
     - Orders are linked through Order.user_id.
 
-#### `DocumentType` (class, line 91)
+#### `DocumentType` (class, line 99)
 
 Document type / template model.
 
-Defines the name, price and routing configuration for each
-document category. The *code* field matches the routing keys
-used in :mod:`data.business_config`.
+Defines the name, price and availability for each document category.
+The *code* field matches the routing keys used in
+:mod:`data.business_config`.
 
 Attributes:
     code: Unique type code (e.g. ``"poster_terminator1"``).
     name_uk / name_ru / name_en: Display names.
     price: Unit price in PLN.
-    target_chat_id: Manager chat ID for this document type.
     is_active: Whether the type is available for ordering.
 
-#### `Order` (class, line 126)
+#### `Order` (class, line 130)
 
 Order model.
 
@@ -697,7 +705,7 @@ Attributes:
     status: Current status (see :class:`OrderStatus`).
     documents_json: JSON with order details (types, fields, quantities).
 
-#### `OrderItem` (class, line 170)
+#### `OrderItem` (class, line 176)
 
 Line item inside an order — a single document with parameters.
 
@@ -1451,6 +1459,68 @@ Create Date: 2026-11-24 19:00:00.000000
 
 ### Docstrings
 
+## `migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py`
+
+> align models with migrations
+
+Issue #5: parts of ``db/models.py`` were never created by any migration, so a
+database built exclusively with ``alembic upgrade head`` failed on ORM INSERTs.
+
+Fields the application actually uses are created here:
+
+* ``users.language`` — read/written by ``db.crud.update_user_language`` and the
+  i18n helpers.
+* ``document_types.created_at`` — audit timestamp present in the model.
+* ``order_items.created_at`` — created by the initial revision, so it is only
+  added here when missing (databases bootstrapped with ``create_all()`` before
+  this alignment never got the column).
+
+Fields that nothing in the code base reads or writes are **not** created here;
+they were dropped from the models instead of extending the schema:
+
+* ``users.phone`` — personal data with no consumer (data minimisation, 152-FZ).
+* ``document_types.description_uk`` / ``description_ru`` — unused.
+* ``document_types.target_chat_id`` — unused, routing lives in ``ROUTING``.
+
+Column lengths / nullability of existing columns were aligned in the models to
+the values already present in the migration chain, so no DDL change is needed.
+
+The revision is defensive (same approach as
+``a1b2c3d4e5f6_remove_personal_data_fields``): columns, indexes and tables are
+checked before being touched, so the migration stays idempotent when a database
+already carries part of this schema. It is *not* a general repair tool for
+databases bootstrapped with ``create_all()`` before revisions 2–4 were applied —
+those must be recreated with ``alembic upgrade head`` (see ``docs/DB_SCHEMA.md``).
+
+Revision ID: c4f1a9d7b2e3
+Revises: 5a6b7c8d9e0f
+Create Date: 2026-12-02 12:00:00.000000
+
+| Symbol | Type | Line | Signature |
+|--------|------|------|-----------|
+| `_existing_columns` | function | 62 | _existing_columns(table_name: str) -> set[str] |
+| `_existing_indexes` | function | 70 | _existing_indexes(table_name: str) -> set[str] |
+| `upgrade` | function | 83 | upgrade() -> None |
+| `downgrade` | function | 123 | downgrade() -> None |
+
+### Docstrings
+
+#### `_existing_columns` (function, line 62)
+
+Return the column names currently present in *table_name*.
+
+#### `_existing_indexes` (function, line 70)
+
+Return the index names currently present in *table_name*.
+
+#### `upgrade` (function, line 83)
+
+Create the columns the ORM relies on and drop duplicate indexes.
+
+#### `downgrade` (function, line 123)
+
+Recreate the duplicate indexes and drop the columns of this revision.
+
 ## `scripts/check_db.py`
 
 > Database inspection helper for local development.
@@ -1491,48 +1561,51 @@ never writes secrets or ``.env`` contents into the generated artefacts.
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `MapError` | class | 85 | (Exception) |
-| `load_gitignore_patterns` | function | 94 | load_gitignore_patterns(root: Path) -> list[re.Pattern[str]] |
-| `is_ignored` | function | 137 | is_ignored(rel_path: Path) -> bool |
-| `is_secret` | function | 146 | is_secret(path: Path) -> bool |
-| `is_binary` | function | 152 | is_binary(path: Path) -> bool |
-| `should_scan_file` | function | 162 | should_scan_file(path: Path, root: Path) -> bool |
-| `Symbol` | class | 184 |  |
-| `Symbol.__init__` | method | 187 | __init__(self, name: str, kind: str, file: str, line: int, signature: Optional[str], docstring: Optional[str], parent: Optional[str]) -> None |
-| `Symbol.to_dict` | method | 205 | to_dict(self) -> dict[(str, Any)] |
-| `BaseParser` | class | 217 |  |
-| `BaseParser.can_parse` | method | 226 | can_parse(self, path: Path) -> bool |
-| `BaseParser.parse` | method | 229 | parse(self, path: Path, root: Path) -> list[Symbol] |
-| `BaseParser.rel_path` | method | 232 | rel_path(self, path: Path, root: Path) -> str |
-| `PythonParser` | class | 239 | (BaseParser) |
-| `PythonParser.parse` | method | 244 | parse(self, path: Path, root: Path) -> list[Symbol] |
-| `PythonParser._class_node` | method | 283 | _class_node(self, node: ast.ClassDef, file: str, parent: Optional[str]) -> list[Symbol] |
-| `PythonParser._function_node` | method | 323 | _function_node(self, node: ast.FunctionDef \| ast.AsyncFunctionDef, file: str, parent: Optional[str], is_async: bool, is_method: bool) -> Symbol |
-| `PythonParser._arg_str` | method | 376 | @staticmethod
+| `MapError` | class | 86 | (Exception) |
+| `load_gitignore_patterns` | function | 95 | load_gitignore_patterns(root: Path) -> list[re.Pattern[str]] |
+| `is_ignored` | function | 138 | is_ignored(rel_path: Path, patterns: Optional[list[re.Pattern[str]]]) -> bool |
+| `is_secret` | function | 156 | is_secret(path: Path) -> bool |
+| `is_binary` | function | 168 | is_binary(path: Path) -> bool |
+| `should_scan_file` | function | 178 | should_scan_file(path: Path, root: Path) -> bool |
+| `Symbol` | class | 200 |  |
+| `Symbol.__init__` | method | 203 | __init__(self, name: str, kind: str, file: str, line: int, signature: Optional[str], docstring: Optional[str], parent: Optional[str]) -> None |
+| `Symbol.to_dict` | method | 221 | to_dict(self) -> dict[(str, Any)] |
+| `BaseParser` | class | 233 |  |
+| `BaseParser.can_parse` | method | 242 | can_parse(self, path: Path) -> bool |
+| `BaseParser.parse` | method | 245 | parse(self, path: Path, root: Path) -> list[Symbol] |
+| `BaseParser.rel_path` | method | 248 | rel_path(self, path: Path, root: Path) -> str |
+| `PythonParser` | class | 255 | (BaseParser) |
+| `PythonParser.parse` | method | 260 | parse(self, path: Path, root: Path) -> list[Symbol] |
+| `PythonParser._class_node` | method | 299 | _class_node(self, node: ast.ClassDef, file: str, parent: Optional[str]) -> list[Symbol] |
+| `PythonParser._function_node` | method | 339 | _function_node(self, node: ast.FunctionDef \| ast.AsyncFunctionDef, file: str, parent: Optional[str], is_async: bool, is_method: bool) -> Symbol |
+| `PythonParser._arg_str` | method | 392 | @staticmethod
 _arg_str(arg: ast.arg) -> str |
-| `PythonParser._annotation_str` | method | 383 | @staticmethod
+| `PythonParser._annotation_str` | method | 399 | @staticmethod
 _annotation_str(node: Optional[ast.AST]) -> str |
-| `PythonParser._import_statement` | method | 407 | _import_statement(self, node: ast.Import \| ast.ImportFrom) -> str |
-| `parser_for` | function | 426 | parser_for(path: Path) -> Optional[BaseParser] |
-| `purpose_for` | function | 470 | purpose_for(rel: str) -> str |
-| `build_tree` | function | 475 | build_tree(root: Path) -> str |
-| `_collect_dir_lines` | function | 519 | _collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str] |
-| `iter_source_files` | function | 557 | iter_source_files(root: Path) -> list[Path] |
-| `iter_python_files` | function | 581 | iter_python_files(root: Path) -> list[Path] |
-| `extract_symbols` | function | 586 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
-| `build_relationships` | function | 653 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
-| `write_symbols_md` | function | 708 | write_symbols_md(symbols: list[Symbol]) -> str |
-| `write_project_map_json` | function | 771 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
-| `generate` | function | 794 | generate() -> int |
-| `main` | function | 852 | main() -> None |
+| `PythonParser._import_statement` | method | 423 | _import_statement(self, node: ast.Import \| ast.ImportFrom) -> str |
+| `parser_for` | function | 442 | parser_for(path: Path) -> Optional[BaseParser] |
+| `purpose_for` | function | 486 | purpose_for(rel: str) -> str |
+| `build_tree` | function | 491 | build_tree(root: Path) -> str |
+| `_collect_dir_lines` | function | 535 | _collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str] |
+| `iter_source_files` | function | 573 | iter_source_files(root: Path) -> list[Path] |
+| `iter_python_files` | function | 597 | iter_python_files(root: Path) -> list[Path] |
+| `extract_symbols` | function | 602 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
+| `build_relationships` | function | 669 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
+| `write_symbols_md` | function | 724 | write_symbols_md(symbols: list[Symbol]) -> str |
+| `write_project_map_json` | function | 787 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
+| `build_map_contents` | function | 816 | build_map_contents(root: Path) -> dict[(str, str)] |
+| `write_files` | function | 861 | write_files(contents: dict[(str, str)], map_dir: Path) -> None |
+| `check_files` | function | 867 | check_files(contents: dict[(str, str)], map_dir: Path) -> list[str] |
+| `generate` | function | 885 | generate(check: bool) -> int |
+| `main` | function | 922 | main() -> None |
 
 ### Docstrings
 
-#### `MapError` (class, line 85)
+#### `MapError` (class, line 86)
 
 Fatal error during map generation.
 
-#### `load_gitignore_patterns` (function, line 94)
+#### `load_gitignore_patterns` (function, line 95)
 
 Return compiled regexes for patterns found in ``.gitignore``.
 
@@ -1541,79 +1614,108 @@ trailing-slash directory markers, wildcards). This is intentionally
 lightweight — the hard-coded ``SKIP_DIRS`` covers the most important
 cases, and .gitignore is used as an additional filter.
 
-#### `is_ignored` (function, line 137)
+#### `is_ignored` (function, line 138)
 
 Return True if *rel_path* matches any .gitignore pattern.
 
-#### `is_secret` (function, line 146)
+``patterns`` overrides the module-level ``GITIGNORE_PATTERNS`` so the
+function can be tested against a custom ``.gitignore`` without touching
+the real repository.
+
+#### `is_secret` (function, line 156)
 
 Return True if *path* looks like a secret/config-with-keys file.
 
-#### `is_binary` (function, line 152)
+``.env.example`` is a public template, not a real secret, so it is
+intentionally excluded here.
+
+#### `is_binary` (function, line 168)
 
 Quick binary detection: NUL byte in the first 8 KiB.
 
-#### `should_scan_file` (function, line 162)
+#### `should_scan_file` (function, line 178)
 
 Decide whether a file should be included in symbol analysis.
 
-#### `Symbol` (class, line 184)
+#### `Symbol` (class, line 200)
 
 A single extracted code symbol.
 
-#### `BaseParser` (class, line 217)
+#### `BaseParser` (class, line 233)
 
 Base class for language-specific parsers.
 
 Subclasses implement ``can_parse`` and ``parse`` and register themselves
 in ``PARSERS``.
 
-#### `PythonParser` (class, line 239)
+#### `PythonParser` (class, line 255)
 
 AST-based parser for Python source files.
 
-#### `purpose_for` (function, line 470)
+#### `purpose_for` (function, line 486)
 
 Return a short human purpose line for a known component, else empty.
 
-#### `build_tree` (function, line 475)
+#### `build_tree` (function, line 491)
 
 Build the Markdown directory tree.
 
-#### `_collect_dir_lines` (function, line 519)
+#### `_collect_dir_lines` (function, line 535)
 
 Recursively collect lines for a subdirectory.
 
-#### `iter_source_files` (function, line 557)
+#### `iter_source_files` (function, line 573)
 
 Return all files eligible for tree inclusion (not ignored, not secret, not binary).
 
-#### `iter_python_files` (function, line 581)
+#### `iter_python_files` (function, line 597)
 
 Return .py files eligible for symbol analysis.
 
-#### `extract_symbols` (function, line 586)
+#### `extract_symbols` (function, line 602)
 
 Extract symbols and import edges from all Python files.
 
 Returns ``(symbols, imports)`` where ``imports`` is a list of
 ``{"from": ..., "import": ..., "file": ...}`` dicts.
 
-#### `build_relationships` (function, line 653)
+#### `build_relationships` (function, line 669)
 
 Build module-level import relationships from resolved imports.
 
-#### `write_symbols_md` (function, line 708)
+#### `write_symbols_md` (function, line 724)
 
 Generate PROJECT_SYMBOLS.md content.
 
-#### `write_project_map_json` (function, line 771)
+#### `write_project_map_json` (function, line 787)
 
 Assemble the project_map.json structure.
 
-#### `generate` (function, line 794)
+#### `build_map_contents` (function, line 816)
 
-Run the full generation pipeline. Returns 0 on success, non-zero on fatal error.
+Build all three artefact contents in memory without writing anything.
+
+The output is deterministic: repeated calls with an unchanged repository
+produce byte-identical results.
+
+#### `write_files` (function, line 861)
+
+Write every artefact in *contents* into *map_dir*.
+
+#### `check_files` (function, line 867)
+
+Compare *contents* with the files in *map_dir* without writing anything.
+
+Returns a list of human-readable problem messages (empty when everything
+is up to date).
+
+#### `generate` (function, line 885)
+
+Run the full generation pipeline.
+
+When ``check`` is True nothing is written; the existing artefacts are
+compared against a fresh in-memory build and a non-zero exit code is
+returned on any discrepancy.
 
 ## `scripts/pd_audit_search.py`
 
@@ -4050,6 +4152,45 @@ A clean return from start_polling (stop_polling) must exit 0.
 
 KeyboardInterrupt/SystemExit must be re-raised, not swallowed.
 
+## `tests/test_project_map.py`
+
+> Тесты генератора карты проекта (scripts/generate_project_map.py).
+
+Проверяются: фильтрация файлов, секреты, .gitignore, детерминированность,
+корректность структуры трёх артефактов и режим ``--check``.
+
+| Symbol | Type | Line | Signature |
+|--------|------|------|-----------|
+| `_load_module` | function | 19 | _load_module() |
+| `gen_mod` | function | 27 | @pytest.fixture
+gen_mod() |
+| `tmp_repo` | function | 32 | @pytest.fixture
+tmp_repo(tmp_path) |
+| `_ignore_patterns` | function | 66 | _ignore_patterns(mod, root: Path) |
+| `_build` | function | 70 | _build(gen_mod, root: Path) |
+| `test_secret_files_excluded` | function | 81 | test_secret_files_excluded(gen_mod, tmp_repo) |
+| `test_gitignore_excluded` | function | 96 | test_gitignore_excluded(gen_mod, tmp_repo) |
+| `test_is_ignored_custom_patterns` | function | 107 | test_is_ignored_custom_patterns(gen_mod) |
+| `test_symbols_have_required_keys` | function | 118 | test_symbols_have_required_keys(gen_mod, tmp_repo) |
+| `test_symbols_match_ast` | function | 127 | test_symbols_match_ast(gen_mod, tmp_repo) |
+| `test_relationships_captured` | function | 153 | test_relationships_captured(gen_mod, tmp_repo) |
+| `test_tree_format` | function | 165 | test_tree_format(gen_mod, tmp_repo) |
+| `test_json_structure` | function | 174 | test_json_structure(gen_mod, tmp_repo) |
+| `test_determinism` | function | 195 | test_determinism(gen_mod, tmp_repo, tmp_path) |
+| `test_check_up_to_date` | function | 202 | test_check_up_to_date(gen_mod, tmp_repo, tmp_path) |
+| `test_check_detects_divergence_and_does_not_write` | function | 216 | test_check_detects_divergence_and_does_not_write(gen_mod, tmp_repo, tmp_path) |
+| `test_single_module_change_only_affects_its_records` | function | 238 | test_single_module_change_only_affects_its_records(gen_mod, tmp_repo) |
+
+### Docstrings
+
+#### `tmp_repo` (function, line 32)
+
+Временный репозиторий с исходниками, секретами и .gitignore.
+
+#### `_build` (function, line 70)
+
+Собрать содержимое артефактов для репозитория *root*.
+
 ## `tests/test_router.py`
 
 | Symbol | Type | Line | Signature |
@@ -4086,9 +4227,8 @@ propagation fix is merged (TDD crash tests).
 | `_FailingBot` | class | 26 |  |
 | `_FailingBot.send_message` | method | 29 | async send_message(self, *args, **kwargs) |
 | `_FailingBot.send_photo` | method | 35 | async send_photo(self, *args, **kwargs) |
-| `test_missing_default_routing_id_raises_value_error` | function | 43 | @pytest.mark.xfail()
-test_missing_default_routing_id_raises_value_error(monkeypatch) |
-| `test_send_order_to_manager_propagates_forbidden_error` | function | 64 | @pytest.mark.xfail() @pytest.mark.asyncio
+| `test_missing_default_routing_id_raises_value_error` | function | 42 | test_missing_default_routing_id_raises_value_error(monkeypatch) |
+| `test_send_order_to_manager_propagates_forbidden_error` | function | 62 | @pytest.mark.asyncio
 async test_send_order_to_manager_propagates_forbidden_error() |
 
 ### Docstrings
@@ -4101,13 +4241,110 @@ Minimal TelegramMethod stub for constructing TelegramForbiddenError.
 
 Bot whose send_message raises TelegramForbiddenError.
 
-#### `test_missing_default_routing_id_raises_value_error` (function, line 43)
+#### `test_missing_default_routing_id_raises_value_error` (function, line 42)
 
 Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization.
 
-#### `test_send_order_to_manager_propagates_forbidden_error` (function, line 64)
+#### `test_send_order_to_manager_propagates_forbidden_error` (function, line 62)
 
 router._safe_send must propagate TelegramForbiddenError instead of swallowing it.
+
+## `tests/test_schema_alignment.py`
+
+> Schema alignment tests for issue #5 (SQLAlchemy models ↔ Alembic migrations).
+
+The database schema must be reproducible with ``alembic upgrade head`` alone.
+``Base.metadata.create_all`` is a development convenience, not the source of
+truth, so every test here builds its database exclusively from the migration
+chain and then verifies that:
+
+* the migration chain has exactly one head and the database sits on it;
+* the ORM models insert and read rows without "no such column" errors;
+* Alembic autogenerate reports no difference between the migrated schema and
+  the models (``Alembic is the single schema source of truth``);
+* the agreed target schema (``docs/DB_SCHEMA.md``) is actually created and no
+  personal-data columns were (re)introduced;
+* the chain can be rolled back to ``base`` and re-applied on top of existing
+  data.
+
+| Symbol | Type | Line | Signature |
+|--------|------|------|-----------|
+| `_alembic_config` | function | 50 | _alembic_config(db_url: str) -> AlembicConfig |
+| `_to_async_url` | function | 57 | _to_async_url(db_url: str) -> str |
+| `_upgrade` | function | 62 | _upgrade(db_url: str, revision: str) -> None |
+| `_columns` | function | 67 | _columns(db_url: str, table: str) -> dict |
+| `migrated_db_url` | function | 78 | @pytest.fixture
+migrated_db_url(tmp_path, monkeypatch) -> str |
+| `test_migration_chain_has_single_head_and_database_is_on_it` | function | 94 | test_migration_chain_has_single_head_and_database_is_on_it(migrated_db_url) |
+| `test_migrated_schema_matches_orm_metadata` | function | 111 | test_migrated_schema_matches_orm_metadata(migrated_db_url) |
+| `test_target_schema_contains_aligned_columns` | function | 124 | test_target_schema_contains_aligned_columns(migrated_db_url) |
+| `test_personal_data_columns_are_absent_from_migrated_schema` | function | 148 | test_personal_data_columns_are_absent_from_migrated_schema(migrated_db_url) |
+| `test_orm_models_round_trip_on_migrated_schema` | function | 157 | @pytest.mark.asyncio
+async test_orm_models_round_trip_on_migrated_schema(migrated_db_url) |
+| `test_upgrade_from_previous_revision_backfills_user_language` | function | 224 | test_upgrade_from_previous_revision_backfills_user_language(tmp_path, monkeypatch) |
+| `test_downgrade_to_base_drops_every_table` | function | 253 | test_downgrade_to_base_drops_every_table(tmp_path, monkeypatch) |
+
+### Docstrings
+
+#### `_alembic_config` (function, line 50)
+
+Return an Alembic config bound to *db_url* and this repository.
+
+#### `_to_async_url` (function, line 57)
+
+Convert a sync SQLite URL into its ``aiosqlite`` counterpart.
+
+#### `_upgrade` (function, line 62)
+
+Apply the migration chain up to *revision* on *db_url*.
+
+#### `_columns` (function, line 67)
+
+Return ``{column_name: column_info}`` for *table* in *db_url*.
+
+#### `migrated_db_url` (function, line 78)
+
+Build a SQLite database using only ``alembic upgrade head``.
+
+``migrations/env.py`` overrides ``sqlalchemy.url`` with
+``config.DATABASE_URL``, so that module attribute is patched too — this
+keeps the bot's real ``bot.db`` out of the test.
+
+Returns:
+    Sync SQLAlchemy URL of the migrated temporary database.
+
+#### `test_migration_chain_has_single_head_and_database_is_on_it` (function, line 94)
+
+Verify the chain has one head and the migrated database reached it.
+
+#### `test_migrated_schema_matches_orm_metadata` (function, line 111)
+
+Verify autogenerate finds no drift between migrations and models.
+
+#### `test_target_schema_contains_aligned_columns` (function, line 124)
+
+Verify the agreed target schema is created by the migration chain.
+
+#### `test_personal_data_columns_are_absent_from_migrated_schema` (function, line 148)
+
+Verify no personal-data column is (re)introduced by any migration.
+
+#### `test_orm_models_round_trip_on_migrated_schema` (function, line 157)
+
+Verify ORM INSERT/SELECT works on a schema built only by Alembic.
+
+Regression test for issue #5: before the alignment migration every ORM
+INSERT sent columns (``users.language``, ``document_types.created_at``)
+that the migration chain never created and failed with
+``OperationalError: no such column``.
+
+#### `test_upgrade_from_previous_revision_backfills_user_language` (function, line 224)
+
+Verify existing users receive the ``'en'`` default during the upgrade.
+
+#### `test_downgrade_to_base_drops_every_table` (function, line 253)
+
+Verify the whole chain (including this alignment revision) is reversible.
 
 ## `tests/test_security.py`
 

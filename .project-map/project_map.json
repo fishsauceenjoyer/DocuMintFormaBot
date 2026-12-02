@@ -1,6 +1,5 @@
 {
-  "project_name": "DocuMintFormaBot",
-  "generated_at": "2026-11-30T09:33:19.297206+00:00",
+  "project_name": "DocuMintIssue15",
   "files": [
     {
       "path": ".clineignore",
@@ -8,14 +7,19 @@
       "size_bytes": 382
     },
     {
-      "path": ".clinerules",
+      "path": ".env.example",
       "is_python": false,
-      "size_bytes": 6990
+      "size_bytes": 1582
     },
     {
       "path": ".flake8",
       "is_python": false,
       "size_bytes": 171
+    },
+    {
+      "path": ".git",
+      "is_python": false,
+      "size_bytes": 90
     },
     {
       "path": ".gitignore",
@@ -95,7 +99,7 @@
     {
       "path": "db/models.py",
       "is_python": true,
-      "size_bytes": 7162
+      "size_bytes": 7515
     },
     {
       "path": "docker-compose.yml",
@@ -121,6 +125,11 @@
       "path": "docs/cleanup_illegal_services.md",
       "is_python": false,
       "size_bytes": 8994
+    },
+    {
+      "path": "docs/DB_SCHEMA.md",
+      "is_python": false,
+      "size_bytes": 11355
     },
     {
       "path": "docs/DB_TESTING.md",
@@ -238,6 +247,11 @@
       "size_bytes": 1079
     },
     {
+      "path": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "is_python": true,
+      "size_bytes": 5643
+    },
+    {
       "path": "MR_CODE_REVIEW.md",
       "is_python": false,
       "size_bytes": 2434
@@ -260,7 +274,7 @@
     {
       "path": "README.md",
       "is_python": false,
-      "size_bytes": 26229
+      "size_bytes": 26932
     },
     {
       "path": "scripts/check_db.py",
@@ -270,7 +284,7 @@
     {
       "path": "scripts/generate_project_map.py",
       "is_python": true,
-      "size_bytes": 29707
+      "size_bytes": 32256
     },
     {
       "path": "scripts/pd_audit_search.py",
@@ -443,6 +457,11 @@
       "size_bytes": 7338
     },
     {
+      "path": "tests/test_project_map.py",
+      "is_python": true,
+      "size_bytes": 9720
+    },
+    {
       "path": "tests/test_router.py",
       "is_python": true,
       "size_bytes": 2681
@@ -450,7 +469,12 @@
     {
       "path": "tests/test_routing_validation_and_errors.py",
       "is_python": true,
-      "size_bytes": 2870
+      "size_bytes": 2692
+    },
+    {
+      "path": "tests/test_schema_alignment.py",
+      "is_python": true,
+      "size_bytes": 10300
     },
     {
       "path": "tests/test_security.py",
@@ -460,7 +484,7 @@
     {
       "path": "tests/test_services.py",
       "is_python": true,
-      "size_bytes": 341
+      "size_bytes": 355
     },
     {
       "path": "tests/test_start.py",
@@ -1094,14 +1118,14 @@
       "file": "db/models.py",
       "line": 1,
       "signature": null,
-      "docstring": "SQLAlchemy database models for the Telegram bot.\n\nContains table and relationship definitions:\n    - User — bot users\n    - DocumentType — document types with prices and routing configuration\n    - Order — orders with delivery and payment info\n    - OrderItem — individual line items within an order",
+      "docstring": "SQLAlchemy database models for the Telegram bot.\n\nContains table and relationship definitions:\n    - User — bot users\n    - DocumentType — document types with prices\n    - Order — orders with delivery and payment info\n    - OrderItem — individual line items within an order\n\nAlembic migrations (``migrations/versions``) are the single source of truth for\nthe database schema. Every column, length and nullability here must be\nreproducible by ``alembic upgrade head``; the invariant is enforced by\n``tests/test_schema_alignment.py``.",
       "parent": null
     },
     {
       "name": "utcnow",
       "kind": "function",
       "file": "db/models.py",
-      "line": 18,
+      "line": 23,
       "signature": "utcnow() -> datetime",
       "docstring": "Return the current UTC time as an aware datetime (Python 3.12 safe).",
       "parent": null
@@ -1110,7 +1134,7 @@
       "name": "Base",
       "kind": "class",
       "file": "db/models.py",
-      "line": 23,
+      "line": 28,
       "signature": "(DeclarativeBase)",
       "docstring": "Base class for all SQLAlchemy models.\n\nAll models inherit from this class for unified metadata and table configuration.",
       "parent": null
@@ -1119,7 +1143,7 @@
       "name": "UserRole",
       "kind": "class",
       "file": "db/models.py",
-      "line": 32,
+      "line": 37,
       "signature": "(enum.Enum)",
       "docstring": "User roles within the system.\n\nPossible values:\n    - USER: regular customer\n    - MANAGER: staff member working with orders\n    - ADMIN: full-access administrator",
       "parent": null
@@ -1128,7 +1152,7 @@
       "name": "OrderStatus",
       "kind": "class",
       "file": "db/models.py",
-      "line": 46,
+      "line": 51,
       "signature": "(enum.Enum)",
       "docstring": "Order statuses throughout processing.\n\nSequence: pending → paid → processing → ready → shipped → completed.\nOrders can also be cancelled at any stage.",
       "parent": null
@@ -1137,16 +1161,16 @@
       "name": "User",
       "kind": "class",
       "file": "db/models.py",
-      "line": 62,
+      "line": 67,
       "signature": "(Base)",
-      "docstring": "Bot user model.\n\nStores Telegram user information: username, chat_id,\nphone number, role, and interface language.\n\nRelationships:\n    - Orders are linked through Order.user_id.",
+      "docstring": "Bot user model.\n\nStores Telegram user information: username, chat_id, role and\ninterface language.\n\nContact data (name / phone / email) is deliberately **not** stored here:\nit is collected once per order and kept on :class:`Order` only, which keeps\nthe user table free of personal data beyond the Telegram identity.\n\nRelationships:\n    - Orders are linked through Order.user_id.",
       "parent": null
     },
     {
       "name": "__repr__",
       "kind": "method",
       "file": "db/models.py",
-      "line": 87,
+      "line": 95,
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "User"
@@ -1155,16 +1179,16 @@
       "name": "DocumentType",
       "kind": "class",
       "file": "db/models.py",
-      "line": 91,
+      "line": 99,
       "signature": "(Base)",
-      "docstring": "Document type / template model.\n\nDefines the name, price and routing configuration for each\ndocument category. The *code* field matches the routing keys\nused in :mod:`data.business_config`.\n\nAttributes:\n    code: Unique type code (e.g. ``\"poster_terminator1\"``).\n    name_uk / name_ru / name_en: Display names.\n    price: Unit price in PLN.\n    target_chat_id: Manager chat ID for this document type.\n    is_active: Whether the type is available for ordering.",
+      "docstring": "Document type / template model.\n\nDefines the name, price and availability for each document category.\nThe *code* field matches the routing keys used in\n:mod:`data.business_config`.\n\nAttributes:\n    code: Unique type code (e.g. ``\"poster_terminator1\"``).\n    name_uk / name_ru / name_en: Display names.\n    price: Unit price in PLN.\n    is_active: Whether the type is available for ordering.",
       "parent": null
     },
     {
       "name": "__repr__",
       "kind": "method",
       "file": "db/models.py",
-      "line": 122,
+      "line": 126,
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "DocumentType"
@@ -1173,7 +1197,7 @@
       "name": "Order",
       "kind": "class",
       "file": "db/models.py",
-      "line": 126,
+      "line": 130,
       "signature": "(Base)",
       "docstring": "Order model.\n\nStores full order information: ID, status, total price,\npayment method, delivery data, tracking number, and the\norder contents as JSON.\n\nAttributes:\n    order_id: Unique order number (``ORDER_YYYYMMDD_XXXX``).\n    status: Current status (see :class:`OrderStatus`).\n    documents_json: JSON with order details (types, fields, quantities).",
       "parent": null
@@ -1182,7 +1206,7 @@
       "name": "__repr__",
       "kind": "method",
       "file": "db/models.py",
-      "line": 166,
+      "line": 172,
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "Order"
@@ -1191,7 +1215,7 @@
       "name": "OrderItem",
       "kind": "class",
       "file": "db/models.py",
-      "line": 170,
+      "line": 176,
       "signature": "(Base)",
       "docstring": "Line item inside an order — a single document with parameters.\n\nStores the document type, quantity, unit price and\nJSON data with filled-in fields for each instance.\n\nRelationships:\n    - Linked to an order via *order_id*.\n    - Document type references :class:`DocumentType.code`.",
       "parent": null
@@ -1200,7 +1224,7 @@
       "name": "__repr__",
       "kind": "method",
       "file": "db/models.py",
-      "line": 190,
+      "line": 204,
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "OrderItem"
@@ -1899,6 +1923,51 @@
       "parent": null
     },
     {
+      "name": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "kind": "module",
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 1,
+      "signature": null,
+      "docstring": "align models with migrations\n\nIssue #5: parts of ``db/models.py`` were never created by any migration, so a\ndatabase built exclusively with ``alembic upgrade head`` failed on ORM INSERTs.\n\nFields the application actually uses are created here:\n\n* ``users.language`` — read/written by ``db.crud.update_user_language`` and the\n  i18n helpers.\n* ``document_types.created_at`` — audit timestamp present in the model.\n* ``order_items.created_at`` — created by the initial revision, so it is only\n  added here when missing (databases bootstrapped with ``create_all()`` before\n  this alignment never got the column).\n\nFields that nothing in the code base reads or writes are **not** created here;\nthey were dropped from the models instead of extending the schema:\n\n* ``users.phone`` — personal data with no consumer (data minimisation, 152-FZ).\n* ``document_types.description_uk`` / ``description_ru`` — unused.\n* ``document_types.target_chat_id`` — unused, routing lives in ``ROUTING``.\n\nColumn lengths / nullability of existing columns were aligned in the models to\nthe values already present in the migration chain, so no DDL change is needed.\n\nThe revision is defensive (same approach as\n``a1b2c3d4e5f6_remove_personal_data_fields``): columns, indexes and tables are\nchecked before being touched, so the migration stays idempotent when a database\nalready carries part of this schema. It is *not* a general repair tool for\ndatabases bootstrapped with ``create_all()`` before revisions 2–4 were applied —\nthose must be recreated with ``alembic upgrade head`` (see ``docs/DB_SCHEMA.md``).\n\nRevision ID: c4f1a9d7b2e3\nRevises: 5a6b7c8d9e0f\nCreate Date: 2026-12-02 12:00:00.000000",
+      "parent": null
+    },
+    {
+      "name": "_existing_columns",
+      "kind": "function",
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 62,
+      "signature": "_existing_columns(table_name: str) -> set[str]",
+      "docstring": "Return the column names currently present in *table_name*.",
+      "parent": null
+    },
+    {
+      "name": "_existing_indexes",
+      "kind": "function",
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 70,
+      "signature": "_existing_indexes(table_name: str) -> set[str]",
+      "docstring": "Return the index names currently present in *table_name*.",
+      "parent": null
+    },
+    {
+      "name": "upgrade",
+      "kind": "function",
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 83,
+      "signature": "upgrade() -> None",
+      "docstring": "Create the columns the ORM relies on and drop duplicate indexes.",
+      "parent": null
+    },
+    {
+      "name": "downgrade",
+      "kind": "function",
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 123,
+      "signature": "downgrade() -> None",
+      "docstring": "Recreate the duplicate indexes and drop the columns of this revision.",
+      "parent": null
+    },
+    {
       "name": "scripts/check_db.py",
       "kind": "module",
       "file": "scripts/check_db.py",
@@ -1929,7 +1998,7 @@
       "name": "MapError",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 85,
+      "line": 86,
       "signature": "(Exception)",
       "docstring": "Fatal error during map generation.",
       "parent": null
@@ -1938,7 +2007,7 @@
       "name": "load_gitignore_patterns",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 94,
+      "line": 95,
       "signature": "load_gitignore_patterns(root: Path) -> list[re.Pattern[str]]",
       "docstring": "Return compiled regexes for patterns found in ``.gitignore``.\n\nOnly a subset of gitignore syntax is supported (comments, blank lines,\ntrailing-slash directory markers, wildcards). This is intentionally\nlightweight — the hard-coded ``SKIP_DIRS`` covers the most important\ncases, and .gitignore is used as an additional filter.",
       "parent": null
@@ -1947,25 +2016,25 @@
       "name": "is_ignored",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 137,
-      "signature": "is_ignored(rel_path: Path) -> bool",
-      "docstring": "Return True if *rel_path* matches any .gitignore pattern.",
+      "line": 138,
+      "signature": "is_ignored(rel_path: Path, patterns: Optional[list[re.Pattern[str]]]) -> bool",
+      "docstring": "Return True if *rel_path* matches any .gitignore pattern.\n\n``patterns`` overrides the module-level ``GITIGNORE_PATTERNS`` so the\nfunction can be tested against a custom ``.gitignore`` without touching\nthe real repository.",
       "parent": null
     },
     {
       "name": "is_secret",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 146,
+      "line": 156,
       "signature": "is_secret(path: Path) -> bool",
-      "docstring": "Return True if *path* looks like a secret/config-with-keys file.",
+      "docstring": "Return True if *path* looks like a secret/config-with-keys file.\n\n``.env.example`` is a public template, not a real secret, so it is\nintentionally excluded here.",
       "parent": null
     },
     {
       "name": "is_binary",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 152,
+      "line": 168,
       "signature": "is_binary(path: Path) -> bool",
       "docstring": "Quick binary detection: NUL byte in the first 8 KiB.",
       "parent": null
@@ -1974,7 +2043,7 @@
       "name": "should_scan_file",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 162,
+      "line": 178,
       "signature": "should_scan_file(path: Path, root: Path) -> bool",
       "docstring": "Decide whether a file should be included in symbol analysis.",
       "parent": null
@@ -1983,7 +2052,7 @@
       "name": "Symbol",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 184,
+      "line": 200,
       "signature": "",
       "docstring": "A single extracted code symbol.",
       "parent": null
@@ -1992,7 +2061,7 @@
       "name": "__init__",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 187,
+      "line": 203,
       "signature": "__init__(self, name: str, kind: str, file: str, line: int, signature: Optional[str], docstring: Optional[str], parent: Optional[str]) -> None",
       "docstring": null,
       "parent": "Symbol"
@@ -2001,7 +2070,7 @@
       "name": "to_dict",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 205,
+      "line": 221,
       "signature": "to_dict(self) -> dict[(str, Any)]",
       "docstring": null,
       "parent": "Symbol"
@@ -2010,7 +2079,7 @@
       "name": "BaseParser",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 217,
+      "line": 233,
       "signature": "",
       "docstring": "Base class for language-specific parsers.\n\nSubclasses implement ``can_parse`` and ``parse`` and register themselves\nin ``PARSERS``.",
       "parent": null
@@ -2019,7 +2088,7 @@
       "name": "can_parse",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 226,
+      "line": 242,
       "signature": "can_parse(self, path: Path) -> bool",
       "docstring": null,
       "parent": "BaseParser"
@@ -2028,7 +2097,7 @@
       "name": "parse",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 229,
+      "line": 245,
       "signature": "parse(self, path: Path, root: Path) -> list[Symbol]",
       "docstring": null,
       "parent": "BaseParser"
@@ -2037,7 +2106,7 @@
       "name": "rel_path",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 232,
+      "line": 248,
       "signature": "rel_path(self, path: Path, root: Path) -> str",
       "docstring": null,
       "parent": "BaseParser"
@@ -2046,7 +2115,7 @@
       "name": "PythonParser",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 239,
+      "line": 255,
       "signature": "(BaseParser)",
       "docstring": "AST-based parser for Python source files.",
       "parent": null
@@ -2055,7 +2124,7 @@
       "name": "parse",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 244,
+      "line": 260,
       "signature": "parse(self, path: Path, root: Path) -> list[Symbol]",
       "docstring": null,
       "parent": "PythonParser"
@@ -2064,7 +2133,7 @@
       "name": "_class_node",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 283,
+      "line": 299,
       "signature": "_class_node(self, node: ast.ClassDef, file: str, parent: Optional[str]) -> list[Symbol]",
       "docstring": null,
       "parent": "PythonParser"
@@ -2073,7 +2142,7 @@
       "name": "_function_node",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 323,
+      "line": 339,
       "signature": "_function_node(self, node: ast.FunctionDef | ast.AsyncFunctionDef, file: str, parent: Optional[str], is_async: bool, is_method: bool) -> Symbol",
       "docstring": null,
       "parent": "PythonParser"
@@ -2082,7 +2151,7 @@
       "name": "_arg_str",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 376,
+      "line": 392,
       "signature": "@staticmethod\n_arg_str(arg: ast.arg) -> str",
       "docstring": null,
       "parent": "PythonParser"
@@ -2091,7 +2160,7 @@
       "name": "_annotation_str",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 383,
+      "line": 399,
       "signature": "@staticmethod\n_annotation_str(node: Optional[ast.AST]) -> str",
       "docstring": null,
       "parent": "PythonParser"
@@ -2100,7 +2169,7 @@
       "name": "_import_statement",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 407,
+      "line": 423,
       "signature": "_import_statement(self, node: ast.Import | ast.ImportFrom) -> str",
       "docstring": null,
       "parent": "PythonParser"
@@ -2109,7 +2178,7 @@
       "name": "parser_for",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 426,
+      "line": 442,
       "signature": "parser_for(path: Path) -> Optional[BaseParser]",
       "docstring": null,
       "parent": null
@@ -2118,7 +2187,7 @@
       "name": "purpose_for",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 470,
+      "line": 486,
       "signature": "purpose_for(rel: str) -> str",
       "docstring": "Return a short human purpose line for a known component, else empty.",
       "parent": null
@@ -2127,7 +2196,7 @@
       "name": "build_tree",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 475,
+      "line": 491,
       "signature": "build_tree(root: Path) -> str",
       "docstring": "Build the Markdown directory tree.",
       "parent": null
@@ -2136,7 +2205,7 @@
       "name": "_collect_dir_lines",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 519,
+      "line": 535,
       "signature": "_collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str]",
       "docstring": "Recursively collect lines for a subdirectory.",
       "parent": null
@@ -2145,7 +2214,7 @@
       "name": "iter_source_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 557,
+      "line": 573,
       "signature": "iter_source_files(root: Path) -> list[Path]",
       "docstring": "Return all files eligible for tree inclusion (not ignored, not secret, not binary).",
       "parent": null
@@ -2154,7 +2223,7 @@
       "name": "iter_python_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 581,
+      "line": 597,
       "signature": "iter_python_files(root: Path) -> list[Path]",
       "docstring": "Return .py files eligible for symbol analysis.",
       "parent": null
@@ -2163,7 +2232,7 @@
       "name": "extract_symbols",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 586,
+      "line": 602,
       "signature": "extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])]",
       "docstring": "Extract symbols and import edges from all Python files.\n\nReturns ``(symbols, imports)`` where ``imports`` is a list of\n``{\"from\": ..., \"import\": ..., \"file\": ...}`` dicts.",
       "parent": null
@@ -2172,7 +2241,7 @@
       "name": "build_relationships",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 653,
+      "line": 669,
       "signature": "build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]]",
       "docstring": "Build module-level import relationships from resolved imports.",
       "parent": null
@@ -2181,7 +2250,7 @@
       "name": "write_symbols_md",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 708,
+      "line": 724,
       "signature": "write_symbols_md(symbols: list[Symbol]) -> str",
       "docstring": "Generate PROJECT_SYMBOLS.md content.",
       "parent": null
@@ -2190,25 +2259,52 @@
       "name": "write_project_map_json",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 771,
+      "line": 787,
       "signature": "write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)]",
       "docstring": "Assemble the project_map.json structure.",
+      "parent": null
+    },
+    {
+      "name": "build_map_contents",
+      "kind": "function",
+      "file": "scripts/generate_project_map.py",
+      "line": 816,
+      "signature": "build_map_contents(root: Path) -> dict[(str, str)]",
+      "docstring": "Build all three artefact contents in memory without writing anything.\n\nThe output is deterministic: repeated calls with an unchanged repository\nproduce byte-identical results.",
+      "parent": null
+    },
+    {
+      "name": "write_files",
+      "kind": "function",
+      "file": "scripts/generate_project_map.py",
+      "line": 861,
+      "signature": "write_files(contents: dict[(str, str)], map_dir: Path) -> None",
+      "docstring": "Write every artefact in *contents* into *map_dir*.",
+      "parent": null
+    },
+    {
+      "name": "check_files",
+      "kind": "function",
+      "file": "scripts/generate_project_map.py",
+      "line": 867,
+      "signature": "check_files(contents: dict[(str, str)], map_dir: Path) -> list[str]",
+      "docstring": "Compare *contents* with the files in *map_dir* without writing anything.\n\nReturns a list of human-readable problem messages (empty when everything\nis up to date).",
       "parent": null
     },
     {
       "name": "generate",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 794,
-      "signature": "generate() -> int",
-      "docstring": "Run the full generation pipeline. Returns 0 on success, non-zero on fatal error.",
+      "line": 885,
+      "signature": "generate(check: bool) -> int",
+      "docstring": "Run the full generation pipeline.\n\nWhen ``check`` is True nothing is written; the existing artefacts are\ncompared against a fresh in-memory build and a non-zero exit code is\nreturned on any discrepancy.",
       "parent": null
     },
     {
       "name": "main",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 852,
+      "line": 922,
       "signature": "main() -> None",
       "docstring": null,
       "parent": null
@@ -6102,6 +6198,168 @@
       "parent": null
     },
     {
+      "name": "tests/test_project_map.py",
+      "kind": "module",
+      "file": "tests/test_project_map.py",
+      "line": 1,
+      "signature": null,
+      "docstring": "Тесты генератора карты проекта (scripts/generate_project_map.py).\n\nПроверяются: фильтрация файлов, секреты, .gitignore, детерминированность,\nкорректность структуры трёх артефактов и режим ``--check``.",
+      "parent": null
+    },
+    {
+      "name": "_load_module",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 19,
+      "signature": "_load_module()",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "gen_mod",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 27,
+      "signature": "@pytest.fixture\ngen_mod()",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "tmp_repo",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 32,
+      "signature": "@pytest.fixture\ntmp_repo(tmp_path)",
+      "docstring": "Временный репозиторий с исходниками, секретами и .gitignore.",
+      "parent": null
+    },
+    {
+      "name": "_ignore_patterns",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 66,
+      "signature": "_ignore_patterns(mod, root: Path)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "_build",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 70,
+      "signature": "_build(gen_mod, root: Path)",
+      "docstring": "Собрать содержимое артефактов для репозитория *root*.",
+      "parent": null
+    },
+    {
+      "name": "test_secret_files_excluded",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 81,
+      "signature": "test_secret_files_excluded(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_gitignore_excluded",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 96,
+      "signature": "test_gitignore_excluded(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_is_ignored_custom_patterns",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 107,
+      "signature": "test_is_ignored_custom_patterns(gen_mod)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_symbols_have_required_keys",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 118,
+      "signature": "test_symbols_have_required_keys(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_symbols_match_ast",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 127,
+      "signature": "test_symbols_match_ast(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_relationships_captured",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 153,
+      "signature": "test_relationships_captured(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_tree_format",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 165,
+      "signature": "test_tree_format(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_json_structure",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 174,
+      "signature": "test_json_structure(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_determinism",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 195,
+      "signature": "test_determinism(gen_mod, tmp_repo, tmp_path)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_check_up_to_date",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 202,
+      "signature": "test_check_up_to_date(gen_mod, tmp_repo, tmp_path)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_check_detects_divergence_and_does_not_write",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 216,
+      "signature": "test_check_detects_divergence_and_does_not_write(gen_mod, tmp_repo, tmp_path)",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_single_module_change_only_affects_its_records",
+      "kind": "function",
+      "file": "tests/test_project_map.py",
+      "line": 238,
+      "signature": "test_single_module_change_only_affects_its_records(gen_mod, tmp_repo)",
+      "docstring": null,
+      "parent": null
+    },
+    {
       "name": "tests/test_router.py",
       "kind": "module",
       "file": "tests/test_router.py",
@@ -6258,8 +6516,8 @@
       "name": "test_missing_default_routing_id_raises_value_error",
       "kind": "function",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 43,
-      "signature": "@pytest.mark.xfail()\ntest_missing_default_routing_id_raises_value_error(monkeypatch)",
+      "line": 42,
+      "signature": "test_missing_default_routing_id_raises_value_error(monkeypatch)",
       "docstring": "Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization.",
       "parent": null
     },
@@ -6267,9 +6525,126 @@
       "name": "test_send_order_to_manager_propagates_forbidden_error",
       "kind": "function",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 64,
-      "signature": "@pytest.mark.xfail() @pytest.mark.asyncio\nasync test_send_order_to_manager_propagates_forbidden_error()",
+      "line": 62,
+      "signature": "@pytest.mark.asyncio\nasync test_send_order_to_manager_propagates_forbidden_error()",
       "docstring": "router._safe_send must propagate TelegramForbiddenError instead of swallowing it.",
+      "parent": null
+    },
+    {
+      "name": "tests/test_schema_alignment.py",
+      "kind": "module",
+      "file": "tests/test_schema_alignment.py",
+      "line": 1,
+      "signature": null,
+      "docstring": "Schema alignment tests for issue #5 (SQLAlchemy models ↔ Alembic migrations).\n\nThe database schema must be reproducible with ``alembic upgrade head`` alone.\n``Base.metadata.create_all`` is a development convenience, not the source of\ntruth, so every test here builds its database exclusively from the migration\nchain and then verifies that:\n\n* the migration chain has exactly one head and the database sits on it;\n* the ORM models insert and read rows without \"no such column\" errors;\n* Alembic autogenerate reports no difference between the migrated schema and\n  the models (``Alembic is the single schema source of truth``);\n* the agreed target schema (``docs/DB_SCHEMA.md``) is actually created and no\n  personal-data columns were (re)introduced;\n* the chain can be rolled back to ``base`` and re-applied on top of existing\n  data.",
+      "parent": null
+    },
+    {
+      "name": "_alembic_config",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 50,
+      "signature": "_alembic_config(db_url: str) -> AlembicConfig",
+      "docstring": "Return an Alembic config bound to *db_url* and this repository.",
+      "parent": null
+    },
+    {
+      "name": "_to_async_url",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 57,
+      "signature": "_to_async_url(db_url: str) -> str",
+      "docstring": "Convert a sync SQLite URL into its ``aiosqlite`` counterpart.",
+      "parent": null
+    },
+    {
+      "name": "_upgrade",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 62,
+      "signature": "_upgrade(db_url: str, revision: str) -> None",
+      "docstring": "Apply the migration chain up to *revision* on *db_url*.",
+      "parent": null
+    },
+    {
+      "name": "_columns",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 67,
+      "signature": "_columns(db_url: str, table: str) -> dict",
+      "docstring": "Return ``{column_name: column_info}`` for *table* in *db_url*.",
+      "parent": null
+    },
+    {
+      "name": "migrated_db_url",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 78,
+      "signature": "@pytest.fixture\nmigrated_db_url(tmp_path, monkeypatch) -> str",
+      "docstring": "Build a SQLite database using only ``alembic upgrade head``.\n\n``migrations/env.py`` overrides ``sqlalchemy.url`` with\n``config.DATABASE_URL``, so that module attribute is patched too — this\nkeeps the bot's real ``bot.db`` out of the test.\n\nReturns:\n    Sync SQLAlchemy URL of the migrated temporary database.",
+      "parent": null
+    },
+    {
+      "name": "test_migration_chain_has_single_head_and_database_is_on_it",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 94,
+      "signature": "test_migration_chain_has_single_head_and_database_is_on_it(migrated_db_url)",
+      "docstring": "Verify the chain has one head and the migrated database reached it.",
+      "parent": null
+    },
+    {
+      "name": "test_migrated_schema_matches_orm_metadata",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 111,
+      "signature": "test_migrated_schema_matches_orm_metadata(migrated_db_url)",
+      "docstring": "Verify autogenerate finds no drift between migrations and models.",
+      "parent": null
+    },
+    {
+      "name": "test_target_schema_contains_aligned_columns",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 124,
+      "signature": "test_target_schema_contains_aligned_columns(migrated_db_url)",
+      "docstring": "Verify the agreed target schema is created by the migration chain.",
+      "parent": null
+    },
+    {
+      "name": "test_personal_data_columns_are_absent_from_migrated_schema",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 148,
+      "signature": "test_personal_data_columns_are_absent_from_migrated_schema(migrated_db_url)",
+      "docstring": "Verify no personal-data column is (re)introduced by any migration.",
+      "parent": null
+    },
+    {
+      "name": "test_orm_models_round_trip_on_migrated_schema",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 157,
+      "signature": "@pytest.mark.asyncio\nasync test_orm_models_round_trip_on_migrated_schema(migrated_db_url)",
+      "docstring": "Verify ORM INSERT/SELECT works on a schema built only by Alembic.\n\nRegression test for issue #5: before the alignment migration every ORM\nINSERT sent columns (``users.language``, ``document_types.created_at``)\nthat the migration chain never created and failed with\n``OperationalError: no such column``.",
+      "parent": null
+    },
+    {
+      "name": "test_upgrade_from_previous_revision_backfills_user_language",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 224,
+      "signature": "test_upgrade_from_previous_revision_backfills_user_language(tmp_path, monkeypatch)",
+      "docstring": "Verify existing users receive the ``'en'`` default during the upgrade.",
+      "parent": null
+    },
+    {
+      "name": "test_downgrade_to_base_drops_every_table",
+      "kind": "function",
+      "file": "tests/test_schema_alignment.py",
+      "line": 253,
+      "signature": "test_downgrade_to_base_drops_every_table(tmp_path, monkeypatch)",
+      "docstring": "Verify the whole chain (including this alignment revision) is reversible.",
       "parent": null
     },
     {
@@ -8447,7 +8822,7 @@
       "import": "enum",
       "alias": null,
       "file": "db/models.py",
-      "line": 10
+      "line": 15
     },
     {
       "from": "datetime",
@@ -8455,7 +8830,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 11
+      "line": 16
     },
     {
       "from": "datetime",
@@ -8463,7 +8838,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 11
+      "line": 16
     },
     {
       "from": "typing",
@@ -8471,7 +8846,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 12
+      "line": 17
     },
     {
       "from": "sqlalchemy",
@@ -8479,7 +8854,15 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 14
+      "line": 19
+    },
+    {
+      "from": "sqlalchemy",
+      "import": "ForeignKey",
+      "alias": null,
+      "level": 0,
+      "file": "db/models.py",
+      "line": 19
     },
     {
       "from": "sqlalchemy",
@@ -8487,7 +8870,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 14
+      "line": 19
     },
     {
       "from": "sqlalchemy",
@@ -8495,7 +8878,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 14
+      "line": 19
     },
     {
       "from": "sqlalchemy",
@@ -8503,7 +8886,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 14
+      "line": 19
     },
     {
       "from": "sqlalchemy.orm",
@@ -8511,7 +8894,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 15
+      "line": 20
     },
     {
       "from": "sqlalchemy.orm",
@@ -8519,7 +8902,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 15
+      "line": 20
     },
     {
       "from": "sqlalchemy.orm",
@@ -8527,7 +8910,7 @@
       "alias": null,
       "level": 0,
       "file": "db/models.py",
-      "line": 15
+      "line": 20
     },
     {
       "from": "aiogram.fsm.state",
@@ -9428,6 +9811,37 @@
       "line": 12
     },
     {
+      "from": "typing",
+      "import": "Sequence",
+      "alias": null,
+      "level": 0,
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 38
+    },
+    {
+      "from": "typing",
+      "import": "Union",
+      "alias": null,
+      "level": 0,
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 38
+    },
+    {
+      "from": null,
+      "import": "sqlalchemy",
+      "alias": "sa",
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 40
+    },
+    {
+      "from": "alembic",
+      "import": "op",
+      "alias": null,
+      "level": 0,
+      "file": "migrations/versions/c4f1a9d7b2e3_align_models_with_migrations.py",
+      "line": 41
+    },
+    {
       "from": null,
       "import": "asyncio",
       "alias": null,
@@ -9475,52 +9889,43 @@
     },
     {
       "from": null,
-      "import": "ast",
+      "import": "argparse",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 23
     },
     {
       "from": null,
-      "import": "json",
+      "import": "ast",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 24
     },
     {
       "from": null,
-      "import": "os",
+      "import": "json",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 25
     },
     {
       "from": null,
-      "import": "re",
+      "import": "os",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 26
     },
     {
       "from": null,
-      "import": "sys",
+      "import": "re",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 27
     },
     {
-      "from": "datetime",
-      "import": "datetime",
+      "from": null,
+      "import": "sys",
       "alias": null,
-      "level": 0,
-      "file": "scripts/generate_project_map.py",
-      "line": 28
-    },
-    {
-      "from": "datetime",
-      "import": "timezone",
-      "alias": null,
-      "level": 0,
       "file": "scripts/generate_project_map.py",
       "line": 28
     },
@@ -10947,6 +11352,50 @@
       "line": 18
     },
     {
+      "from": "__future__",
+      "import": "annotations",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_project_map.py",
+      "line": 7
+    },
+    {
+      "from": null,
+      "import": "importlib.util",
+      "alias": null,
+      "file": "tests/test_project_map.py",
+      "line": 9
+    },
+    {
+      "from": null,
+      "import": "json",
+      "alias": null,
+      "file": "tests/test_project_map.py",
+      "line": 10
+    },
+    {
+      "from": null,
+      "import": "re",
+      "alias": null,
+      "file": "tests/test_project_map.py",
+      "line": 11
+    },
+    {
+      "from": "pathlib",
+      "import": "Path",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_project_map.py",
+      "line": 12
+    },
+    {
+      "from": null,
+      "import": "pytest",
+      "alias": null,
+      "file": "tests/test_project_map.py",
+      "line": 14
+    },
+    {
       "from": null,
       "import": "pytest",
       "alias": null,
@@ -11005,6 +11454,156 @@
       "level": 0,
       "file": "tests/test_routing_validation_and_errors.py",
       "line": 16
+    },
+    {
+      "from": "pathlib",
+      "import": "Path",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 18
+    },
+    {
+      "from": null,
+      "import": "pytest",
+      "alias": null,
+      "file": "tests/test_schema_alignment.py",
+      "line": 20
+    },
+    {
+      "from": "alembic",
+      "import": "command",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 21
+    },
+    {
+      "from": "alembic.autogenerate",
+      "import": "compare_metadata",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 22
+    },
+    {
+      "from": "alembic.config",
+      "import": "Config",
+      "alias": "AlembicConfig",
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 23
+    },
+    {
+      "from": "alembic.migration",
+      "import": "MigrationContext",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 24
+    },
+    {
+      "from": "alembic.script",
+      "import": "ScriptDirectory",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 25
+    },
+    {
+      "from": "sqlalchemy",
+      "import": "create_engine",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 26
+    },
+    {
+      "from": "sqlalchemy",
+      "import": "inspect",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 26
+    },
+    {
+      "from": "sqlalchemy",
+      "import": "select",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 26
+    },
+    {
+      "from": "sqlalchemy",
+      "import": "text",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 26
+    },
+    {
+      "from": "sqlalchemy.ext.asyncio",
+      "import": "async_sessionmaker",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 27
+    },
+    {
+      "from": "sqlalchemy.ext.asyncio",
+      "import": "create_async_engine",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 27
+    },
+    {
+      "from": null,
+      "import": "config",
+      "alias": "app_config",
+      "file": "tests/test_schema_alignment.py",
+      "line": 29
+    },
+    {
+      "from": "db.models",
+      "import": "Base",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 30
+    },
+    {
+      "from": "db.models",
+      "import": "DocumentType",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 30
+    },
+    {
+      "from": "db.models",
+      "import": "Order",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 30
+    },
+    {
+      "from": "db.models",
+      "import": "OrderItem",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 30
+    },
+    {
+      "from": "db.models",
+      "import": "User",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_schema_alignment.py",
+      "line": 30
     },
     {
       "from": null,
@@ -12213,6 +12812,36 @@
     {
       "from": "tests.test_routing_validation_and_errors",
       "to": "utils.router",
+      "type": "import"
+    },
+    {
+      "from": "tests.test_schema_alignment",
+      "to": "config",
+      "type": "import"
+    },
+    {
+      "from": "tests.test_schema_alignment",
+      "to": "db.models.Base",
+      "type": "import"
+    },
+    {
+      "from": "tests.test_schema_alignment",
+      "to": "db.models.DocumentType",
+      "type": "import"
+    },
+    {
+      "from": "tests.test_schema_alignment",
+      "to": "db.models.Order",
+      "type": "import"
+    },
+    {
+      "from": "tests.test_schema_alignment",
+      "to": "db.models.OrderItem",
+      "type": "import"
+    },
+    {
+      "from": "tests.test_schema_alignment",
+      "to": "db.models.User",
       "type": "import"
     },
     {
