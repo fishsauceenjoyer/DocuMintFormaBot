@@ -1491,48 +1491,51 @@ never writes secrets or ``.env`` contents into the generated artefacts.
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `MapError` | class | 85 | (Exception) |
-| `load_gitignore_patterns` | function | 94 | load_gitignore_patterns(root: Path) -> list[re.Pattern[str]] |
-| `is_ignored` | function | 137 | is_ignored(rel_path: Path) -> bool |
-| `is_secret` | function | 146 | is_secret(path: Path) -> bool |
-| `is_binary` | function | 152 | is_binary(path: Path) -> bool |
-| `should_scan_file` | function | 162 | should_scan_file(path: Path, root: Path) -> bool |
-| `Symbol` | class | 184 |  |
-| `Symbol.__init__` | method | 187 | __init__(self, name: str, kind: str, file: str, line: int, signature: Optional[str], docstring: Optional[str], parent: Optional[str]) -> None |
-| `Symbol.to_dict` | method | 205 | to_dict(self) -> dict[(str, Any)] |
-| `BaseParser` | class | 217 |  |
-| `BaseParser.can_parse` | method | 226 | can_parse(self, path: Path) -> bool |
-| `BaseParser.parse` | method | 229 | parse(self, path: Path, root: Path) -> list[Symbol] |
-| `BaseParser.rel_path` | method | 232 | rel_path(self, path: Path, root: Path) -> str |
-| `PythonParser` | class | 239 | (BaseParser) |
-| `PythonParser.parse` | method | 244 | parse(self, path: Path, root: Path) -> list[Symbol] |
-| `PythonParser._class_node` | method | 283 | _class_node(self, node: ast.ClassDef, file: str, parent: Optional[str]) -> list[Symbol] |
-| `PythonParser._function_node` | method | 323 | _function_node(self, node: ast.FunctionDef \| ast.AsyncFunctionDef, file: str, parent: Optional[str], is_async: bool, is_method: bool) -> Symbol |
-| `PythonParser._arg_str` | method | 376 | @staticmethod
+| `MapError` | class | 86 | (Exception) |
+| `load_gitignore_patterns` | function | 95 | load_gitignore_patterns(root: Path) -> list[re.Pattern[str]] |
+| `is_ignored` | function | 138 | is_ignored(rel_path: Path, patterns: Optional[list[re.Pattern[str]]]) -> bool |
+| `is_secret` | function | 156 | is_secret(path: Path) -> bool |
+| `is_binary` | function | 168 | is_binary(path: Path) -> bool |
+| `should_scan_file` | function | 178 | should_scan_file(path: Path, root: Path) -> bool |
+| `Symbol` | class | 200 |  |
+| `Symbol.__init__` | method | 203 | __init__(self, name: str, kind: str, file: str, line: int, signature: Optional[str], docstring: Optional[str], parent: Optional[str]) -> None |
+| `Symbol.to_dict` | method | 221 | to_dict(self) -> dict[(str, Any)] |
+| `BaseParser` | class | 233 |  |
+| `BaseParser.can_parse` | method | 242 | can_parse(self, path: Path) -> bool |
+| `BaseParser.parse` | method | 245 | parse(self, path: Path, root: Path) -> list[Symbol] |
+| `BaseParser.rel_path` | method | 248 | rel_path(self, path: Path, root: Path) -> str |
+| `PythonParser` | class | 255 | (BaseParser) |
+| `PythonParser.parse` | method | 260 | parse(self, path: Path, root: Path) -> list[Symbol] |
+| `PythonParser._class_node` | method | 299 | _class_node(self, node: ast.ClassDef, file: str, parent: Optional[str]) -> list[Symbol] |
+| `PythonParser._function_node` | method | 339 | _function_node(self, node: ast.FunctionDef \| ast.AsyncFunctionDef, file: str, parent: Optional[str], is_async: bool, is_method: bool) -> Symbol |
+| `PythonParser._arg_str` | method | 392 | @staticmethod
 _arg_str(arg: ast.arg) -> str |
-| `PythonParser._annotation_str` | method | 383 | @staticmethod
+| `PythonParser._annotation_str` | method | 399 | @staticmethod
 _annotation_str(node: Optional[ast.AST]) -> str |
-| `PythonParser._import_statement` | method | 407 | _import_statement(self, node: ast.Import \| ast.ImportFrom) -> str |
-| `parser_for` | function | 426 | parser_for(path: Path) -> Optional[BaseParser] |
-| `purpose_for` | function | 470 | purpose_for(rel: str) -> str |
-| `build_tree` | function | 475 | build_tree(root: Path) -> str |
-| `_collect_dir_lines` | function | 519 | _collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str] |
-| `iter_source_files` | function | 557 | iter_source_files(root: Path) -> list[Path] |
-| `iter_python_files` | function | 581 | iter_python_files(root: Path) -> list[Path] |
-| `extract_symbols` | function | 586 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
-| `build_relationships` | function | 653 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
-| `write_symbols_md` | function | 708 | write_symbols_md(symbols: list[Symbol]) -> str |
-| `write_project_map_json` | function | 771 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
-| `generate` | function | 794 | generate() -> int |
-| `main` | function | 852 | main() -> None |
+| `PythonParser._import_statement` | method | 423 | _import_statement(self, node: ast.Import \| ast.ImportFrom) -> str |
+| `parser_for` | function | 442 | parser_for(path: Path) -> Optional[BaseParser] |
+| `purpose_for` | function | 486 | purpose_for(rel: str) -> str |
+| `build_tree` | function | 491 | build_tree(root: Path) -> str |
+| `_collect_dir_lines` | function | 535 | _collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str] |
+| `iter_source_files` | function | 573 | iter_source_files(root: Path) -> list[Path] |
+| `iter_python_files` | function | 595 | iter_python_files(root: Path) -> list[Path] |
+| `extract_symbols` | function | 600 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
+| `build_relationships` | function | 667 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
+| `write_symbols_md` | function | 722 | write_symbols_md(symbols: list[Symbol]) -> str |
+| `write_project_map_json` | function | 785 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
+| `build_map_contents` | function | 814 | build_map_contents(root: Path) -> dict[(str, str)] |
+| `write_files` | function | 859 | write_files(contents: dict[(str, str)], map_dir: Path) -> None |
+| `check_files` | function | 865 | check_files(contents: dict[(str, str)], map_dir: Path) -> list[str] |
+| `generate` | function | 883 | generate(check: bool) -> int |
+| `main` | function | 920 | main() -> None |
 
 ### Docstrings
 
-#### `MapError` (class, line 85)
+#### `MapError` (class, line 86)
 
 Fatal error during map generation.
 
-#### `load_gitignore_patterns` (function, line 94)
+#### `load_gitignore_patterns` (function, line 95)
 
 Return compiled regexes for patterns found in ``.gitignore``.
 
@@ -1541,79 +1544,108 @@ trailing-slash directory markers, wildcards). This is intentionally
 lightweight — the hard-coded ``SKIP_DIRS`` covers the most important
 cases, and .gitignore is used as an additional filter.
 
-#### `is_ignored` (function, line 137)
+#### `is_ignored` (function, line 138)
 
 Return True if *rel_path* matches any .gitignore pattern.
 
-#### `is_secret` (function, line 146)
+``patterns`` overrides the module-level ``GITIGNORE_PATTERNS`` so the
+function can be tested against a custom ``.gitignore`` without touching
+the real repository.
+
+#### `is_secret` (function, line 156)
 
 Return True if *path* looks like a secret/config-with-keys file.
 
-#### `is_binary` (function, line 152)
+``.env.example`` is a public template, not a real secret, so it is
+intentionally excluded here.
+
+#### `is_binary` (function, line 168)
 
 Quick binary detection: NUL byte in the first 8 KiB.
 
-#### `should_scan_file` (function, line 162)
+#### `should_scan_file` (function, line 178)
 
 Decide whether a file should be included in symbol analysis.
 
-#### `Symbol` (class, line 184)
+#### `Symbol` (class, line 200)
 
 A single extracted code symbol.
 
-#### `BaseParser` (class, line 217)
+#### `BaseParser` (class, line 233)
 
 Base class for language-specific parsers.
 
 Subclasses implement ``can_parse`` and ``parse`` and register themselves
 in ``PARSERS``.
 
-#### `PythonParser` (class, line 239)
+#### `PythonParser` (class, line 255)
 
 AST-based parser for Python source files.
 
-#### `purpose_for` (function, line 470)
+#### `purpose_for` (function, line 486)
 
 Return a short human purpose line for a known component, else empty.
 
-#### `build_tree` (function, line 475)
+#### `build_tree` (function, line 491)
 
 Build the Markdown directory tree.
 
-#### `_collect_dir_lines` (function, line 519)
+#### `_collect_dir_lines` (function, line 535)
 
 Recursively collect lines for a subdirectory.
 
-#### `iter_source_files` (function, line 557)
+#### `iter_source_files` (function, line 573)
 
 Return all files eligible for tree inclusion (not ignored, not secret, not binary).
 
-#### `iter_python_files` (function, line 581)
+#### `iter_python_files` (function, line 595)
 
 Return .py files eligible for symbol analysis.
 
-#### `extract_symbols` (function, line 586)
+#### `extract_symbols` (function, line 600)
 
 Extract symbols and import edges from all Python files.
 
 Returns ``(symbols, imports)`` where ``imports`` is a list of
 ``{"from": ..., "import": ..., "file": ...}`` dicts.
 
-#### `build_relationships` (function, line 653)
+#### `build_relationships` (function, line 667)
 
 Build module-level import relationships from resolved imports.
 
-#### `write_symbols_md` (function, line 708)
+#### `write_symbols_md` (function, line 722)
 
 Generate PROJECT_SYMBOLS.md content.
 
-#### `write_project_map_json` (function, line 771)
+#### `write_project_map_json` (function, line 785)
 
 Assemble the project_map.json structure.
 
-#### `generate` (function, line 794)
+#### `build_map_contents` (function, line 814)
 
-Run the full generation pipeline. Returns 0 on success, non-zero on fatal error.
+Build all three artefact contents in memory without writing anything.
+
+The output is deterministic: repeated calls with an unchanged repository
+produce byte-identical results.
+
+#### `write_files` (function, line 859)
+
+Write every artefact in *contents* into *map_dir*.
+
+#### `check_files` (function, line 865)
+
+Compare *contents* with the files in *map_dir* without writing anything.
+
+Returns a list of human-readable problem messages (empty when everything
+is up to date).
+
+#### `generate` (function, line 883)
+
+Run the full generation pipeline.
+
+When ``check`` is True nothing is written; the existing artefacts are
+compared against a fresh in-memory build and a non-zero exit code is
+returned on any discrepancy.
 
 ## `scripts/pd_audit_search.py`
 
@@ -4086,9 +4118,8 @@ propagation fix is merged (TDD crash tests).
 | `_FailingBot` | class | 26 |  |
 | `_FailingBot.send_message` | method | 29 | async send_message(self, *args, **kwargs) |
 | `_FailingBot.send_photo` | method | 35 | async send_photo(self, *args, **kwargs) |
-| `test_missing_default_routing_id_raises_value_error` | function | 43 | @pytest.mark.xfail()
-test_missing_default_routing_id_raises_value_error(monkeypatch) |
-| `test_send_order_to_manager_propagates_forbidden_error` | function | 64 | @pytest.mark.xfail() @pytest.mark.asyncio
+| `test_missing_default_routing_id_raises_value_error` | function | 42 | test_missing_default_routing_id_raises_value_error(monkeypatch) |
+| `test_send_order_to_manager_propagates_forbidden_error` | function | 62 | @pytest.mark.asyncio
 async test_send_order_to_manager_propagates_forbidden_error() |
 
 ### Docstrings
@@ -4101,11 +4132,11 @@ Minimal TelegramMethod stub for constructing TelegramForbiddenError.
 
 Bot whose send_message raises TelegramForbiddenError.
 
-#### `test_missing_default_routing_id_raises_value_error` (function, line 43)
+#### `test_missing_default_routing_id_raises_value_error` (function, line 42)
 
 Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization.
 
-#### `test_send_order_to_manager_propagates_forbidden_error` (function, line 64)
+#### `test_send_order_to_manager_propagates_forbidden_error` (function, line 62)
 
 router._safe_send must propagate TelegramForbiddenError instead of swallowing it.
 

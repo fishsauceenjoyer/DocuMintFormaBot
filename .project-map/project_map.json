@@ -1,6 +1,5 @@
 {
-  "project_name": "DocuMintFormaBot",
-  "generated_at": "2026-12-01T11:17:41.922010+00:00",
+  "project_name": "DocuMintPR45_Resolution",
   "files": [
     {
       "path": ".clineignore",
@@ -8,14 +7,39 @@
       "size_bytes": 382
     },
     {
-      "path": ".clinerules",
+      "path": ".env.example",
       "is_python": false,
-      "size_bytes": 5903
+      "size_bytes": 1582
     },
     {
       "path": ".flake8",
       "is_python": false,
       "size_bytes": 171
+    },
+    {
+      "path": ".git",
+      "is_python": false,
+      "size_bytes": 98
+    },
+    {
+      "path": ".github/pull_request_description.md",
+      "is_python": false,
+      "size_bytes": 3034
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "is_python": false,
+      "size_bytes": 1064
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "is_python": false,
+      "size_bytes": 3310
+    },
+    {
+      "path": ".github/workflows/pr_management.yml",
+      "is_python": false,
+      "size_bytes": 2618
     },
     {
       "path": ".gitignore",
@@ -270,7 +294,7 @@
     {
       "path": "scripts/generate_project_map.py",
       "is_python": true,
-      "size_bytes": 29707
+      "size_bytes": 32206
     },
     {
       "path": "scripts/pd_audit_search.py",
@@ -450,7 +474,7 @@
     {
       "path": "tests/test_routing_validation_and_errors.py",
       "is_python": true,
-      "size_bytes": 2870
+      "size_bytes": 2692
     },
     {
       "path": "tests/test_security.py",
@@ -460,7 +484,7 @@
     {
       "path": "tests/test_services.py",
       "is_python": true,
-      "size_bytes": 341
+      "size_bytes": 355
     },
     {
       "path": "tests/test_start.py",
@@ -1929,7 +1953,7 @@
       "name": "MapError",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 85,
+      "line": 86,
       "signature": "(Exception)",
       "docstring": "Fatal error during map generation.",
       "parent": null
@@ -1938,7 +1962,7 @@
       "name": "load_gitignore_patterns",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 94,
+      "line": 95,
       "signature": "load_gitignore_patterns(root: Path) -> list[re.Pattern[str]]",
       "docstring": "Return compiled regexes for patterns found in ``.gitignore``.\n\nOnly a subset of gitignore syntax is supported (comments, blank lines,\ntrailing-slash directory markers, wildcards). This is intentionally\nlightweight — the hard-coded ``SKIP_DIRS`` covers the most important\ncases, and .gitignore is used as an additional filter.",
       "parent": null
@@ -1947,25 +1971,25 @@
       "name": "is_ignored",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 137,
-      "signature": "is_ignored(rel_path: Path) -> bool",
-      "docstring": "Return True if *rel_path* matches any .gitignore pattern.",
+      "line": 138,
+      "signature": "is_ignored(rel_path: Path, patterns: Optional[list[re.Pattern[str]]]) -> bool",
+      "docstring": "Return True if *rel_path* matches any .gitignore pattern.\n\n``patterns`` overrides the module-level ``GITIGNORE_PATTERNS`` so the\nfunction can be tested against a custom ``.gitignore`` without touching\nthe real repository.",
       "parent": null
     },
     {
       "name": "is_secret",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 146,
+      "line": 156,
       "signature": "is_secret(path: Path) -> bool",
-      "docstring": "Return True if *path* looks like a secret/config-with-keys file.",
+      "docstring": "Return True if *path* looks like a secret/config-with-keys file.\n\n``.env.example`` is a public template, not a real secret, so it is\nintentionally excluded here.",
       "parent": null
     },
     {
       "name": "is_binary",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 152,
+      "line": 168,
       "signature": "is_binary(path: Path) -> bool",
       "docstring": "Quick binary detection: NUL byte in the first 8 KiB.",
       "parent": null
@@ -1974,7 +1998,7 @@
       "name": "should_scan_file",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 162,
+      "line": 178,
       "signature": "should_scan_file(path: Path, root: Path) -> bool",
       "docstring": "Decide whether a file should be included in symbol analysis.",
       "parent": null
@@ -1983,7 +2007,7 @@
       "name": "Symbol",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 184,
+      "line": 200,
       "signature": "",
       "docstring": "A single extracted code symbol.",
       "parent": null
@@ -1992,7 +2016,7 @@
       "name": "__init__",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 187,
+      "line": 203,
       "signature": "__init__(self, name: str, kind: str, file: str, line: int, signature: Optional[str], docstring: Optional[str], parent: Optional[str]) -> None",
       "docstring": null,
       "parent": "Symbol"
@@ -2001,7 +2025,7 @@
       "name": "to_dict",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 205,
+      "line": 221,
       "signature": "to_dict(self) -> dict[(str, Any)]",
       "docstring": null,
       "parent": "Symbol"
@@ -2010,7 +2034,7 @@
       "name": "BaseParser",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 217,
+      "line": 233,
       "signature": "",
       "docstring": "Base class for language-specific parsers.\n\nSubclasses implement ``can_parse`` and ``parse`` and register themselves\nin ``PARSERS``.",
       "parent": null
@@ -2019,7 +2043,7 @@
       "name": "can_parse",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 226,
+      "line": 242,
       "signature": "can_parse(self, path: Path) -> bool",
       "docstring": null,
       "parent": "BaseParser"
@@ -2028,7 +2052,7 @@
       "name": "parse",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 229,
+      "line": 245,
       "signature": "parse(self, path: Path, root: Path) -> list[Symbol]",
       "docstring": null,
       "parent": "BaseParser"
@@ -2037,7 +2061,7 @@
       "name": "rel_path",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 232,
+      "line": 248,
       "signature": "rel_path(self, path: Path, root: Path) -> str",
       "docstring": null,
       "parent": "BaseParser"
@@ -2046,7 +2070,7 @@
       "name": "PythonParser",
       "kind": "class",
       "file": "scripts/generate_project_map.py",
-      "line": 239,
+      "line": 255,
       "signature": "(BaseParser)",
       "docstring": "AST-based parser for Python source files.",
       "parent": null
@@ -2055,7 +2079,7 @@
       "name": "parse",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 244,
+      "line": 260,
       "signature": "parse(self, path: Path, root: Path) -> list[Symbol]",
       "docstring": null,
       "parent": "PythonParser"
@@ -2064,7 +2088,7 @@
       "name": "_class_node",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 283,
+      "line": 299,
       "signature": "_class_node(self, node: ast.ClassDef, file: str, parent: Optional[str]) -> list[Symbol]",
       "docstring": null,
       "parent": "PythonParser"
@@ -2073,7 +2097,7 @@
       "name": "_function_node",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 323,
+      "line": 339,
       "signature": "_function_node(self, node: ast.FunctionDef | ast.AsyncFunctionDef, file: str, parent: Optional[str], is_async: bool, is_method: bool) -> Symbol",
       "docstring": null,
       "parent": "PythonParser"
@@ -2082,7 +2106,7 @@
       "name": "_arg_str",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 376,
+      "line": 392,
       "signature": "@staticmethod\n_arg_str(arg: ast.arg) -> str",
       "docstring": null,
       "parent": "PythonParser"
@@ -2091,7 +2115,7 @@
       "name": "_annotation_str",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 383,
+      "line": 399,
       "signature": "@staticmethod\n_annotation_str(node: Optional[ast.AST]) -> str",
       "docstring": null,
       "parent": "PythonParser"
@@ -2100,7 +2124,7 @@
       "name": "_import_statement",
       "kind": "method",
       "file": "scripts/generate_project_map.py",
-      "line": 407,
+      "line": 423,
       "signature": "_import_statement(self, node: ast.Import | ast.ImportFrom) -> str",
       "docstring": null,
       "parent": "PythonParser"
@@ -2109,7 +2133,7 @@
       "name": "parser_for",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 426,
+      "line": 442,
       "signature": "parser_for(path: Path) -> Optional[BaseParser]",
       "docstring": null,
       "parent": null
@@ -2118,7 +2142,7 @@
       "name": "purpose_for",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 470,
+      "line": 486,
       "signature": "purpose_for(rel: str) -> str",
       "docstring": "Return a short human purpose line for a known component, else empty.",
       "parent": null
@@ -2127,7 +2151,7 @@
       "name": "build_tree",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 475,
+      "line": 491,
       "signature": "build_tree(root: Path) -> str",
       "docstring": "Build the Markdown directory tree.",
       "parent": null
@@ -2136,7 +2160,7 @@
       "name": "_collect_dir_lines",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 519,
+      "line": 535,
       "signature": "_collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str]",
       "docstring": "Recursively collect lines for a subdirectory.",
       "parent": null
@@ -2145,7 +2169,7 @@
       "name": "iter_source_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 557,
+      "line": 573,
       "signature": "iter_source_files(root: Path) -> list[Path]",
       "docstring": "Return all files eligible for tree inclusion (not ignored, not secret, not binary).",
       "parent": null
@@ -2154,7 +2178,7 @@
       "name": "iter_python_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 581,
+      "line": 595,
       "signature": "iter_python_files(root: Path) -> list[Path]",
       "docstring": "Return .py files eligible for symbol analysis.",
       "parent": null
@@ -2163,7 +2187,7 @@
       "name": "extract_symbols",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 586,
+      "line": 600,
       "signature": "extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])]",
       "docstring": "Extract symbols and import edges from all Python files.\n\nReturns ``(symbols, imports)`` where ``imports`` is a list of\n``{\"from\": ..., \"import\": ..., \"file\": ...}`` dicts.",
       "parent": null
@@ -2172,7 +2196,7 @@
       "name": "build_relationships",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 653,
+      "line": 667,
       "signature": "build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]]",
       "docstring": "Build module-level import relationships from resolved imports.",
       "parent": null
@@ -2181,7 +2205,7 @@
       "name": "write_symbols_md",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 708,
+      "line": 722,
       "signature": "write_symbols_md(symbols: list[Symbol]) -> str",
       "docstring": "Generate PROJECT_SYMBOLS.md content.",
       "parent": null
@@ -2190,25 +2214,52 @@
       "name": "write_project_map_json",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 771,
+      "line": 785,
       "signature": "write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)]",
       "docstring": "Assemble the project_map.json structure.",
+      "parent": null
+    },
+    {
+      "name": "build_map_contents",
+      "kind": "function",
+      "file": "scripts/generate_project_map.py",
+      "line": 814,
+      "signature": "build_map_contents(root: Path) -> dict[(str, str)]",
+      "docstring": "Build all three artefact contents in memory without writing anything.\n\nThe output is deterministic: repeated calls with an unchanged repository\nproduce byte-identical results.",
+      "parent": null
+    },
+    {
+      "name": "write_files",
+      "kind": "function",
+      "file": "scripts/generate_project_map.py",
+      "line": 859,
+      "signature": "write_files(contents: dict[(str, str)], map_dir: Path) -> None",
+      "docstring": "Write every artefact in *contents* into *map_dir*.",
+      "parent": null
+    },
+    {
+      "name": "check_files",
+      "kind": "function",
+      "file": "scripts/generate_project_map.py",
+      "line": 865,
+      "signature": "check_files(contents: dict[(str, str)], map_dir: Path) -> list[str]",
+      "docstring": "Compare *contents* with the files in *map_dir* without writing anything.\n\nReturns a list of human-readable problem messages (empty when everything\nis up to date).",
       "parent": null
     },
     {
       "name": "generate",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 794,
-      "signature": "generate() -> int",
-      "docstring": "Run the full generation pipeline. Returns 0 on success, non-zero on fatal error.",
+      "line": 883,
+      "signature": "generate(check: bool) -> int",
+      "docstring": "Run the full generation pipeline.\n\nWhen ``check`` is True nothing is written; the existing artefacts are\ncompared against a fresh in-memory build and a non-zero exit code is\nreturned on any discrepancy.",
       "parent": null
     },
     {
       "name": "main",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 852,
+      "line": 920,
       "signature": "main() -> None",
       "docstring": null,
       "parent": null
@@ -6258,8 +6309,8 @@
       "name": "test_missing_default_routing_id_raises_value_error",
       "kind": "function",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 43,
-      "signature": "@pytest.mark.xfail()\ntest_missing_default_routing_id_raises_value_error(monkeypatch)",
+      "line": 42,
+      "signature": "test_missing_default_routing_id_raises_value_error(monkeypatch)",
       "docstring": "Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization.",
       "parent": null
     },
@@ -6267,8 +6318,8 @@
       "name": "test_send_order_to_manager_propagates_forbidden_error",
       "kind": "function",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 64,
-      "signature": "@pytest.mark.xfail() @pytest.mark.asyncio\nasync test_send_order_to_manager_propagates_forbidden_error()",
+      "line": 62,
+      "signature": "@pytest.mark.asyncio\nasync test_send_order_to_manager_propagates_forbidden_error()",
       "docstring": "router._safe_send must propagate TelegramForbiddenError instead of swallowing it.",
       "parent": null
     },
@@ -9475,52 +9526,43 @@
     },
     {
       "from": null,
-      "import": "ast",
+      "import": "argparse",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 23
     },
     {
       "from": null,
-      "import": "json",
+      "import": "ast",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 24
     },
     {
       "from": null,
-      "import": "os",
+      "import": "json",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 25
     },
     {
       "from": null,
-      "import": "re",
+      "import": "os",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 26
     },
     {
       "from": null,
-      "import": "sys",
+      "import": "re",
       "alias": null,
       "file": "scripts/generate_project_map.py",
       "line": 27
     },
     {
-      "from": "datetime",
-      "import": "datetime",
+      "from": null,
+      "import": "sys",
       "alias": null,
-      "level": 0,
-      "file": "scripts/generate_project_map.py",
-      "line": 28
-    },
-    {
-      "from": "datetime",
-      "import": "timezone",
-      "alias": null,
-      "level": 0,
       "file": "scripts/generate_project_map.py",
       "line": 28
     },
