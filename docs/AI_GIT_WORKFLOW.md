@@ -13,7 +13,7 @@
 
 | Тип задачи | Префикс ветки | Пример |
 |------------|---------------|--------|
-| Новая функциональность | `feature/` | `feature/payment-methods-rename` |
+| Новая функциональность | `feat/` | `feat/payment-methods-rename` |
 | Технический долг / инфраструктура | `chore/` | `chore/ai-infrastructure-upgrade` |
 | Исправление бага | `fix/` | `fix/order-tracking-null` |
 | Документация | `docs/` | `docs/api-usage-guide` |
@@ -68,17 +68,19 @@ git commit -m "wip"
 PR в ветку `main` открывается **только ОДИН раз** — когда:
 
 1. ✅ Весь сценарий автоматизации полностью завершен.
-2. ✅ Все локальные тесты горят зеленым (`uv run pytest`).
-3. ✅ Линтеры и статический анализ чистые (`uv run black --check .`, `uv run flake8 .`, `uv run mypy`).
-4. ✅ Аудит безопасности пройден (`uv run bandit`).
+2. ✅ Все локальные тесты горят зеленым (`.venv\Scripts\python.exe -m pytest -q`).
+3. ✅ Линтеры и статический анализ чистые (`.venv\Scripts\python.exe -m black --check .`, `.venv\Scripts\python.exe -m flake8 .`, `.venv\Scripts\python.exe -m mypy --explicit-package-bases --exclude '^tests/' .`).
+4. ✅ Аудит безопасности пройден (`.venv\Scripts\python.exe -m bandit -r handlers/ db/ utils/ data/ services/ fsm/ keyboards/ templates/ -f txt`).
 5. ✅ Ветка синхронизирована с актуальным `main` (нет конфликтов).
 
 ### Чек-лист перед открытием PR
 
 ```markdown
 - [ ] Все микро-коммиты собраны в один squash-коммит (автоматически через CI)
-- [ ] Тесты проходят локально
-- [ ] Линтеры чистые
+- [ ] Тесты проходят локально (`.venv\Scripts\python.exe -m pytest -q`)
+- [ ] Линтеры чистые (`.venv\Scripts\python.exe -m black --check .`, `.venv\Scripts\python.exe -m flake8 .`, `.venv\Scripts\python.exe -m mypy --explicit-package-bases --exclude '^tests/' .`)
+- [ ] Аудит безопасности пройден (`.venv\Scripts\python.exe -m bandit -r handlers/ db/ utils/ data/ services/ fsm/ keyboards/ templates/ -f txt`)
+- [ ] Сгенерирован проектный карт (`scripts/generate_project_map.py --check`)
 - [ ] Нет конфликтов с main
 - [ ] Описание PR содержит сводку всех изменений
 ```
@@ -106,9 +108,9 @@ main ─────────────────────────
 автоматически собрать в одну целевую ветку `feature/combined-release`:
 
 ```bash
-uv run python utils/merge_micro_branches.py            # выполнить сборку
-uv run python utils/merge_micro_branches.py --dry-run  # показать план без изменений
-uv run python utils/merge_micro_branches.py --target feature/my-release  # своя ветка
+.\venv\Scripts\python.exe utils/merge_micro_branches.py            # выполнить сборку
+.\venv\Scripts\python.exe utils/merge_micro_branches.py --dry-run  # показать план без изменений
+.\venv\Scripts\python.exe utils/merge_micro_branches.py --target feat/my-release  # своя ветка
 ```
 
 Скрипт:
@@ -122,8 +124,15 @@ uv run python utils/merge_micro_branches.py --target feature/my-release  # св�
 
 | Правило | Описание |
 |---------|----------|
-| **Одна задача = одна ветка** | `feature/`, `chore/`, `fix/`, `docs/` |
+| **Одна задача = одна ветка** | `feat/`, `chore/`, `fix/`, `docs/` |
 | **Микро-коммиты разрешены** | Внутри ветки, с префиксами `feat:`, `fix:`, `test:` и т.д. |
 | **Один финальный PR** | Только когда всё готово и тесты зелёные |
 | **Squash and Merge** | CI принудительно объединяет микро-коммиты в один |
 | **Микро-ветки** | Собираются скриптом `utils/merge_micro_branches.py` |
+
+> **⚠️ Важное примечание про `.clinerules`:**
+> - Запрещены операторы `&&` и `||` — используйте `;` или отдельные строки
+> - Для `git` всегда добавляйте `--no-pager`
+> - Интерактивные пейджеры запрещены — используйте `--no-pager`
+> - Все утилиты Python запускаются через `.venv\Scripts\` (не `uv run`)
+> - Не используйте `2>/dev/null` и Unix-утилиты (`head`, `tail`, `grep`)
