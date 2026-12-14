@@ -9,7 +9,7 @@
     {
       "path": ".clinerules",
       "is_python": false,
-      "size_bytes": 5903
+      "size_bytes": 8633
     },
     {
       "path": ".env.example",
@@ -29,7 +29,7 @@
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
       "is_python": false,
-      "size_bytes": 1064
+      "size_bytes": 1293
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -55,11 +55,6 @@
       "path": "alembic.ini",
       "is_python": false,
       "size_bytes": 5356
-    },
-    {
-      "path": "AUDIT_REPORT.md",
-      "is_python": false,
-      "size_bytes": 4744
     },
     {
       "path": "config/__init__.py",
@@ -157,11 +152,6 @@
       "size_bytes": 4877
     },
     {
-      "path": "docs/cleanup_illegal_services.md",
-      "is_python": false,
-      "size_bytes": 8994
-    },
-    {
       "path": "docs/DB_SCHEMA.md",
       "is_python": false,
       "size_bytes": 11355
@@ -174,12 +164,12 @@
     {
       "path": "docs/PD_AUDIT.md",
       "is_python": false,
-      "size_bytes": 43317
+      "size_bytes": 12555
     },
     {
       "path": "docs/README.md",
       "is_python": false,
-      "size_bytes": 1575
+      "size_bytes": 2012
     },
     {
       "path": "docs/TECHNICAL_DEBT_REPORT.md",
@@ -287,19 +277,9 @@
       "size_bytes": 5643
     },
     {
-      "path": "MR_CODE_REVIEW.md",
-      "is_python": false,
-      "size_bytes": 2434
-    },
-    {
       "path": "mypy.ini",
       "is_python": false,
       "size_bytes": 86
-    },
-    {
-      "path": "PULL_REQUEST_ROUTING.md",
-      "is_python": false,
-      "size_bytes": 6481
     },
     {
       "path": "pyproject.toml",
@@ -309,7 +289,7 @@
     {
       "path": "README.md",
       "is_python": false,
-      "size_bytes": 9061
+      "size_bytes": 14801
     },
     {
       "path": "scripts/check_db.py",
