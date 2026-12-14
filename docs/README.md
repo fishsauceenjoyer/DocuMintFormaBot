@@ -1,49 +1,29 @@
-# Screenshots
+# Documentation Index — DocuMintFormaBot
 
-Below are placeholder screenshots showing the main user flows of the bot.
-Replace these with real screenshots when you have a running bot instance.
-
-## 1. Main Menu (`/start`)
-
-![Main menu](screenshots/main_menu.png)
-*Main menu with available document types.*
-
-## 2. Document Selection & Quantity
-
-![Document choice](screenshots/document_choice.png)
-*User selects a document type, sees the price, and chooses quantity.*
-
-## 3. Field Filling
-
-![Field filling](screenshots/field_filling.png)
-*User fills in document fields one by one with validation hints.*
-
-## 4. Payment & Confirmation
-
-![Payment](screenshots/payment.png)
-*Payment method selection and order confirmation.*
+This directory contains architectural notes, database guides, security audits, and workflow conventions for the **DocuMintFormaBot** QA & DevOps sandbox.
 
 ---
 
-> **Note:** Generate real screenshots by running the bot locally or in Docker,
-> then opening a chat with it in Telegram.
+## Available Guides & Reports
+
+| Document | Description |
+| :--- | :--- |
+| [`AI_GIT_WORKFLOW.md`](./AI_GIT_WORKFLOW.md) | Branching strategy, atomic commit conventions, and Squash-and-Merge rules for AI agents. |
+| [`BUSINESS_CONFIG_GUIDE.md`](./BUSINESS_CONFIG_GUIDE.md) | Structure of `data/business_config.py`, pricing rules, and validation patterns. |
+| [`DB_SCHEMA.md`](./DB_SCHEMA.md) | Async SQLAlchemy models and database schema overview. |
+| [`DB_TESTING.md`](./DB_TESTING.md) | Database isolation patterns and Alembic migration testing setup. |
+| [`PD_AUDIT.md`](./PD_AUDIT.md) | Personal data (PD) audit report and data minimization checks. |
+| [`TEST_COVERAGE_PLAN.md`](./TEST_COVERAGE_PLAN.md) | Test suite design, negative path assertions, and coverage priorities. |
+| [`TECHNICAL_DEBT_REPORT.md`](./TECHNICAL_DEBT_REPORT.md) | Audit of service layer debt and refactoring candidates. |
 
 ---
 
-## Quality Pipeline
+## Quality Pipeline Overview
 
-See [README.md](../README.md#quality-pipeline-cicd) for the full Quality Gates
-description. In short: every push to any `feat/*` or `fix/*` branch and every PR runs `black`, `flake8`,
-`mypy`, `bandit`, and `pytest` in sequence. The test job only starts if the
-quality/security job passes.
+Every Pull Request into `main` must pass automated Quality Gates defined in `.github/workflows/ci.yml` and `.pre-commit-config.yaml`:
 
-## AI-Driven QA Prompts
-
-The repository ships with 6 prompt templates in `../prompts/` for Cline/Obsidian:
-
-- `security_audit_deepseek.md` — Security Auditor
-- `mutation_tester_cline.md` — Mutant Killer
-- `config_tz_validator.md` — Business-Logic Validator
-- `role_pr_reviewer.md` — PR Reviewer
-- `role_developer.md` — Developer
-- `role_qa_automation.md` — QA Automation Engineer
+1. **Static Analysis & Formatting:** `black --check`, `isort --check-only`, `flake8`, and `mypy --explicit-package-bases --exclude '^tests/'`.
+2. **SAST Security Audit:** `bandit` scan across application packages (`handlers/`, `db/`, `utils/`, `data/`, `services/`, `fsm/`, `keyboards/`, `templates/`).
+3. **Repository Map Verification:** `scripts/generate_project_map.py --check` ensures `.project-map/` stays synchronized with the codebase.
+4. **Automated Tests & Reporting:** `pytest` suite (440+ unit and integration tests) with Allure reporting deployed to GitHub Pages.
+5. **Mutation Testing:** Custom AST mutator (`scripts/run_mutations.py`) verifies test resilience against business rule mutations.
