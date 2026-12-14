@@ -6,6 +6,7 @@ Covers:
 """
 
 import datetime
+import logging
 import os
 import sys
 
@@ -241,3 +242,34 @@ class TestLoggingMiddleware:
                 await middleware(mock_handler, message, {})
 
         mock_logger.error.assert_called_once()
+
+    @pytest.mark.asyncio
+    async def test_does_not_log_raw_message_text(self, caplog):
+        """Verify raw user text is not written to logs (privacy).
+
+        Only the fact that a text message arrived is logged; its content
+        is redacted so personal data never hits the logs.
+        """
+        from utils.middleware import LoggingMiddleware
+
+        message = Message(
+            message_id=1,
+            date=datetime.datetime.now(),
+            chat=Chat(id=123, type="private"),
+            from_user=User(
+                id=123, is_bot=False, first_name="Test", username="testuser"
+            ),
+            text="Мой телефон +48 123 456 789, почта secret@example.com",
+        )
+
+        middleware = LoggingMiddleware()
+        mock_handler = AsyncMock()
+
+        with caplog.at_level(logging.INFO, logger="utils.middleware"):
+            await middleware(mock_handler, message, {})
+
+        mock_handler.assert_awaited_once_with(message, {})
+        assert "[text redacted]" in caplog.text
+        assert "Мой телефон" not in caplog.text
+        assert "+48 123 456 789" not in caplog.text
+        assert "secret@example.com" not in caplog.text

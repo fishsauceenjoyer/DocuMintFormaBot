@@ -86,13 +86,15 @@ class LoggingMiddleware(BaseMiddleware):
             user = event.from_user
             if user is not None and event.text:
                 logger.info(
-                    f"Message from @{user.username or 'unknown'} (ID: {user.id}): "
-                    f"{event.text[:100]}"
+                    "Message from @%s (ID: %s): [text redacted]",
+                    user.username or "unknown",
+                    user.id,
                 )
             elif user is not None:
                 logger.info(
-                    "Non-text message from "
-                    f"@{user.username or 'unknown'} (ID: {user.id})"
+                    "Non-text message from @%s (ID: %s)",
+                    user.username or "unknown",
+                    user.id,
                 )
 
         elif isinstance(event, CallbackQuery):

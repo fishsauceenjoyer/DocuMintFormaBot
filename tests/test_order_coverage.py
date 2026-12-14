@@ -398,6 +398,8 @@ class TestProcessDocumentField:
         notify_kwargs = mock_notify.call_args[1]
         assert notify_kwargs["field_name"] == "size"
         assert notify_kwargs["field_type"] == "text"
+        # Rejected raw value must NOT be part of the admin notification
+        assert "raw_value" not in notify_kwargs
         # Field must NOT be stored
         session = await get_user_session(123)
         assert "size" not in session["temp_item_data"]
@@ -640,7 +642,6 @@ class TestNotifyAdminValidationError:
                 user_id=123,
                 field_name="size",
                 field_type="text",
-                raw_value="<script>alert(1)</script>",
                 error_message="Invalid characters detected",
             )
 
@@ -649,6 +650,9 @@ class TestNotifyAdminValidationError:
         sent_text = message.bot.sent_messages[0]["text"]
         assert "size" in sent_text
         assert "Invalid characters" in sent_text
+        # Rejected input must NOT be forwarded to the admin
+        assert "<script>alert(1)</script>" not in sent_text
+        assert "Введено" not in sent_text
 
     @pytest.mark.asyncio
     async def test_does_not_crash_without_default_routing(self):
@@ -666,7 +670,6 @@ class TestNotifyAdminValidationError:
                 user_id=123,
                 field_name="test",
                 field_type="text",
-                raw_value="bad input",
                 error_message="error",
             )
 
@@ -686,6 +689,5 @@ class TestNotifyAdminValidationError:
                 user_id=123,
                 field_name="test",
                 field_type="text",
-                raw_value="bad",
                 error_message="error",
             )
