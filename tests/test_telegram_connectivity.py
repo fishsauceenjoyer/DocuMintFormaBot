@@ -36,6 +36,7 @@ Usage
 import logging
 
 import pytest
+
 from conftest import (  # type: ignore[attr-defined]
     _bot_token_available,
     _telegram_api_reachable,

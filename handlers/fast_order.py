@@ -5,6 +5,7 @@ in one free-form message, bypassing the step-by-step FSM.
 """
 
 import logging
+
 from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -84,9 +85,8 @@ async def process_fast_order(message: Message, state: FSMContext):
         await message.answer(i18n.get("error_bot_error", language=lang))
         return
 
-    from utils.sanitizer import sanitize_for_telegram
-
     from keyboards.buttons import main_menu_keyboard
+    from utils.sanitizer import sanitize_for_telegram
 
     safe_message = sanitize_for_telegram(message.text)
     safe_username = sanitize_for_telegram(user.username or "unknown")

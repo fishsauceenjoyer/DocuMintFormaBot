@@ -10,7 +10,6 @@ import importlib
 import os
 
 import pytest
-
 from aiogram.exceptions import TelegramForbiddenError
 
 from utils import router

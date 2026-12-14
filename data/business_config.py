@@ -87,14 +87,11 @@ def _service_to_template(service: Any) -> Dict[str, Any]:
 
 
 DOCUMENT_TEMPLATES: Dict[str, Dict[str, Any]] = {
-    service.id: _service_to_template(service)
-    for service in _loader.get_all_services()
+    service.id: _service_to_template(service) for service in _loader.get_all_services()
 }
 
 # ──────────────────────────────────────────────────────────────────────────
-ROUTING_KEYS: Dict[str, str] = (
-    dict(_loader.base.routing_keys) if _loader.base else {}
-)
+ROUTING_KEYS: Dict[str, str] = dict(_loader.base.routing_keys) if _loader.base else {}
 
 DELIVERY_PRICE_PLN: int = (
     int(_loader.base.delivery["price"]["PLN"]) if _loader.base else 20

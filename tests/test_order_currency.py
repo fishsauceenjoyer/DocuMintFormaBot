@@ -3,8 +3,8 @@
 import pytest
 from sqlalchemy import select
 
-from db.models import Order
 from db.crud import create_order, get_order_by_id
+from db.models import Order
 
 
 @pytest.mark.asyncio

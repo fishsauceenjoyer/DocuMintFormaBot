@@ -17,12 +17,11 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 from sqlalchemy import select
 
-from aiogram.types import CallbackQuery, Message
-from services.pricing import currency_symbol, document_price, delivery_price
 from db.crud import AsyncSessionLocal, create_order, create_order_item
 from db.models import Order
 from fsm.states import OrderState
 from keyboards.buttons import choice_keyboard, delivery_keyboard, quantity_keyboard
+from services.pricing import currency_symbol, delivery_price, document_price
 from templates.documents import get_template
 from utils.i18n import get_i18n, user_language
 

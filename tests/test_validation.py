@@ -567,7 +567,6 @@ class TestQuantityBoundaryValues:
         self, qty_data, should_accept, mock_fsm, clean_user_sessions
     ):
         from conftest import MockCallback  # type: ignore[import-not-found]
-
         from handlers.order import process_document_choice, process_quantity
 
         # Set up session by choosing a document first
