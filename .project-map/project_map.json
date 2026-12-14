@@ -34,7 +34,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "is_python": false,
-      "size_bytes": 2785
+      "size_bytes": 3259
     },
     {
       "path": ".github/workflows/pr_management.yml",
@@ -44,7 +44,7 @@
     {
       "path": ".gitignore",
       "is_python": false,
-      "size_bytes": 549
+      "size_bytes": 577
     },
     {
       "path": ".pre-commit-config.yaml",
@@ -309,7 +309,7 @@
     {
       "path": "README.md",
       "is_python": false,
-      "size_bytes": 26932
+      "size_bytes": 9061
     },
     {
       "path": "scripts/check_db.py",
