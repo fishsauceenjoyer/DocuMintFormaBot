@@ -22,26 +22,6 @@
       "size_bytes": 90
     },
     {
-      "path": ".github/pull_request_description.md",
-      "is_python": false,
-      "size_bytes": 3034
-    },
-    {
-      "path": ".github/PULL_REQUEST_TEMPLATE.md",
-      "is_python": false,
-      "size_bytes": 1064
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "is_python": false,
-      "size_bytes": 2785
-    },
-    {
-      "path": ".github/workflows/pr_management.yml",
-      "is_python": false,
-      "size_bytes": 2618
-    },
-    {
       "path": ".gitignore",
       "is_python": false,
       "size_bytes": 549
@@ -120,11 +100,6 @@
       "path": "db/models.py",
       "is_python": true,
       "size_bytes": 7515
-    },
-    {
-      "path": "debug_skip.py",
-      "is_python": true,
-      "size_bytes": 727
     },
     {
       "path": "docker-compose.yml",
@@ -309,7 +284,7 @@
     {
       "path": "scripts/generate_project_map.py",
       "is_python": true,
-      "size_bytes": 32206
+      "size_bytes": 32256
     },
     {
       "path": "scripts/pd_audit_search.py",
@@ -2257,7 +2232,7 @@
       "name": "iter_python_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 595,
+      "line": 597,
       "signature": "iter_python_files(root: Path) -> list[Path]",
       "docstring": "Return .py files eligible for symbol analysis.",
       "parent": null
@@ -2266,7 +2241,7 @@
       "name": "extract_symbols",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 600,
+      "line": 602,
       "signature": "extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])]",
       "docstring": "Extract symbols and import edges from all Python files.\n\nReturns ``(symbols, imports)`` where ``imports`` is a list of\n``{\"from\": ..., \"import\": ..., \"file\": ...}`` dicts.",
       "parent": null
@@ -2275,7 +2250,7 @@
       "name": "build_relationships",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 667,
+      "line": 669,
       "signature": "build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]]",
       "docstring": "Build module-level import relationships from resolved imports.",
       "parent": null
@@ -2284,7 +2259,7 @@
       "name": "write_symbols_md",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 722,
+      "line": 724,
       "signature": "write_symbols_md(symbols: list[Symbol]) -> str",
       "docstring": "Generate PROJECT_SYMBOLS.md content.",
       "parent": null
@@ -2293,7 +2268,7 @@
       "name": "write_project_map_json",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 785,
+      "line": 787,
       "signature": "write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)]",
       "docstring": "Assemble the project_map.json structure.",
       "parent": null
@@ -2302,7 +2277,7 @@
       "name": "build_map_contents",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 814,
+      "line": 816,
       "signature": "build_map_contents(root: Path) -> dict[(str, str)]",
       "docstring": "Build all three artefact contents in memory without writing anything.\n\nThe output is deterministic: repeated calls with an unchanged repository\nproduce byte-identical results.",
       "parent": null
@@ -2311,7 +2286,7 @@
       "name": "write_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 859,
+      "line": 861,
       "signature": "write_files(contents: dict[(str, str)], map_dir: Path) -> None",
       "docstring": "Write every artefact in *contents* into *map_dir*.",
       "parent": null
@@ -2320,7 +2295,7 @@
       "name": "check_files",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 865,
+      "line": 867,
       "signature": "check_files(contents: dict[(str, str)], map_dir: Path) -> list[str]",
       "docstring": "Compare *contents* with the files in *map_dir* without writing anything.\n\nReturns a list of human-readable problem messages (empty when everything\nis up to date).",
       "parent": null
@@ -2329,7 +2304,7 @@
       "name": "generate",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 883,
+      "line": 885,
       "signature": "generate(check: bool) -> int",
       "docstring": "Run the full generation pipeline.\n\nWhen ``check`` is True nothing is written; the existing artefacts are\ncompared against a fresh in-memory build and a non-zero exit code is\nreturned on any discrepancy.",
       "parent": null
@@ -2338,7 +2313,7 @@
       "name": "main",
       "kind": "function",
       "file": "scripts/generate_project_map.py",
-      "line": 920,
+      "line": 922,
       "signature": "main() -> None",
       "docstring": null,
       "parent": null
@@ -8945,21 +8920,6 @@
       "level": 0,
       "file": "db/models.py",
       "line": 20
-    },
-    {
-      "from": "pathlib",
-      "import": "Path",
-      "alias": null,
-      "level": 0,
-      "file": "debug_skip.py",
-      "line": 1
-    },
-    {
-      "from": null,
-      "import": "os",
-      "alias": null,
-      "file": "debug_skip.py",
-      "line": 2
     },
     {
       "from": "aiogram.fsm.state",
