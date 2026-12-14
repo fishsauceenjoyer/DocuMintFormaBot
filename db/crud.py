@@ -15,11 +15,7 @@ from datetime import datetime, timezone
 from typing import List, Optional, cast
 
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import (
-    AsyncSession,
-    async_sessionmaker,
-    create_async_engine,
-)
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from config import DATABASE_URL
 from db.models import Base, DocumentType, Order, OrderItem, User

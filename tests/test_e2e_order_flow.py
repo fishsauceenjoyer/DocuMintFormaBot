@@ -57,7 +57,6 @@ async def test_e2e_full_order_flow(clean_user_sessions, mock_order_db):
     # process_quantity checks isinstance(callback.message, Message) and
     # isinstance(callback.from_user). Use conftest MockMessage (inherits Message).
     from conftest import MockMessage as RealMockMessage
-
     from handlers.order import process_quantity
 
     callback2 = MockCallback(data="qty_2", user_id=user_id)

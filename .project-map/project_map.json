@@ -1,10 +1,15 @@
 {
-  "project_name": "DocuMintIssue15",
+  "project_name": "DocuMintFormaBot",
   "files": [
     {
       "path": ".clineignore",
       "is_python": false,
       "size_bytes": 382
+    },
+    {
+      "path": ".clinerules",
+      "is_python": false,
+      "size_bytes": 5903
     },
     {
       "path": ".env.example",
@@ -15,11 +20,6 @@
       "path": ".flake8",
       "is_python": false,
       "size_bytes": 171
-    },
-    {
-      "path": ".git",
-      "is_python": false,
-      "size_bytes": 90
     },
     {
       "path": ".github/pull_request_description.md",
@@ -34,7 +34,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "is_python": false,
-      "size_bytes": 2785
+      "size_bytes": 3259
     },
     {
       "path": ".github/workflows/pr_management.yml",
@@ -44,12 +44,12 @@
     {
       "path": ".gitignore",
       "is_python": false,
-      "size_bytes": 549
+      "size_bytes": 577
     },
     {
       "path": ".pre-commit-config.yaml",
       "is_python": false,
-      "size_bytes": 418
+      "size_bytes": 714
     },
     {
       "path": "alembic.ini",
@@ -99,12 +99,12 @@
     {
       "path": "data/business_config.py",
       "is_python": true,
-      "size_bytes": 5569
+      "size_bytes": 5556
     },
     {
       "path": "data/business_config_demo.py",
       "is_python": true,
-      "size_bytes": 9250
+      "size_bytes": 9222
     },
     {
       "path": "db/__init__.py",
@@ -114,17 +114,12 @@
     {
       "path": "db/crud.py",
       "is_python": true,
-      "size_bytes": 18810
+      "size_bytes": 18789
     },
     {
       "path": "db/models.py",
       "is_python": true,
       "size_bytes": 7515
-    },
-    {
-      "path": "debug_skip.py",
-      "is_python": true,
-      "size_bytes": 727
     },
     {
       "path": "docker-compose.yml",
@@ -135,6 +130,21 @@
       "path": "Dockerfile",
       "is_python": false,
       "size_bytes": 1580
+    },
+    {
+      "path": "docs/ai/PROJECT_FACTS.json",
+      "is_python": false,
+      "size_bytes": 18950
+    },
+    {
+      "path": "docs/ai/PROJECT_FACTS.md",
+      "is_python": false,
+      "size_bytes": 31895
+    },
+    {
+      "path": "docs/ai/UNKNOWN_AREAS.md",
+      "is_python": false,
+      "size_bytes": 5533
     },
     {
       "path": "docs/AI_GIT_WORKFLOW.md",
@@ -164,7 +174,7 @@
     {
       "path": "docs/PD_AUDIT.md",
       "is_python": false,
-      "size_bytes": 12555
+      "size_bytes": 43317
     },
     {
       "path": "docs/README.md",
@@ -199,7 +209,7 @@
     {
       "path": "handlers/order.py",
       "is_python": true,
-      "size_bytes": 34997
+      "size_bytes": 34947
     },
     {
       "path": "handlers/start.py",
@@ -299,7 +309,7 @@
     {
       "path": "README.md",
       "is_python": false,
-      "size_bytes": 26932
+      "size_bytes": 9061
     },
     {
       "path": "scripts/check_db.py",
@@ -334,7 +344,7 @@
     {
       "path": "services/order_manager.py",
       "is_python": true,
-      "size_bytes": 3195
+      "size_bytes": 3167
     },
     {
       "path": "services/pricing.py",
@@ -434,7 +444,7 @@
     {
       "path": "tests/test_e2e_order_flow.py",
       "is_python": true,
-      "size_bytes": 11712
+      "size_bytes": 11710
     },
     {
       "path": "tests/test_fast_order.py",
@@ -494,7 +504,7 @@
     {
       "path": "tests/test_routing_validation_and_errors.py",
       "is_python": true,
-      "size_bytes": 2692
+      "size_bytes": 2690
     },
     {
       "path": "tests/test_schema_alignment.py",
@@ -504,12 +514,12 @@
     {
       "path": "tests/test_security.py",
       "is_python": true,
-      "size_bytes": 9691
+      "size_bytes": 9689
     },
     {
       "path": "tests/test_services.py",
       "is_python": true,
-      "size_bytes": 355
+      "size_bytes": 341
     },
     {
       "path": "tests/test_start.py",
@@ -524,12 +534,12 @@
     {
       "path": "tests/test_telegram_connectivity.py",
       "is_python": true,
-      "size_bytes": 4403
+      "size_bytes": 4405
     },
     {
       "path": "tests/test_validation.py",
       "is_python": true,
-      "size_bytes": 22550
+      "size_bytes": 22548
     },
     {
       "path": "tests/test_validation_parametrized.py",
@@ -579,7 +589,7 @@
     {
       "path": "utils/validation.py",
       "is_python": true,
-      "size_bytes": 12452
+      "size_bytes": 12412
     },
     {
       "path": "uv.lock",
@@ -844,7 +854,7 @@
       "name": "get_template",
       "kind": "function",
       "file": "data/business_config.py",
-      "line": 111,
+      "line": 108,
       "signature": "get_template(doc_code: str) -> Optional[Dict[(str, Any)]]",
       "docstring": null,
       "parent": null
@@ -853,7 +863,7 @@
       "name": "get_all_templates",
       "kind": "function",
       "file": "data/business_config.py",
-      "line": 115,
+      "line": 112,
       "signature": "get_all_templates() -> List[tuple]",
       "docstring": null,
       "parent": null
@@ -862,7 +872,7 @@
       "name": "get_price_pln",
       "kind": "function",
       "file": "data/business_config.py",
-      "line": 119,
+      "line": 116,
       "signature": "get_price_pln(doc_code: str) -> int",
       "docstring": null,
       "parent": null
@@ -871,7 +881,7 @@
       "name": "get_price_eur",
       "kind": "function",
       "file": "data/business_config.py",
-      "line": 124,
+      "line": 121,
       "signature": "get_price_eur(doc_code: str) -> int",
       "docstring": null,
       "parent": null
@@ -952,7 +962,7 @@
       "name": "_async_url",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 28,
+      "line": 24,
       "signature": "_async_url(url: str) -> str",
       "docstring": "Convert a sync SQLAlchemy URL to its async driver equivalent.\n\n- ``postgresql://`` → ``postgresql+asyncpg://``\n- ``sqlite:///`` → ``sqlite+aiosqlite:///``\n- ``postgresql+psycopg2://`` → ``postgresql+asyncpg://``",
       "parent": null
@@ -961,7 +971,7 @@
       "name": "get_db",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 61,
+      "line": 57,
       "signature": "async get_db()",
       "docstring": "Асинхронный генератор для получения сессии базы данных.\n\nИспользуется в качестве зависимости для получения объекта AsyncSession.\nАвтоматически закрывает сессию после использования.\n\nYields:\n    AsyncSession: Асинхронная сессия SQLAlchemy для работы с БД.",
       "parent": null
@@ -970,7 +980,7 @@
       "name": "get_user_by_username",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 76,
+      "line": 72,
       "signature": "async get_user_by_username(db: AsyncSession, username: str) -> Optional[User]",
       "docstring": "Находит пользователя по его username в Telegram.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    username: Username пользователя Telegram.\n\nReturns:\n    Объект User или None, если пользователь не найден.",
       "parent": null
@@ -979,7 +989,7 @@
       "name": "get_user_by_id",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 91,
+      "line": 87,
       "signature": "async get_user_by_id(db: AsyncSession, user_id: int) -> Optional[User]",
       "docstring": "Находит пользователя по его ID в локальной БД.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    user_id: ID пользователя в локальной БД (не Telegram).\n\nReturns:\n    Объект User или None, если пользователь не найден.",
       "parent": null
@@ -988,7 +998,7 @@
       "name": "create_user",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 106,
+      "line": 102,
       "signature": "async create_user(db: AsyncSession, username: str, chat_id: Optional[int], role: str) -> User",
       "docstring": "Создаёт нового пользователя.\n\nЕсли пользователь с таким username уже существует — будет ошибка\nцелостности данных (нужна проверка перед вызовом).\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    username: Username пользователя Telegram.\n    chat_id: ID чата Telegram (опционально).\n    role: Роль пользователя (user/manager/admin).\n\nReturns:\n    Созданный объект User.",
       "parent": null
@@ -997,7 +1007,7 @@
       "name": "update_user_chat_id",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 131,
+      "line": 127,
       "signature": "async update_user_chat_id(db: AsyncSession, user: User, chat_id: int)",
       "docstring": "Обновляет chat_id пользователя.\n\nИспользуется для сохранения актуального ID чата,\nчтобы бот мог отправлять пользователю уведомления.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    user: Объект пользователя для обновления.\n    chat_id: Новый ID чата Telegram.",
       "parent": null
@@ -1006,7 +1016,7 @@
       "name": "update_user_language",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 148,
+      "line": 144,
       "signature": "async update_user_language(db: AsyncSession, user: User, language: str)",
       "docstring": "Обновляет выбранный язык интерфейса пользователя.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    user: Объект пользователя для обновления.\n    language: Код языка ('uk' или 'ru').",
       "parent": null
@@ -1015,7 +1025,7 @@
       "name": "get_document_type",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 163,
+      "line": 159,
       "signature": "async get_document_type(db: AsyncSession, code: str) -> Optional[DocumentType]",
       "docstring": "Находит тип документа по его коду.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    code: Код типа документа (например, poster_terminator1).\n\nReturns:\n    Объект DocumentType или None, если не найден.",
       "parent": null
@@ -1024,7 +1034,7 @@
       "name": "get_all_document_types",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 178,
+      "line": 174,
       "signature": "async get_all_document_types(db: AsyncSession) -> List[DocumentType]",
       "docstring": "Возвращает все активные типы документов.\n\nФильтрует только те типы, у которых is_active = True.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n\nReturns:\n    Список активных объектов DocumentType.",
       "parent": null
@@ -1033,7 +1043,7 @@
       "name": "create_order",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 197,
+      "line": 193,
       "signature": "async create_order(db: AsyncSession, order_id: str, user_id: int, total_price: int, currency: str, status: str, payment_method: Optional[str], payment_proof_file_id: Optional[str], delivery: Optional[dict], documents: Optional[list], commit: bool) -> Order",
       "docstring": "Создаёт новый заказ в базе данных.\n\nСохраняет все данные заказа: номер, сумму, способ оплаты,\nдоказательство оплаты, данные доставки и JSON с содержимым.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    order_id: Уникальный номер заказа (ORDER_XXXXXXXX).\n    user_id: ID пользователя в локальной БД.\n    total_price: Итоговая сумма заказа в злотых.\n    status: Начальный статус заказа.\n    payment_method: Способ оплаты (blik/uah/usdt).\n    payment_proof_file_id: File_id фото/документа чека.\n    delivery: Словарь с данными доставки (name, phone, email, paczkomat).\n    documents: Список словарей с данными заказанных документов.\n    commit: Если True, закоммитить транзакцию сразу (для standalone-вызова).\n            Если False, транзакцию управляет вызывающий код.\n\nReturns:\n    Созданный объект Order.",
       "parent": null
@@ -1042,7 +1052,7 @@
       "name": "get_order_by_id",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 255,
+      "line": 251,
       "signature": "async get_order_by_id(db: AsyncSession, order_id: str) -> Optional[Order]",
       "docstring": "Находит заказ по его номеру.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    order_id: Номер заказа (ORDER_XXXXXXXX).\n\nReturns:\n    Объект Order или None, если не найден.",
       "parent": null
@@ -1051,7 +1061,7 @@
       "name": "get_orders_by_user",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 270,
+      "line": 266,
       "signature": "async get_orders_by_user(db: AsyncSession, user_id: int) -> List[Order]",
       "docstring": "Возвращает все заказы пользователя, отсортированные по дате (сначала новые).\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    user_id: ID пользователя в локальной БД.\n\nReturns:\n    Список заказов пользователя.",
       "parent": null
@@ -1060,7 +1070,7 @@
       "name": "update_order_status",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 287,
+      "line": 283,
       "signature": "async update_order_status(db: AsyncSession, order: Order, status: str)",
       "docstring": "Обновляет статус заказа.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    order: Объект заказа для обновления.\n    status: Новый статус (см. OrderStatus enum).",
       "parent": null
@@ -1069,7 +1079,7 @@
       "name": "update_order_tracking",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 301,
+      "line": 297,
       "signature": "async update_order_tracking(db: AsyncSession, order: Order, tracking_number: str)",
       "docstring": "Добавляет трек-номер к заказу и меняет статус на \"shipped\".\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    order: Объект заказа для обновления.\n    tracking_number: Трек-номер почтовой службы.",
       "parent": null
@@ -1078,7 +1088,7 @@
       "name": "update_order_payment_proof",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 316,
+      "line": 312,
       "signature": "async update_order_payment_proof(db: AsyncSession, order: Order, file_id: str)",
       "docstring": "Сохраняет file_id подтверждения оплаты и меняет статус на \"paid\".\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    order: Объект заказа для обновления.\n    file_id: File_id фото/документа с чеком оплаты.",
       "parent": null
@@ -1087,7 +1097,7 @@
       "name": "get_all_orders",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 331,
+      "line": 327,
       "signature": "async get_all_orders(db: AsyncSession) -> List[Order]",
       "docstring": "Возвращает все заказы из базы данных, отсортированные по дате (сначала новые).\n\nArgs:\n    db: Асинхронная сессия базы данных.\n\nReturns:\n    Список всех заказов.",
       "parent": null
@@ -1096,7 +1106,7 @@
       "name": "get_orders_by_status",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 345,
+      "line": 341,
       "signature": "async get_orders_by_status(db: AsyncSession, status: str) -> List[Order]",
       "docstring": "Возвращает заказы с указанным статусом.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    status: Статус для фильтрации (см. OrderStatus enum).\n\nReturns:\n    Список заказов с указанным статусом.",
       "parent": null
@@ -1105,7 +1115,7 @@
       "name": "get_order_stats",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 362,
+      "line": 358,
       "signature": "async get_order_stats(db: AsyncSession) -> dict",
       "docstring": "Возвращает статистику по заказам.\n\nArgs:\n    db: Асинхронная сессия базы данных.\n\nReturns:\n    Словарь с ключами total, pending, paid, processing,\n    ready, shipped, completed, cancelled.",
       "parent": null
@@ -1114,7 +1124,7 @@
       "name": "create_order_item",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 420,
+      "line": 416,
       "signature": "async create_order_item(db: AsyncSession, order_id: int, document_type: str, quantity: int, unit_price: int, data: Optional[dict], commit: bool) -> OrderItem",
       "docstring": "Создаёт позицию заказа (отдельный тип документа с количеством).\n\nArgs:\n    db: Асинхронная сессия базы данных.\n    order_id: ID заказа в локальной БД.\n    document_type: Код типа документа.\n    quantity: Количество экземпляров.\n    unit_price: Цена за единицу в злотых.\n    data: JSON-данные с заполненными полями документа.\n    commit: Если True, закоммитить транзакцию сразу (для standalone-вызова).\n            Если False, транзакцию управляет вызывающий код.\n\nReturns:\n    Созданный объект OrderItem.",
       "parent": null
@@ -1123,7 +1133,7 @@
       "name": "init_default_document_types",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 462,
+      "line": 458,
       "signature": "async init_default_document_types(db: AsyncSession)",
       "docstring": "Инициализирует типы документов по умолчанию, если они ещё не созданы.\n\nДобавляет стандартные типы из демо-конфига (консульские услуги)\nс базовыми ценами и настройками маршрутизации.\n\nArgs:\n    db: Асинхронная сессия базы данных для добавления записей.",
       "parent": null
@@ -1132,7 +1142,7 @@
       "name": "init_db",
       "kind": "function",
       "file": "db/crud.py",
-      "line": 494,
+      "line": 490,
       "signature": "async init_db()",
       "docstring": "Полная инициализация базы данных: создание таблиц и наполнение данными.\n\nВыполняется при первом запуске для создания структуры БД\nи добавления стандартных типов документов.",
       "parent": null
@@ -1253,15 +1263,6 @@
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "OrderItem"
-    },
-    {
-      "name": "debug_skip.py",
-      "kind": "module",
-      "file": "debug_skip.py",
-      "line": 1,
-      "signature": null,
-      "docstring": null,
-      "parent": null
     },
     {
       "name": "fsm/states.py",
@@ -1411,7 +1412,7 @@
       "name": "callback_fast_order",
       "kind": "function",
       "file": "handlers/fast_order.py",
-      "line": 25,
+      "line": 26,
       "signature": "@router.callback_query()\nasync callback_fast_order(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"I'm a regular customer\" button (fast order).\n\nAsks the user to enter their login or phone number for verification,\nthen forwards the request to the manager without pre-payment.",
       "parent": null
@@ -1420,7 +1421,7 @@
       "name": "process_fast_order",
       "kind": "function",
       "file": "handlers/fast_order.py",
-      "line": 59,
+      "line": 60,
       "signature": "@router.message()\nasync process_fast_order(message: Message, state: FSMContext)",
       "docstring": "Handle fast-order message from the user.\n\nForwards the raw message directly to the manager for manual processing.",
       "parent": null
@@ -1447,7 +1448,7 @@
       "name": "_doc_name",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 40,
+      "line": 39,
       "signature": "_doc_name(template: Dict[(str, Any)], language: str) -> str",
       "docstring": "Return the document name in the requested language.\n\nFalls back: language → en → ru → first found.",
       "parent": null
@@ -1456,7 +1457,7 @@
       "name": "calculate_total_price",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 56,
+      "line": 55,
       "signature": "calculate_total_price(session: Dict[(str, Any)]) -> int",
       "docstring": "Calculate the total order price including delivery.\n\nArgs:\n    session: User session dictionary.\n\nReturns:\n    Total price in the session's currency.",
       "parent": null
@@ -1465,7 +1466,7 @@
       "name": "fallback_choosing_document",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 81,
+      "line": 80,
       "signature": "@router.message()\nasync fallback_choosing_document(message: Message, state: FSMContext)",
       "docstring": "Fallback: user sent text instead of choosing a document button.",
       "parent": null
@@ -1474,7 +1475,7 @@
       "name": "process_document_choice",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 91,
+      "line": 90,
       "signature": "@router.callback_query()\nasync process_document_choice(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle document type selection.\n\nLoads the template, shows price info and asks for quantity.",
       "parent": null
@@ -1483,7 +1484,7 @@
       "name": "fallback_entering_quantity",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 150,
+      "line": 149,
       "signature": "@router.message()\nasync fallback_entering_quantity(message: Message, state: FSMContext)",
       "docstring": "Fallback: user sent text instead of choosing quantity.",
       "parent": null
@@ -1492,7 +1493,7 @@
       "name": "process_quantity",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 160,
+      "line": 159,
       "signature": "@router.callback_query()\nasync process_quantity(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle quantity selection (1–5).",
       "parent": null
@@ -1501,7 +1502,7 @@
       "name": "ask_document_fields",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 196,
+      "line": 195,
       "signature": "async ask_document_fields(message: Message, user_id: int, state: FSMContext)",
       "docstring": "Recursively ask the user to fill in document fields.",
       "parent": null
@@ -1510,7 +1511,7 @@
       "name": "_notify_admin_validation_error",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 299,
+      "line": 298,
       "signature": "async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, raw_value: str, error_message: str)",
       "docstring": "Send a validation error notification to the admin.\n\nArgs:\n    message: The user's original message.\n    user_id: Telegram user ID.\n    field_name: The field ID that failed validation.\n    field_type: The expected field type.\n    raw_value: The raw input that failed.\n    error_message: The validation error description.",
       "parent": null
@@ -1519,7 +1520,7 @@
       "name": "process_document_field",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 356,
+      "line": 355,
       "signature": "@router.message()\nasync process_document_field(message: Message, state: FSMContext)",
       "docstring": "Handle field value input from the user with validation.",
       "parent": null
@@ -1528,7 +1529,7 @@
       "name": "process_choice_field",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 443,
+      "line": 442,
       "signature": "@router.callback_query()\nasync process_choice_field(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle inline choice selection for a \"choice\" field.\n\nCallback data format: ``choice_{field_id}_{value}``. The field_id may\ncontain underscores, so we split with maxsplit=2.",
       "parent": null
@@ -1537,7 +1538,7 @@
       "name": "fallback_asking_delivery",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 534,
+      "line": 533,
       "signature": "@router.message()\nasync fallback_asking_delivery(message: Message, state: FSMContext)",
       "docstring": "Fallback: user sent text instead of choosing delivery option.",
       "parent": null
@@ -1546,7 +1547,7 @@
       "name": "process_delivery_choice",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 544,
+      "line": 543,
       "signature": "@router.callback_query()\nasync process_delivery_choice(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle delivery choice (yes / no).",
       "parent": null
@@ -1555,7 +1556,7 @@
       "name": "save_delivery",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 594,
+      "line": 593,
       "signature": "@router.message()\nasync save_delivery(message: Message, state: FSMContext)",
       "docstring": "Save delivery details from the user.",
       "parent": null
@@ -1564,7 +1565,7 @@
       "name": "fallback_choosing_payment",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 655,
+      "line": 654,
       "signature": "@router.message()\nasync fallback_choosing_payment(message: Message, state: FSMContext)",
       "docstring": "Fallback: user sent text instead of choosing payment method.",
       "parent": null
@@ -1573,7 +1574,7 @@
       "name": "process_payment",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 665,
+      "line": 664,
       "signature": "@router.callback_query()\nasync process_payment(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle payment method selection.",
       "parent": null
@@ -1582,7 +1583,7 @@
       "name": "process_payment_proof",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 703,
+      "line": 702,
       "signature": "@router.message()\nasync process_payment_proof(message: Message, state: FSMContext)",
       "docstring": "Handle payment proof — photo or PDF receipt.",
       "parent": null
@@ -1591,7 +1592,7 @@
       "name": "callback_add_more",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 823,
+      "line": 822,
       "signature": "@router.callback_query()\nasync callback_add_more(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"Add more\" button — show document list again.",
       "parent": null
@@ -1600,7 +1601,7 @@
       "name": "callback_clear_cart",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 849,
+      "line": 848,
       "signature": "@router.callback_query()\nasync callback_clear_cart(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"Clear cart\" button.",
       "parent": null
@@ -1609,7 +1610,7 @@
       "name": "callback_checkout",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 878,
+      "line": 877,
       "signature": "@router.callback_query()\nasync callback_checkout(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"Proceed to payment\" — show cart summary and payment options.",
       "parent": null
@@ -1618,7 +1619,7 @@
       "name": "_generate_order_id",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 947,
+      "line": 946,
       "signature": "async _generate_order_id() -> str",
       "docstring": "Generate a unique order ID with collision checking.\n\nFormat: ORDER_YYYYMMDD_XXXX (date + 4 random hex chars).",
       "parent": null
@@ -1627,7 +1628,7 @@
       "name": "get_user_session",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 967,
+      "line": 966,
       "signature": "async get_user_session(user_id: int) -> Dict[(str, Any)]",
       "docstring": "Return the user session, creating a new one if necessary.\n\nArgs:\n    user_id: Telegram user ID.\n\nReturns:\n    Session dictionary.",
       "parent": null
@@ -2455,7 +2456,7 @@
       "name": "OrderManager",
       "kind": "class",
       "file": "services/order_manager.py",
-      "line": 23,
+      "line": 17,
       "signature": "",
       "docstring": "High-level order API used by handlers and future services.",
       "parent": null
@@ -2464,7 +2465,7 @@
       "name": "create_order",
       "kind": "method",
       "file": "services/order_manager.py",
-      "line": 26,
+      "line": 20,
       "signature": "async create_order(self, order_data: dict) -> Order",
       "docstring": "Create order header plus line items in one transaction.\n\nArgs:\n    order_data: Payload with keys matching db.crud.create_order().\n\nReturns:\n    Created Order ORM instance.",
       "parent": "OrderManager"
@@ -2473,7 +2474,7 @@
       "name": "update_status",
       "kind": "method",
       "file": "services/order_manager.py",
-      "line": 65,
+      "line": 59,
       "signature": "async update_status(self, order_number: str, status: str) -> Optional[Order]",
       "docstring": "Update order status by order_id string.\n\nArgs:\n    order_number: External order ID like ORDER_XXXXXX.\n    status: New status string.\n\nReturns:\n    Updated Order or None if not found.",
       "parent": "OrderManager"
@@ -2482,7 +2483,7 @@
       "name": "get_order",
       "kind": "method",
       "file": "services/order_manager.py",
-      "line": 85,
+      "line": 79,
       "signature": "async get_order(self, order_number: str) -> Optional[Order]",
       "docstring": "Fetch order by external order_id.\n\nArgs:\n    order_number: External order ID like ORDER_XXXXXX.\n\nReturns:\n    Order instance or None.",
       "parent": "OrderManager"
@@ -4948,7 +4949,7 @@
       "name": "test_e2e_cancel_flow",
       "kind": "function",
       "file": "tests/test_e2e_order_flow.py",
-      "line": 185,
+      "line": 184,
       "signature": "@pytest.mark.asyncio\nasync test_e2e_cancel_flow(clean_user_sessions)",
       "docstring": "Test the cancel flow: user starts order, then cancels to main menu.",
       "parent": null
@@ -4957,7 +4958,7 @@
       "name": "test_e2e_admin_flow",
       "kind": "function",
       "file": "tests/test_e2e_order_flow.py",
-      "line": 221,
+      "line": 220,
       "signature": "@pytest.mark.skip() @pytest.mark.asyncio\nasync test_e2e_admin_flow(clean_user_sessions)",
       "docstring": "Test admin flow: send document to client.",
       "parent": null
@@ -6514,7 +6515,7 @@
       "name": "_DummyTelegramMethod",
       "kind": "class",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 19,
+      "line": 18,
       "signature": "",
       "docstring": "Minimal TelegramMethod stub for constructing TelegramForbiddenError.",
       "parent": null
@@ -6523,7 +6524,7 @@
       "name": "_FailingBot",
       "kind": "class",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 26,
+      "line": 25,
       "signature": "",
       "docstring": "Bot whose send_message raises TelegramForbiddenError.",
       "parent": null
@@ -6532,7 +6533,7 @@
       "name": "send_message",
       "kind": "method",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 29,
+      "line": 28,
       "signature": "async send_message(self, *args, **kwargs)",
       "docstring": null,
       "parent": "_FailingBot"
@@ -6541,7 +6542,7 @@
       "name": "send_photo",
       "kind": "method",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 35,
+      "line": 34,
       "signature": "async send_photo(self, *args, **kwargs)",
       "docstring": null,
       "parent": "_FailingBot"
@@ -6550,7 +6551,7 @@
       "name": "test_missing_default_routing_id_raises_value_error",
       "kind": "function",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 42,
+      "line": 41,
       "signature": "test_missing_default_routing_id_raises_value_error(monkeypatch)",
       "docstring": "Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization.",
       "parent": null
@@ -6559,7 +6560,7 @@
       "name": "test_send_order_to_manager_propagates_forbidden_error",
       "kind": "function",
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 62,
+      "line": 61,
       "signature": "@pytest.mark.asyncio\nasync test_send_order_to_manager_propagates_forbidden_error()",
       "docstring": "router._safe_send must propagate TelegramForbiddenError instead of swallowing it.",
       "parent": null
@@ -6694,7 +6695,7 @@
       "name": "TestSQLInjection",
       "kind": "class",
       "file": "tests/test_security.py",
-      "line": 22,
+      "line": 21,
       "signature": "",
       "docstring": "Verify SQL-injection payloads are stored unchanged and never executed.",
       "parent": null
@@ -6703,7 +6704,7 @@
       "name": "test_sql_injection_stored_as_is",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 25,
+      "line": 24,
       "signature": "async test_sql_injection_stored_as_is(self, mock_db_session)",
       "docstring": "A DROP TABLE attempt must be saved as plain text, not executed.",
       "parent": "TestSQLInjection"
@@ -6712,7 +6713,7 @@
       "name": "test_sql_injection_in_delivery_email_stored_as_is",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 58,
+      "line": 57,
       "signature": "async test_sql_injection_in_delivery_email_stored_as_is(self, mock_db_session)",
       "docstring": "A crafted email field with SQL syntax is stored without execution.",
       "parent": "TestSQLInjection"
@@ -6721,7 +6722,7 @@
       "name": "TestMarkdownInjection",
       "kind": "class",
       "file": "tests/test_security.py",
-      "line": 79,
+      "line": 78,
       "signature": "",
       "docstring": "Verify Markdown links and formatting are neutralised for the manager.",
       "parent": null
@@ -6730,7 +6731,7 @@
       "name": "test_sanitize_for_telegram_escapes_markdown_link",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 82,
+      "line": 81,
       "signature": "test_sanitize_for_telegram_escapes_markdown_link(self)",
       "docstring": "[click](http://evil.com) must become plain text, not a link.",
       "parent": "TestMarkdownInjection"
@@ -6739,7 +6740,7 @@
       "name": "test_sanitize_for_telegram_escapes_all_special_chars",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 94,
+      "line": 93,
       "signature": "test_sanitize_for_telegram_escapes_all_special_chars(self)",
       "docstring": "All Markdown special characters are backslash-escaped.",
       "parent": "TestMarkdownInjection"
@@ -6748,7 +6749,7 @@
       "name": "test_manager_message_contains_escaped_link",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 105,
+      "line": 104,
       "signature": "@pytest.mark.asyncio\nasync test_manager_message_contains_escaped_link(self, monkeypatch)",
       "docstring": "The manager notification must not contain a clickable link.",
       "parent": "TestMarkdownInjection"
@@ -6757,7 +6758,7 @@
       "name": "TestLongInput",
       "kind": "class",
       "file": "tests/test_security.py",
-      "line": 180,
+      "line": 179,
       "signature": "",
       "docstring": "Verify very long input is truncated or rejected without crashing.",
       "parent": null
@@ -6766,7 +6767,7 @@
       "name": "test_sanitize_for_telegram_truncates_10000_chars",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 183,
+      "line": 182,
       "signature": "test_sanitize_for_telegram_truncates_10000_chars(self)",
       "docstring": "10000-char input is truncated to the sanitizer limit.",
       "parent": "TestLongInput"
@@ -6775,7 +6776,7 @@
       "name": "test_validate_field_value_rejects_10000_chars",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 194,
+      "line": 193,
       "signature": "test_validate_field_value_rejects_10000_chars(self)",
       "docstring": "Field validation rejects input longer than the field max length.",
       "parent": "TestLongInput"
@@ -6784,7 +6785,7 @@
       "name": "test_truncate_for_storage_caps_at_db_column_size",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 207,
+      "line": 206,
       "signature": "test_truncate_for_storage_caps_at_db_column_size(self)",
       "docstring": "truncate_for_storage never returns more than the column size.",
       "parent": "TestLongInput"
@@ -6793,7 +6794,7 @@
       "name": "TestDeliveryAndFastOrderSanitization",
       "kind": "class",
       "file": "tests/test_security.py",
-      "line": 214,
+      "line": 213,
       "signature": "",
       "docstring": "Verify user-controlled values are sanitized before forwarding.",
       "parent": null
@@ -6802,7 +6803,7 @@
       "name": "test_delivery_fields_stored_capped_but_not_escaped",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 217,
+      "line": 216,
       "signature": "test_delivery_fields_stored_capped_but_not_escaped(self, mock_db_session)",
       "docstring": "Delivery values are stored unchanged (length-capped); escaping happens\nlater in utils.router when composing the manager message.",
       "parent": "TestDeliveryAndFastOrderSanitization"
@@ -6811,7 +6812,7 @@
       "name": "test_fast_order_text_is_sanitized",
       "kind": "method",
       "file": "tests/test_security.py",
-      "line": 244,
+      "line": 243,
       "signature": "test_fast_order_text_is_sanitized(self)",
       "docstring": "Fast-order free text is sanitized before forwarding to the manager.",
       "parent": "TestDeliveryAndFastOrderSanitization"
@@ -7081,7 +7082,7 @@
       "name": "test_telegram_api_dns_resolves",
       "kind": "function",
       "file": "tests/test_telegram_connectivity.py",
-      "line": 53,
+      "line": 54,
       "signature": "@pytest.mark.skip()\ntest_telegram_api_dns_resolves() -> None",
       "docstring": "Verify that ``api.telegram.org`` resolves to at least one IP address.\n\nThis test **never** makes an HTTP request — only a DNS lookup followed\nby a TCP connect socket check.  It is safe to run in fully offline\nenvironments: it will simply return ``False`` and log the outcome\nwithout failing.\n\nThe test always passes.  Its real value is the *side-effect*: the\nsession-scoped ``telegram_available`` fixture reuses the same\n``_telegram_api_reachable()`` helper and records the result for every\nother test in the suite.",
       "parent": null
@@ -7090,7 +7091,7 @@
       "name": "test_telegram_getme",
       "kind": "function",
       "file": "tests/test_telegram_connectivity.py",
-      "line": 93,
+      "line": 94,
       "signature": "@pytest.mark.asyncio\nasync test_telegram_getme(request: pytest.FixtureRequest, telegram_available: bool) -> None",
       "docstring": "Optional smoke test: call ``getMe`` on the real Bot API.\n\nThis test runs **only** when ``--with-real-api`` is passed on the\nCLI *and* ``api.telegram.org`` is reachable *and* a real ``BOT_TOKEN``\nis set.  In all other cases it is skipped.",
       "parent": null
@@ -8350,7 +8351,7 @@
       "name": "ValidationResult",
       "kind": "class",
       "file": "utils/validation.py",
-      "line": 133,
+      "line": 130,
       "signature": "@dataclass\n",
       "docstring": "Result of a field validation.\n\nAttributes:\n    is_valid: Whether the value passed all checks.\n    error_message: Human-readable error description (empty if valid).\n    sanitized_value: Cleaned value safe for storage.",
       "parent": null
@@ -8359,7 +8360,7 @@
       "name": "sanitize_text",
       "kind": "function",
       "file": "utils/validation.py",
-      "line": 147,
+      "line": 144,
       "signature": "sanitize_text(value: str) -> str",
       "docstring": "Remove leading/trailing whitespace and normalize internal whitespace.\n\nArgs:\n    value: Raw user input.\n\nReturns:\n    Cleaned string.",
       "parent": null
@@ -8368,7 +8369,7 @@
       "name": "has_malicious_patterns",
       "kind": "function",
       "file": "utils/validation.py",
-      "line": 159,
+      "line": 156,
       "signature": "has_malicious_patterns(value: str) -> Optional[str]",
       "docstring": "Check if the value contains malicious patterns.\n\nArgs:\n    value: The string to check.\n\nReturns:\n    A description of the first malicious pattern found, or *None* if safe.",
       "parent": null
@@ -8377,7 +8378,7 @@
       "name": "validate_field_value",
       "kind": "function",
       "file": "utils/validation.py",
-      "line": 191,
+      "line": 188,
       "signature": "validate_field_value(value: str, field_type: str, max_length: Optional[int], field_name: str, choices: Optional[list], min_value: Optional[int], max_value: Optional[int]) -> ValidationResult",
       "docstring": "Validate a single field value for type, length and malicious content.\n\nArgs:\n    value: Raw user input string.\n    field_type: Expected type (\"text\", \"date\", \"email\", \"phone\", \"optional_text\",\n        \"choice\", \"integer\").\n    max_length: Maximum allowed string length. If *None*, uses defaults per type.\n    field_name: Human-readable field name for error messages.\n    choices: For ``field_type=\"choice\"`` — list of allowed values.\n    min_value: For ``field_type=\"integer\"`` — minimum allowed value.\n    max_value: For ``field_type=\"integer\"`` — maximum allowed value.\n\nReturns:\n    A :class:`ValidationResult` with the outcome.",
       "parent": null
@@ -8386,7 +8387,7 @@
       "name": "_get_default_max_length",
       "kind": "function",
       "file": "utils/validation.py",
-      "line": 358,
+      "line": 355,
       "signature": "_get_default_max_length(field_type: str) -> int",
       "docstring": "Return the default max length for a field type based on DB column sizes.",
       "parent": null
@@ -8809,7 +8810,7 @@
       "alias": null,
       "level": 0,
       "file": "db/crud.py",
-      "line": 24
+      "line": 20
     },
     {
       "from": "db.models",
@@ -8817,7 +8818,7 @@
       "alias": null,
       "level": 0,
       "file": "db/crud.py",
-      "line": 25
+      "line": 21
     },
     {
       "from": "db.models",
@@ -8825,7 +8826,7 @@
       "alias": null,
       "level": 0,
       "file": "db/crud.py",
-      "line": 25
+      "line": 21
     },
     {
       "from": "db.models",
@@ -8833,7 +8834,7 @@
       "alias": null,
       "level": 0,
       "file": "db/crud.py",
-      "line": 25
+      "line": 21
     },
     {
       "from": "db.models",
@@ -8841,7 +8842,7 @@
       "alias": null,
       "level": 0,
       "file": "db/crud.py",
-      "line": 25
+      "line": 21
     },
     {
       "from": "db.models",
@@ -8849,7 +8850,7 @@
       "alias": null,
       "level": 0,
       "file": "db/crud.py",
-      "line": 25
+      "line": 21
     },
     {
       "from": null,
@@ -8945,21 +8946,6 @@
       "level": 0,
       "file": "db/models.py",
       "line": 20
-    },
-    {
-      "from": "pathlib",
-      "import": "Path",
-      "alias": null,
-      "level": 0,
-      "file": "debug_skip.py",
-      "line": 1
-    },
-    {
-      "from": null,
-      "import": "os",
-      "alias": null,
-      "file": "debug_skip.py",
-      "line": 2
     },
     {
       "from": "aiogram.fsm.state",
@@ -9108,7 +9094,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 8
+      "line": 9
     },
     {
       "from": "aiogram",
@@ -9116,7 +9102,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 8
+      "line": 9
     },
     {
       "from": "aiogram.filters",
@@ -9124,7 +9110,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 9
+      "line": 10
     },
     {
       "from": "aiogram.fsm.context",
@@ -9132,7 +9118,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 10
+      "line": 11
     },
     {
       "from": "aiogram.types",
@@ -9140,7 +9126,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 11
+      "line": 12
     },
     {
       "from": "aiogram.types",
@@ -9148,7 +9134,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 11
+      "line": 12
     },
     {
       "from": "aiogram.types",
@@ -9156,7 +9142,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 11
+      "line": 12
     },
     {
       "from": "config",
@@ -9164,7 +9150,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 13
+      "line": 14
     },
     {
       "from": "config.loader",
@@ -9172,7 +9158,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 14
+      "line": 15
     },
     {
       "from": "fsm.states",
@@ -9180,7 +9166,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 15
+      "line": 16
     },
     {
       "from": "utils.i18n",
@@ -9188,7 +9174,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 16
+      "line": 17
     },
     {
       "from": "utils.i18n",
@@ -9196,7 +9182,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 16
+      "line": 17
     },
     {
       "from": "utils.router",
@@ -9204,7 +9190,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/fast_order.py",
-      "line": 17
+      "line": 18
     },
     {
       "from": null,
@@ -9308,52 +9294,12 @@
       "line": 18
     },
     {
-      "from": "aiogram.types",
-      "import": "CallbackQuery",
-      "alias": null,
-      "level": 0,
-      "file": "handlers/order.py",
-      "line": 20
-    },
-    {
-      "from": "aiogram.types",
-      "import": "Message",
-      "alias": null,
-      "level": 0,
-      "file": "handlers/order.py",
-      "line": 20
-    },
-    {
-      "from": "services.pricing",
-      "import": "currency_symbol",
-      "alias": null,
-      "level": 0,
-      "file": "handlers/order.py",
-      "line": 21
-    },
-    {
-      "from": "services.pricing",
-      "import": "delivery_price",
-      "alias": null,
-      "level": 0,
-      "file": "handlers/order.py",
-      "line": 21
-    },
-    {
-      "from": "services.pricing",
-      "import": "document_price",
-      "alias": null,
-      "level": 0,
-      "file": "handlers/order.py",
-      "line": 21
-    },
-    {
       "from": "db.crud",
       "import": "AsyncSessionLocal",
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 22
+      "line": 20
     },
     {
       "from": "db.crud",
@@ -9361,7 +9307,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 22
+      "line": 20
     },
     {
       "from": "db.crud",
@@ -9369,7 +9315,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 22
+      "line": 20
     },
     {
       "from": "db.models",
@@ -9377,7 +9323,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 23
+      "line": 21
     },
     {
       "from": "fsm.states",
@@ -9385,7 +9331,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 24
+      "line": 22
     },
     {
       "from": "keyboards.buttons",
@@ -9393,7 +9339,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 25
+      "line": 23
     },
     {
       "from": "keyboards.buttons",
@@ -9401,7 +9347,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 25
+      "line": 23
     },
     {
       "from": "keyboards.buttons",
@@ -9409,7 +9355,31 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 25
+      "line": 23
+    },
+    {
+      "from": "services.pricing",
+      "import": "currency_symbol",
+      "alias": null,
+      "level": 0,
+      "file": "handlers/order.py",
+      "line": 24
+    },
+    {
+      "from": "services.pricing",
+      "import": "delivery_price",
+      "alias": null,
+      "level": 0,
+      "file": "handlers/order.py",
+      "line": 24
+    },
+    {
+      "from": "services.pricing",
+      "import": "document_price",
+      "alias": null,
+      "level": 0,
+      "file": "handlers/order.py",
+      "line": 24
     },
     {
       "from": "templates.documents",
@@ -9417,7 +9387,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 26
+      "line": 25
     },
     {
       "from": "utils.i18n",
@@ -9425,7 +9395,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 27
+      "line": 26
     },
     {
       "from": "utils.i18n",
@@ -9433,7 +9403,7 @@
       "alias": null,
       "level": 0,
       "file": "handlers/order.py",
-      "line": 27
+      "line": 26
     },
     {
       "from": "aiogram",
@@ -10148,8 +10118,8 @@
       "line": 10
     },
     {
-      "from": "services.pricing",
-      "import": "currency_symbol",
+      "from": "db.crud",
+      "import": "AsyncSessionLocal",
       "alias": null,
       "level": 0,
       "file": "services/order_manager.py",
@@ -10157,19 +10127,11 @@
     },
     {
       "from": "db.crud",
-      "import": "AsyncSessionLocal",
-      "alias": null,
-      "level": 0,
-      "file": "services/order_manager.py",
-      "line": 14
-    },
-    {
-      "from": "db.crud",
       "import": "create_order",
       "alias": null,
       "level": 0,
       "file": "services/order_manager.py",
-      "line": 14
+      "line": 12
     },
     {
       "from": "db.crud",
@@ -10177,7 +10139,7 @@
       "alias": null,
       "level": 0,
       "file": "services/order_manager.py",
-      "line": 14
+      "line": 12
     },
     {
       "from": "db.crud",
@@ -10185,7 +10147,7 @@
       "alias": null,
       "level": 0,
       "file": "services/order_manager.py",
-      "line": 14
+      "line": 12
     },
     {
       "from": "db.models",
@@ -10193,7 +10155,15 @@
       "alias": null,
       "level": 0,
       "file": "services/order_manager.py",
-      "line": 20
+      "line": 13
+    },
+    {
+      "from": "services.pricing",
+      "import": "currency_symbol",
+      "alias": null,
+      "level": 0,
+      "file": "services/order_manager.py",
+      "line": 14
     },
     {
       "from": "typing",
@@ -11011,12 +10981,20 @@
       "line": 15
     },
     {
+      "from": "sqlalchemy",
+      "import": "select",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_integration.py",
+      "line": 16
+    },
+    {
       "from": "conftest",
       "import": "MockBot",
       "alias": null,
       "level": 0,
       "file": "tests/test_integration.py",
-      "line": 16
+      "line": 18
     },
     {
       "from": "conftest",
@@ -11024,7 +11002,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_integration.py",
-      "line": 16
+      "line": 18
     },
     {
       "from": "conftest",
@@ -11032,7 +11010,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_integration.py",
-      "line": 16
+      "line": 18
     },
     {
       "from": "conftest",
@@ -11040,15 +11018,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_integration.py",
-      "line": 16
-    },
-    {
-      "from": "sqlalchemy",
-      "import": "select",
-      "alias": null,
-      "level": 0,
-      "file": "tests/test_integration.py",
-      "line": 22
+      "line": 18
     },
     {
       "from": "fsm.states",
@@ -11201,7 +11171,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_order.py",
-      "line": 20
+      "line": 21
     },
     {
       "from": "fsm.states",
@@ -11354,8 +11324,8 @@
       "line": 4
     },
     {
-      "from": "db.models",
-      "import": "Order",
+      "from": "db.crud",
+      "import": "create_order",
       "alias": null,
       "level": 0,
       "file": "tests/test_order_currency.py",
@@ -11363,15 +11333,15 @@
     },
     {
       "from": "db.crud",
-      "import": "create_order",
+      "import": "get_order_by_id",
       "alias": null,
       "level": 0,
       "file": "tests/test_order_currency.py",
-      "line": 7
+      "line": 6
     },
     {
-      "from": "db.crud",
-      "import": "get_order_by_id",
+      "from": "db.models",
+      "import": "Order",
       "alias": null,
       "level": 0,
       "file": "tests/test_order_currency.py",
@@ -11494,7 +11464,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 14
+      "line": 13
     },
     {
       "from": "utils",
@@ -11502,7 +11472,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_routing_validation_and_errors.py",
-      "line": 16
+      "line": 15
     },
     {
       "from": "pathlib",
@@ -11674,7 +11644,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_security.py",
-      "line": 17
+      "line": 16
     },
     {
       "from": "sqlalchemy",
@@ -11682,7 +11652,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_security.py",
-      "line": 17
+      "line": 16
     },
     {
       "from": "tests.fixtures.db_fixtures",
@@ -11690,7 +11660,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_security.py",
-      "line": 19
+      "line": 18
     },
     {
       "from": null,
@@ -11811,7 +11781,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_telegram_connectivity.py",
-      "line": 39
+      "line": 40
     },
     {
       "from": "conftest",
@@ -11819,7 +11789,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_telegram_connectivity.py",
-      "line": 39
+      "line": 40
     },
     {
       "from": null,

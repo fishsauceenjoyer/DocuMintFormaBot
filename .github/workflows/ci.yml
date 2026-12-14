@@ -57,7 +57,20 @@ jobs:
 
       - name: 🟢 Запуск тестов и проверка покрытия (Coverage)
         run: |
-          uv run pytest -v --alluredir=allure-results --cov --cov-report=term-missing
+          uv run pytest -v --alluredir=allure-results --cov --cov-report=term-missing --junitxml=junit.xml
+
+      - name: 📤 Загрузка артефактов тестов (Upload Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ github.run_number }}
+          path: |
+            allure-results/
+            allure-report/
+            allure-history/
+            coverage.xml
+            junit.xml
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: 📊 Сборка Allure отчета
         id: allure-report
@@ -70,7 +83,7 @@ jobs:
 
       - name: 🚀 Публикация отчета на GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./allure-report

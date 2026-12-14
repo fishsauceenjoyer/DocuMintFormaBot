@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from unittest.mock import MagicMock, patch
 
 import pytest
-from conftest import MockCallback  # type: ignore[attr-defined]
 
+from conftest import MockCallback  # type: ignore[attr-defined]
 from fsm.states import OrderState
 
 # Import handlers early to avoid async fixture issues

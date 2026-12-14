@@ -117,10 +117,7 @@ def _get_config():
     """Lazy-import business config constants."""
     global _imported_config
     if _imported_config is None:
-        from data.business_config import (
-            ALLOWED_COUNTRIES_HINT,
-            DESTINATION_COUNTRIES,
-        )
+        from data.business_config import ALLOWED_COUNTRIES_HINT, DESTINATION_COUNTRIES
 
         _imported_config = {
             "DESTINATION_COUNTRIES": DESTINATION_COUNTRIES,
