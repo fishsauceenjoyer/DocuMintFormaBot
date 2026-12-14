@@ -38,8 +38,9 @@ Every Pull Request into `main` is protected by **GitHub Branch Protection Rules*
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── .project-map/               # Auto-generated repository tree, symbols & JSON map
 ├── docs/
-│   ├── ai/                     # AI agent workflow guides & conventions
-│   └── PD_AUDIT.md             # Personal data audit report
+│   ├── AI_GIT_WORKFLOW.md      # Branching & commit rules for AI agents
+│   ├── PD_AUDIT.md             # Personal data audit report
+│   └── README.md               # Documentation index
 ├── migrations/                 # Alembic database migrations
 ├── scripts/
 │   ├── generate_project_map.py # Deterministic AST repository map generator
@@ -92,7 +93,7 @@ uv sync
 
 ## AI Orchestration & Git Flow Rules
 
-To prevent LLM agents from pushing directly to `main` or hanging on interactive pagers in Windows PowerShell environments, all agent sessions follow strict rules defined in `.clinerules` and `docs/ai/`:
+To prevent LLM agents from pushing directly to `main` or hanging on interactive pagers in Windows PowerShell environments, all agent sessions follow strict rules defined in `.clinerules`:
 * **Plan / Act Split:** Reasoning models generate test and implementation plans; fast models execute atomic edits.
 * **AI Git Flow:** Direct pushes to `main` are forbidden. Agents work in isolated `feat/*`, `fix/*`, or `docs/*` branches and submit PRs merged via **Squash and Merge**.
 # DocuMintFormaBot 🗺
@@ -124,7 +125,7 @@ evolve.
 Key principles:
 
 - **Prompt-as-Code** — AI interaction prompts are version-controlled alongside
-  the code they govern; see `docs/ai/` for the prompt templates and agent
+  the code they govern; see `.clinerules` for the prompt templates and agent
   orchestration rules.
 - **Custom AST-mutator** (`scripts/run_mutations.py`) — generates mutated
   variants of the source code to validate that the test suite actually detects
@@ -179,12 +180,9 @@ DocuMintFormaBot/
 │   ├── crud.py                 # Async CRUD layer and init_db
 │   └── models.py               # SQLAlchemy models (User, DocumentType, Order, OrderItem)
 ├── docs/
-│   ├── ai/                     # AI orchestration: PROJECT_FACTS, workflow rules
-│   ├── PD_AUDIT.md             # Personal-data audit (152-ФЗ)
-│   ├── README.md
-│   ├── DB_SCHEMA.md
-│   ├── DB_TESTING.md
-│   └── ...
+│   ├── AI_GIT_WORKFLOW.md      # Branching & commit rules for AI agents
+│   ├── PD_AUDIT.md             # Personal data audit report
+│   └── README.md               # Documentation index
 ├── fsm/
 │   └── states.py               # aiogram FSM state groups (OrderState, AdminState)
 ├── handlers/
@@ -234,7 +232,7 @@ DocuMintFormaBot/
 ```
 
 > Note: the `prompts/` directory does **not** exist in this repository — prompt
-> templates live under `docs/ai/` instead.
+> templates are governed by `.clinerules` and stored under `docs/`.
 
 ---
 
