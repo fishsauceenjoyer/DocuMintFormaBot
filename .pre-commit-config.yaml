@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: v0.5.0
+    rev: 0.5.0
     hooks:
       - id: uv-lock
   - repo: https://github.com/psf/black
@@ -16,3 +16,12 @@ repos:
     rev: 7.1.1
     hooks:
       - id: flake8
+  - repo: local
+    hooks:
+      - id: generate-project-map
+        name: Generate project map (check mode)
+        entry: python scripts/generate_project_map.py
+        language: system
+        files: ^(bot|scripts|tests|alembic)/
+        args: ["--check"]
+        pass_filenames: false
