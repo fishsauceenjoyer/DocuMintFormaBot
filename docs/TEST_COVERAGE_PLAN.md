@@ -1,11 +1,12 @@
 # План улучшения покрытия тестами
 
 ## Текущее состояние
-- **Всего тестов**: 330
-- **Проходят**: 326
-- **Пропущено**: 2
-- **Падают**: 2 (pre-existing в `test_services.py`)
-- **Покрытие**: ~75-80%
+- **Дата**: 2026-12-14
+- **Всего тестов**: 450
+- **Проходят**: 446
+- **Пропущено**: 4
+- **Падают**: 0
+- **Покрытие**: ~85%
 
 ## Созданные тесты (2026-07-28)
 1. `tests/test_order_coverage.py` — 21 тест для критических хендлеров:
@@ -56,16 +57,16 @@
 ## Команды для запуска
 ```bash
 # Запустить все тесты
-py -m pytest tests/
+.\venv\Scripts\python.exe -m pytest -q
 
 # Запустить с coverage
-py -m pytest tests/ --cov=. --cov-report=html
+.\venv\Scripts\python.exe -m pytest tests/ --cov=. --cov-report=term-missing -q
 
 # Запустить конкретный файл
-py -m pytest tests/test_order_coverage.py -v
+.\venv\Scripts\python.exe -m pytest tests/test_order_coverage.py -v
 ```
 
-## Структура тестового каталога
+
 ```
 tests/
 ├── conftest.py                 # Общие фикстуры
@@ -79,21 +80,26 @@ tests/
 ├── test_config.py              # Конфиг
 ├── test_crud.py                # CRUD операции
 ├── test_database_config.py     # Database setup
-├── test_documents.py           # Шаблоны документов ✨ НОВЫЙ
-├── test_e2e_order_flow.py      # E2E тесты ✨ НОВЫЙ
+├── test_documents.py           # Шаблоны документов
+├── test_e2e_order_flow.py      # E2E тесты
 ├── test_fast_order.py          # Быстрый заказ
 ├── test_fixes.py               # Исправления
 ├── test_i18n.py                # Интернационализация
 ├── test_middleware.py          # Middleware
 ├── test_order.py               # Основные хендлеры заказа
-├── test_order_coverage.py      # Покрытие заказа ✨ НОВЫЙ
+├── test_order_coverage.py      # Покрытие заказа
 ├── test_router.py              # Роутер
 ├── test_services.py            # Сервисы
 ├── test_start.py               # Стартовые команды
 ├── test_states.py              # FSM состояния
 ├── test_telegram_connectivity.py # Telegram API
 ├── test_validation.py          # Валидация
-└── test_validation_parametrized.py # Параметризованная валидация
+├ test_order_currency.py      # Валюта заказа
+├ test_polling_retry.py       # Polling и retry
+├ test_project_map.py         # ProjectMap
+├ test_schema_alignment.py    # Выравнивание схем
+├ test_security.py            # Безопасность
+
 ```
 
 ## Примечания
