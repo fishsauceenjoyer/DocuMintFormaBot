@@ -300,17 +300,18 @@ async def _notify_admin_validation_error(
     user_id: int,
     field_name: str,
     field_type: str,
-    raw_value: str,
     error_message: str,
 ):
     """Send a validation error notification to the admin.
+
+    The rejected user input is deliberately *not* included in the
+    notification — it must never be persisted or forwarded to managers.
 
     Args:
         message: The user's original message.
         user_id: Telegram user ID.
         field_name: The field ID that failed validation.
         field_type: The expected field type.
-        raw_value: The raw input that failed.
         error_message: The validation error description.
     """
     logger = logging.getLogger(__name__)
@@ -325,13 +326,12 @@ async def _notify_admin_validation_error(
         username = message.from_user.username if message.from_user else "unknown"
         from utils.sanitizer import sanitize_for_telegram
 
-        # Only user-supplied values need sanitization; field_name / field_type
-        # are internal constants and stay readable in the notification.
+        # field_name / field_type are internal constants and stay readable
+        # in the notification. User-supplied input is excluded entirely.
         text = (
             f"⚠️ **Ошибка валидации поля**\n\n"
             f"👤 Клиент: @{sanitize_for_telegram(username)} (ID: {user_id})\n"
             f"📋 Поле: `{field_name}` (тип: {field_type})\n"
-            f"💬 Введено: `{sanitize_for_telegram(raw_value[:200])}`\n"
             f"❌ Ошибка: {error_message}"
         )
         try:
@@ -418,7 +418,6 @@ async def process_document_field(message: Message, state: FSMContext):
             user_id=user_id,
             field_name=field.id,
             field_type=field.type,
-            raw_value=raw_value,
             error_message=result.error_message,
         )
 

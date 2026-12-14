@@ -973,31 +973,31 @@ async fallback_entering_quantity(message: Message, state: FSMContext) |
 | `process_quantity` | function | 159 | @router.callback_query()
 async process_quantity(callback: CallbackQuery, state: FSMContext) |
 | `ask_document_fields` | function | 195 | async ask_document_fields(message: Message, user_id: int, state: FSMContext) |
-| `_notify_admin_validation_error` | function | 298 | async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, raw_value: str, error_message: str) |
+| `_notify_admin_validation_error` | function | 298 | async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, error_message: str) |
 | `process_document_field` | function | 355 | @router.message()
 async process_document_field(message: Message, state: FSMContext) |
-| `process_choice_field` | function | 442 | @router.callback_query()
+| `process_choice_field` | function | 441 | @router.callback_query()
 async process_choice_field(callback: CallbackQuery, state: FSMContext) |
-| `fallback_asking_delivery` | function | 533 | @router.message()
+| `fallback_asking_delivery` | function | 532 | @router.message()
 async fallback_asking_delivery(message: Message, state: FSMContext) |
-| `process_delivery_choice` | function | 543 | @router.callback_query()
+| `process_delivery_choice` | function | 542 | @router.callback_query()
 async process_delivery_choice(callback: CallbackQuery, state: FSMContext) |
-| `save_delivery` | function | 593 | @router.message()
+| `save_delivery` | function | 592 | @router.message()
 async save_delivery(message: Message, state: FSMContext) |
-| `fallback_choosing_payment` | function | 654 | @router.message()
+| `fallback_choosing_payment` | function | 653 | @router.message()
 async fallback_choosing_payment(message: Message, state: FSMContext) |
-| `process_payment` | function | 664 | @router.callback_query()
+| `process_payment` | function | 663 | @router.callback_query()
 async process_payment(callback: CallbackQuery, state: FSMContext) |
-| `process_payment_proof` | function | 702 | @router.message()
+| `process_payment_proof` | function | 701 | @router.message()
 async process_payment_proof(message: Message, state: FSMContext) |
-| `callback_add_more` | function | 822 | @router.callback_query()
+| `callback_add_more` | function | 821 | @router.callback_query()
 async callback_add_more(callback: CallbackQuery, state: FSMContext) |
-| `callback_clear_cart` | function | 848 | @router.callback_query()
+| `callback_clear_cart` | function | 847 | @router.callback_query()
 async callback_clear_cart(callback: CallbackQuery, state: FSMContext) |
-| `callback_checkout` | function | 877 | @router.callback_query()
+| `callback_checkout` | function | 876 | @router.callback_query()
 async callback_checkout(callback: CallbackQuery, state: FSMContext) |
-| `_generate_order_id` | function | 946 | async _generate_order_id() -> str |
-| `get_user_session` | function | 966 | async get_user_session(user_id: int) -> Dict[(str, Any)] |
+| `_generate_order_id` | function | 945 | async _generate_order_id() -> str |
+| `get_user_session` | function | 965 | async get_user_session(user_id: int) -> Dict[(str, Any)] |
 
 ### Docstrings
 
@@ -1043,68 +1043,70 @@ Recursively ask the user to fill in document fields.
 
 Send a validation error notification to the admin.
 
+The rejected user input is deliberately *not* included in the
+notification — it must never be persisted or forwarded to managers.
+
 Args:
     message: The user's original message.
     user_id: Telegram user ID.
     field_name: The field ID that failed validation.
     field_type: The expected field type.
-    raw_value: The raw input that failed.
     error_message: The validation error description.
 
 #### `process_document_field` (function, line 355)
 
 Handle field value input from the user with validation.
 
-#### `process_choice_field` (function, line 442)
+#### `process_choice_field` (function, line 441)
 
 Handle inline choice selection for a "choice" field.
 
 Callback data format: ``choice_{field_id}_{value}``. The field_id may
 contain underscores, so we split with maxsplit=2.
 
-#### `fallback_asking_delivery` (function, line 533)
+#### `fallback_asking_delivery` (function, line 532)
 
 Fallback: user sent text instead of choosing delivery option.
 
-#### `process_delivery_choice` (function, line 543)
+#### `process_delivery_choice` (function, line 542)
 
 Handle delivery choice (yes / no).
 
-#### `save_delivery` (function, line 593)
+#### `save_delivery` (function, line 592)
 
 Save delivery details from the user.
 
-#### `fallback_choosing_payment` (function, line 654)
+#### `fallback_choosing_payment` (function, line 653)
 
 Fallback: user sent text instead of choosing payment method.
 
-#### `process_payment` (function, line 664)
+#### `process_payment` (function, line 663)
 
 Handle payment method selection.
 
-#### `process_payment_proof` (function, line 702)
+#### `process_payment_proof` (function, line 701)
 
 Handle payment proof — photo or PDF receipt.
 
-#### `callback_add_more` (function, line 822)
+#### `callback_add_more` (function, line 821)
 
 Handle "Add more" button — show document list again.
 
-#### `callback_clear_cart` (function, line 848)
+#### `callback_clear_cart` (function, line 847)
 
 Handle "Clear cart" button.
 
-#### `callback_checkout` (function, line 877)
+#### `callback_checkout` (function, line 876)
 
 Handle "Proceed to payment" — show cart summary and payment options.
 
-#### `_generate_order_id` (function, line 946)
+#### `_generate_order_id` (function, line 945)
 
 Generate a unique order ID with collision checking.
 
 Format: ORDER_YYYYMMDD_XXXX (date + 4 random hex chars).
 
-#### `get_user_session` (function, line 966)
+#### `get_user_session` (function, line 965)
 
 Return the user session, creating a new one if necessary.
 
@@ -3605,60 +3607,69 @@ Covers:
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `TestRegistrationMiddleware` | class | 21 |  |
-| `TestRegistrationMiddleware.test_registers_new_user_on_message` | method | 25 | @pytest.mark.asyncio
+| `TestRegistrationMiddleware` | class | 22 |  |
+| `TestRegistrationMiddleware.test_registers_new_user_on_message` | method | 26 | @pytest.mark.asyncio
 async test_registers_new_user_on_message(self) |
-| `TestRegistrationMiddleware.test_skips_registration_for_existing_user` | method | 60 | @pytest.mark.asyncio
+| `TestRegistrationMiddleware.test_skips_registration_for_existing_user` | method | 61 | @pytest.mark.asyncio
 async test_skips_registration_for_existing_user(self) |
-| `TestRegistrationMiddleware.test_updates_chat_id_on_change` | method | 98 | @pytest.mark.asyncio
+| `TestRegistrationMiddleware.test_updates_chat_id_on_change` | method | 99 | @pytest.mark.asyncio
 async test_updates_chat_id_on_change(self) |
-| `TestRegistrationMiddleware.test_handles_message_without_username` | method | 138 | @pytest.mark.asyncio
+| `TestRegistrationMiddleware.test_handles_message_without_username` | method | 139 | @pytest.mark.asyncio
 async test_handles_message_without_username(self) |
-| `TestLoggingMiddleware` | class | 171 |  |
-| `TestLoggingMiddleware.test_logs_message_event` | method | 175 | @pytest.mark.asyncio
+| `TestLoggingMiddleware` | class | 172 |  |
+| `TestLoggingMiddleware.test_logs_message_event` | method | 176 | @pytest.mark.asyncio
 async test_logs_message_event(self) |
-| `TestLoggingMiddleware.test_logs_callback_event` | method | 199 | @pytest.mark.asyncio
+| `TestLoggingMiddleware.test_logs_callback_event` | method | 200 | @pytest.mark.asyncio
 async test_logs_callback_event(self) |
-| `TestLoggingMiddleware.test_logs_error_and_re_raises` | method | 222 | @pytest.mark.asyncio
+| `TestLoggingMiddleware.test_logs_error_and_re_raises` | method | 223 | @pytest.mark.asyncio
 async test_logs_error_and_re_raises(self) |
+| `TestLoggingMiddleware.test_does_not_log_raw_message_text` | method | 247 | @pytest.mark.asyncio
+async test_does_not_log_raw_message_text(self, caplog) |
 
 ### Docstrings
 
-#### `TestRegistrationMiddleware` (class, line 21)
+#### `TestRegistrationMiddleware` (class, line 22)
 
 Tests for the RegistrationMiddleware class.
 
-#### `test_registers_new_user_on_message` (method, line 25)
+#### `test_registers_new_user_on_message` (method, line 26)
 
 Verify a new user is created on first message.
 
-#### `test_skips_registration_for_existing_user` (method, line 60)
+#### `test_skips_registration_for_existing_user` (method, line 61)
 
 Verify existing user is not re-registered.
 
-#### `test_updates_chat_id_on_change` (method, line 98)
+#### `test_updates_chat_id_on_change` (method, line 99)
 
 Verify chat_id is updated if it changed.
 
-#### `test_handles_message_without_username` (method, line 138)
+#### `test_handles_message_without_username` (method, line 139)
 
 Verify middleware handles user without username gracefully.
 
-#### `TestLoggingMiddleware` (class, line 171)
+#### `TestLoggingMiddleware` (class, line 172)
 
 Tests for the LoggingMiddleware class.
 
-#### `test_logs_message_event` (method, line 175)
+#### `test_logs_message_event` (method, line 176)
 
 Verify logging middleware logs text messages.
 
-#### `test_logs_callback_event` (method, line 199)
+#### `test_logs_callback_event` (method, line 200)
 
 Verify logging middleware logs callback queries.
 
-#### `test_logs_error_and_re_raises` (method, line 222)
+#### `test_logs_error_and_re_raises` (method, line 223)
 
 Verify logging middleware logs exceptions and re-raises.
+
+#### `test_does_not_log_raw_message_text` (method, line 247)
+
+Verify raw user text is not written to logs (privacy).
+
+Only the fact that a text message arrived is logged; its content
+is redacted so personal data never hits the logs.
 
 ## `tests/test_order.py`
 
@@ -3823,36 +3834,36 @@ async test_rejects_empty_required_field(self, _setup_field_session, clean_user_s
 async test_skips_optional_field_when_empty(self, _setup_field_session, clean_user_sessions) |
 | `TestProcessDocumentField.test_rejects_sql_injection_in_field` | method | 380 | @pytest.mark.asyncio
 async test_rejects_sql_injection_in_field(self, _setup_field_session, clean_user_sessions) |
-| `TestProcessDocumentField.test_handles_missing_template` | method | 406 | @pytest.mark.asyncio
+| `TestProcessDocumentField.test_handles_missing_template` | method | 408 | @pytest.mark.asyncio
 async test_handles_missing_template(self, clean_user_sessions) |
-| `TestProcessDocumentField.test_transitions_to_delivery_after_last_field` | method | 421 | @pytest.mark.asyncio
+| `TestProcessDocumentField.test_transitions_to_delivery_after_last_field` | method | 423 | @pytest.mark.asyncio
 async test_transitions_to_delivery_after_last_field(self, _setup_field_session, clean_user_sessions) |
-| `TestSaveDelivery` | class | 449 |  |
-| `TestSaveDelivery._delivery_session` | method | 453 | @pytest.fixture
+| `TestSaveDelivery` | class | 451 |  |
+| `TestSaveDelivery._delivery_session` | method | 455 | @pytest.fixture
 async _delivery_session(self, clean_user_sessions) |
-| `TestSaveDelivery.test_accepts_minimal_delivery` | method | 463 | @pytest.mark.asyncio
+| `TestSaveDelivery.test_accepts_minimal_delivery` | method | 465 | @pytest.mark.asyncio
 async test_accepts_minimal_delivery(self, _delivery_session, clean_user_sessions) |
-| `TestSaveDelivery.test_accepts_full_delivery_with_address` | method | 481 | @pytest.mark.asyncio
+| `TestSaveDelivery.test_accepts_full_delivery_with_address` | method | 483 | @pytest.mark.asyncio
 async test_accepts_full_delivery_with_address(self, _delivery_session, clean_user_sessions) |
-| `TestSaveDelivery.test_rejects_fewer_than_3_lines` | method | 507 | @pytest.mark.asyncio
+| `TestSaveDelivery.test_rejects_fewer_than_3_lines` | method | 509 | @pytest.mark.asyncio
 async test_rejects_fewer_than_3_lines(self, _delivery_session, clean_user_sessions) |
-| `TestSaveDelivery.test_empty_lines_use_dash` | method | 530 | @pytest.mark.asyncio
+| `TestSaveDelivery.test_empty_lines_use_dash` | method | 532 | @pytest.mark.asyncio
 async test_empty_lines_use_dash(self, _delivery_session, clean_user_sessions) |
-| `TestSaveDelivery.test_sets_state_to_choosing_payment` | method | 546 | @pytest.mark.asyncio
+| `TestSaveDelivery.test_sets_state_to_choosing_payment` | method | 548 | @pytest.mark.asyncio
 async test_sets_state_to_choosing_payment(self, _delivery_session, clean_user_sessions) |
-| `TestGenerateOrderId` | class | 569 |  |
-| `TestGenerateOrderId.test_generates_id_with_correct_format` | method | 573 | @pytest.mark.asyncio
+| `TestGenerateOrderId` | class | 571 |  |
+| `TestGenerateOrderId.test_generates_id_with_correct_format` | method | 575 | @pytest.mark.asyncio
 async test_generates_id_with_correct_format(self, mock_order_db) |
-| `TestGenerateOrderId.test_generates_unique_ids` | method | 586 | @pytest.mark.asyncio
+| `TestGenerateOrderId.test_generates_unique_ids` | method | 588 | @pytest.mark.asyncio
 async test_generates_unique_ids(self, mock_order_db) |
-| `TestGenerateOrderId.test_retries_on_collision` | method | 596 | @pytest.mark.asyncio
+| `TestGenerateOrderId.test_retries_on_collision` | method | 598 | @pytest.mark.asyncio
 async test_retries_on_collision(self) |
-| `TestNotifyAdminValidationError` | class | 625 |  |
-| `TestNotifyAdminValidationError.test_sends_message_to_admin` | method | 629 | @pytest.mark.asyncio
+| `TestNotifyAdminValidationError` | class | 627 |  |
+| `TestNotifyAdminValidationError.test_sends_message_to_admin` | method | 631 | @pytest.mark.asyncio
 async test_sends_message_to_admin(self) |
-| `TestNotifyAdminValidationError.test_does_not_crash_without_default_routing` | method | 654 | @pytest.mark.asyncio
+| `TestNotifyAdminValidationError.test_does_not_crash_without_default_routing` | method | 658 | @pytest.mark.asyncio
 async test_does_not_crash_without_default_routing(self) |
-| `TestNotifyAdminValidationError.test_does_not_crash_without_bot` | method | 674 | @pytest.mark.asyncio
+| `TestNotifyAdminValidationError.test_does_not_crash_without_bot` | method | 677 | @pytest.mark.asyncio
 async test_does_not_crash_without_bot(self) |
 
 ### Docstrings
@@ -3926,71 +3937,71 @@ Verify optional field is skipped when left empty.
 
 Verify SQL injection is rejected and admin is notified.
 
-#### `test_handles_missing_template` (method, line 406)
+#### `test_handles_missing_template` (method, line 408)
 
 Verify error when template is missing from session.
 
-#### `test_transitions_to_delivery_after_last_field` (method, line 421)
+#### `test_transitions_to_delivery_after_last_field` (method, line 423)
 
 Verify after last field, FSM transitions to delivery choice.
 
-#### `TestSaveDelivery` (class, line 449)
+#### `TestSaveDelivery` (class, line 451)
 
 Tests for delivery address input handler.
 
-#### `_delivery_session` (method, line 453)
+#### `_delivery_session` (method, line 455)
 
 Set up a session ready for delivery input.
 
-#### `test_accepts_minimal_delivery` (method, line 463)
+#### `test_accepts_minimal_delivery` (method, line 465)
 
 Verify delivery with minimum 3 lines is accepted.
 
-#### `test_accepts_full_delivery_with_address` (method, line 481)
+#### `test_accepts_full_delivery_with_address` (method, line 483)
 
 Verify delivery with all 4 lines is accepted.
 
-#### `test_rejects_fewer_than_3_lines` (method, line 507)
+#### `test_rejects_fewer_than_3_lines` (method, line 509)
 
 Verify delivery with less than 3 lines shows format error.
 
-#### `test_empty_lines_use_dash` (method, line 530)
+#### `test_empty_lines_use_dash` (method, line 532)
 
 Verify missing address line defaults to '-'.
 
-#### `test_sets_state_to_choosing_payment` (method, line 546)
+#### `test_sets_state_to_choosing_payment` (method, line 548)
 
 Verify FSM transitions to choosing_payment.
 
-#### `TestGenerateOrderId` (class, line 569)
+#### `TestGenerateOrderId` (class, line 571)
 
 Tests for unique order ID generation.
 
-#### `test_generates_id_with_correct_format` (method, line 573)
+#### `test_generates_id_with_correct_format` (method, line 575)
 
 Verify order ID follows ORDER_YYYYMMDD_XXXX pattern.
 
-#### `test_generates_unique_ids` (method, line 586)
+#### `test_generates_unique_ids` (method, line 588)
 
 Verify two generated IDs are different.
 
-#### `test_retries_on_collision` (method, line 596)
+#### `test_retries_on_collision` (method, line 598)
 
 Verify collision detection retries (test by mocking DB collision).
 
-#### `TestNotifyAdminValidationError` (class, line 625)
+#### `TestNotifyAdminValidationError` (class, line 627)
 
 Tests for admin notification on field validation failure.
 
-#### `test_sends_message_to_admin` (method, line 629)
+#### `test_sends_message_to_admin` (method, line 631)
 
 Verify admin receives notification with field details.
 
-#### `test_does_not_crash_without_default_routing` (method, line 654)
+#### `test_does_not_crash_without_default_routing` (method, line 658)
 
 Verify no crash when ROUTING has no 'default' key.
 
-#### `test_does_not_crash_without_bot` (method, line 674)
+#### `test_does_not_crash_without_bot` (method, line 677)
 
 Verify no crash when message has no bot attribute.
 

@@ -144,7 +144,7 @@
     {
       "path": "docs/AI_GIT_WORKFLOW.md",
       "is_python": false,
-      "size_bytes": 6830
+      "size_bytes": 8138
     },
     {
       "path": "docs/BUSINESS_CONFIG_GUIDE.md",
@@ -167,6 +167,11 @@
       "size_bytes": 12555
     },
     {
+      "path": "docs/QA_BASELINE.md",
+      "is_python": false,
+      "size_bytes": 2298
+    },
+    {
       "path": "docs/README.md",
       "is_python": false,
       "size_bytes": 2012
@@ -179,7 +184,7 @@
     {
       "path": "docs/TEST_COVERAGE_PLAN.md",
       "is_python": false,
-      "size_bytes": 5553
+      "size_bytes": 5706
     },
     {
       "path": "fsm/states.py",
@@ -199,7 +204,7 @@
     {
       "path": "handlers/order.py",
       "is_python": true,
-      "size_bytes": 34947
+      "size_bytes": 34904
     },
     {
       "path": "handlers/start.py",
@@ -449,7 +454,7 @@
     {
       "path": "tests/test_middleware.py",
       "is_python": true,
-      "size_bytes": 8612
+      "size_bytes": 9854
     },
     {
       "path": "tests/test_order.py",
@@ -459,7 +464,7 @@
     {
       "path": "tests/test_order_coverage.py",
       "is_python": true,
-      "size_bytes": 29109
+      "size_bytes": 29273
     },
     {
       "path": "tests/test_order_currency.py",
@@ -549,7 +554,7 @@
     {
       "path": "utils/middleware.py",
       "is_python": true,
-      "size_bytes": 4426
+      "size_bytes": 4466
     },
     {
       "path": "utils/polling_retry.py",
@@ -1492,8 +1497,8 @@
       "kind": "function",
       "file": "handlers/order.py",
       "line": 298,
-      "signature": "async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, raw_value: str, error_message: str)",
-      "docstring": "Send a validation error notification to the admin.\n\nArgs:\n    message: The user's original message.\n    user_id: Telegram user ID.\n    field_name: The field ID that failed validation.\n    field_type: The expected field type.\n    raw_value: The raw input that failed.\n    error_message: The validation error description.",
+      "signature": "async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, error_message: str)",
+      "docstring": "Send a validation error notification to the admin.\n\nThe rejected user input is deliberately *not* included in the\nnotification — it must never be persisted or forwarded to managers.\n\nArgs:\n    message: The user's original message.\n    user_id: Telegram user ID.\n    field_name: The field ID that failed validation.\n    field_type: The expected field type.\n    error_message: The validation error description.",
       "parent": null
     },
     {
@@ -1509,7 +1514,7 @@
       "name": "process_choice_field",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 442,
+      "line": 441,
       "signature": "@router.callback_query()\nasync process_choice_field(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle inline choice selection for a \"choice\" field.\n\nCallback data format: ``choice_{field_id}_{value}``. The field_id may\ncontain underscores, so we split with maxsplit=2.",
       "parent": null
@@ -1518,7 +1523,7 @@
       "name": "fallback_asking_delivery",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 533,
+      "line": 532,
       "signature": "@router.message()\nasync fallback_asking_delivery(message: Message, state: FSMContext)",
       "docstring": "Fallback: user sent text instead of choosing delivery option.",
       "parent": null
@@ -1527,7 +1532,7 @@
       "name": "process_delivery_choice",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 543,
+      "line": 542,
       "signature": "@router.callback_query()\nasync process_delivery_choice(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle delivery choice (yes / no).",
       "parent": null
@@ -1536,7 +1541,7 @@
       "name": "save_delivery",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 593,
+      "line": 592,
       "signature": "@router.message()\nasync save_delivery(message: Message, state: FSMContext)",
       "docstring": "Save delivery details from the user.",
       "parent": null
@@ -1545,7 +1550,7 @@
       "name": "fallback_choosing_payment",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 654,
+      "line": 653,
       "signature": "@router.message()\nasync fallback_choosing_payment(message: Message, state: FSMContext)",
       "docstring": "Fallback: user sent text instead of choosing payment method.",
       "parent": null
@@ -1554,7 +1559,7 @@
       "name": "process_payment",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 664,
+      "line": 663,
       "signature": "@router.callback_query()\nasync process_payment(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle payment method selection.",
       "parent": null
@@ -1563,7 +1568,7 @@
       "name": "process_payment_proof",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 702,
+      "line": 701,
       "signature": "@router.message()\nasync process_payment_proof(message: Message, state: FSMContext)",
       "docstring": "Handle payment proof — photo or PDF receipt.",
       "parent": null
@@ -1572,7 +1577,7 @@
       "name": "callback_add_more",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 822,
+      "line": 821,
       "signature": "@router.callback_query()\nasync callback_add_more(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"Add more\" button — show document list again.",
       "parent": null
@@ -1581,7 +1586,7 @@
       "name": "callback_clear_cart",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 848,
+      "line": 847,
       "signature": "@router.callback_query()\nasync callback_clear_cart(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"Clear cart\" button.",
       "parent": null
@@ -1590,7 +1595,7 @@
       "name": "callback_checkout",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 877,
+      "line": 876,
       "signature": "@router.callback_query()\nasync callback_checkout(callback: CallbackQuery, state: FSMContext)",
       "docstring": "Handle \"Proceed to payment\" — show cart summary and payment options.",
       "parent": null
@@ -1599,7 +1604,7 @@
       "name": "_generate_order_id",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 946,
+      "line": 945,
       "signature": "async _generate_order_id() -> str",
       "docstring": "Generate a unique order ID with collision checking.\n\nFormat: ORDER_YYYYMMDD_XXXX (date + 4 random hex chars).",
       "parent": null
@@ -1608,7 +1613,7 @@
       "name": "get_user_session",
       "kind": "function",
       "file": "handlers/order.py",
-      "line": 966,
+      "line": 965,
       "signature": "async get_user_session(user_id: int) -> Dict[(str, Any)]",
       "docstring": "Return the user session, creating a new one if necessary.\n\nArgs:\n    user_id: Telegram user ID.\n\nReturns:\n    Session dictionary.",
       "parent": null
@@ -5460,7 +5465,7 @@
       "name": "TestRegistrationMiddleware",
       "kind": "class",
       "file": "tests/test_middleware.py",
-      "line": 21,
+      "line": 22,
       "signature": "",
       "docstring": "Tests for the RegistrationMiddleware class.",
       "parent": null
@@ -5469,7 +5474,7 @@
       "name": "test_registers_new_user_on_message",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 25,
+      "line": 26,
       "signature": "@pytest.mark.asyncio\nasync test_registers_new_user_on_message(self)",
       "docstring": "Verify a new user is created on first message.",
       "parent": "TestRegistrationMiddleware"
@@ -5478,7 +5483,7 @@
       "name": "test_skips_registration_for_existing_user",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 60,
+      "line": 61,
       "signature": "@pytest.mark.asyncio\nasync test_skips_registration_for_existing_user(self)",
       "docstring": "Verify existing user is not re-registered.",
       "parent": "TestRegistrationMiddleware"
@@ -5487,7 +5492,7 @@
       "name": "test_updates_chat_id_on_change",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 98,
+      "line": 99,
       "signature": "@pytest.mark.asyncio\nasync test_updates_chat_id_on_change(self)",
       "docstring": "Verify chat_id is updated if it changed.",
       "parent": "TestRegistrationMiddleware"
@@ -5496,7 +5501,7 @@
       "name": "test_handles_message_without_username",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 138,
+      "line": 139,
       "signature": "@pytest.mark.asyncio\nasync test_handles_message_without_username(self)",
       "docstring": "Verify middleware handles user without username gracefully.",
       "parent": "TestRegistrationMiddleware"
@@ -5505,7 +5510,7 @@
       "name": "TestLoggingMiddleware",
       "kind": "class",
       "file": "tests/test_middleware.py",
-      "line": 171,
+      "line": 172,
       "signature": "",
       "docstring": "Tests for the LoggingMiddleware class.",
       "parent": null
@@ -5514,7 +5519,7 @@
       "name": "test_logs_message_event",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 175,
+      "line": 176,
       "signature": "@pytest.mark.asyncio\nasync test_logs_message_event(self)",
       "docstring": "Verify logging middleware logs text messages.",
       "parent": "TestLoggingMiddleware"
@@ -5523,7 +5528,7 @@
       "name": "test_logs_callback_event",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 199,
+      "line": 200,
       "signature": "@pytest.mark.asyncio\nasync test_logs_callback_event(self)",
       "docstring": "Verify logging middleware logs callback queries.",
       "parent": "TestLoggingMiddleware"
@@ -5532,9 +5537,18 @@
       "name": "test_logs_error_and_re_raises",
       "kind": "method",
       "file": "tests/test_middleware.py",
-      "line": 222,
+      "line": 223,
       "signature": "@pytest.mark.asyncio\nasync test_logs_error_and_re_raises(self)",
       "docstring": "Verify logging middleware logs exceptions and re-raises.",
+      "parent": "TestLoggingMiddleware"
+    },
+    {
+      "name": "test_does_not_log_raw_message_text",
+      "kind": "method",
+      "file": "tests/test_middleware.py",
+      "line": 247,
+      "signature": "@pytest.mark.asyncio\nasync test_does_not_log_raw_message_text(self, caplog)",
+      "docstring": "Verify raw user text is not written to logs (privacy).\n\nOnly the fact that a text message arrived is logged; its content\nis redacted so personal data never hits the logs.",
       "parent": "TestLoggingMiddleware"
     },
     {
@@ -5838,7 +5852,7 @@
       "name": "test_handles_missing_template",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 406,
+      "line": 408,
       "signature": "@pytest.mark.asyncio\nasync test_handles_missing_template(self, clean_user_sessions)",
       "docstring": "Verify error when template is missing from session.",
       "parent": "TestProcessDocumentField"
@@ -5847,7 +5861,7 @@
       "name": "test_transitions_to_delivery_after_last_field",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 421,
+      "line": 423,
       "signature": "@pytest.mark.asyncio\nasync test_transitions_to_delivery_after_last_field(self, _setup_field_session, clean_user_sessions)",
       "docstring": "Verify after last field, FSM transitions to delivery choice.",
       "parent": "TestProcessDocumentField"
@@ -5856,7 +5870,7 @@
       "name": "TestSaveDelivery",
       "kind": "class",
       "file": "tests/test_order_coverage.py",
-      "line": 449,
+      "line": 451,
       "signature": "",
       "docstring": "Tests for delivery address input handler.",
       "parent": null
@@ -5865,7 +5879,7 @@
       "name": "_delivery_session",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 453,
+      "line": 455,
       "signature": "@pytest.fixture\nasync _delivery_session(self, clean_user_sessions)",
       "docstring": "Set up a session ready for delivery input.",
       "parent": "TestSaveDelivery"
@@ -5874,7 +5888,7 @@
       "name": "test_accepts_minimal_delivery",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 463,
+      "line": 465,
       "signature": "@pytest.mark.asyncio\nasync test_accepts_minimal_delivery(self, _delivery_session, clean_user_sessions)",
       "docstring": "Verify delivery with minimum 3 lines is accepted.",
       "parent": "TestSaveDelivery"
@@ -5883,7 +5897,7 @@
       "name": "test_accepts_full_delivery_with_address",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 481,
+      "line": 483,
       "signature": "@pytest.mark.asyncio\nasync test_accepts_full_delivery_with_address(self, _delivery_session, clean_user_sessions)",
       "docstring": "Verify delivery with all 4 lines is accepted.",
       "parent": "TestSaveDelivery"
@@ -5892,7 +5906,7 @@
       "name": "test_rejects_fewer_than_3_lines",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 507,
+      "line": 509,
       "signature": "@pytest.mark.asyncio\nasync test_rejects_fewer_than_3_lines(self, _delivery_session, clean_user_sessions)",
       "docstring": "Verify delivery with less than 3 lines shows format error.",
       "parent": "TestSaveDelivery"
@@ -5901,7 +5915,7 @@
       "name": "test_empty_lines_use_dash",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 530,
+      "line": 532,
       "signature": "@pytest.mark.asyncio\nasync test_empty_lines_use_dash(self, _delivery_session, clean_user_sessions)",
       "docstring": "Verify missing address line defaults to '-'.",
       "parent": "TestSaveDelivery"
@@ -5910,7 +5924,7 @@
       "name": "test_sets_state_to_choosing_payment",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 546,
+      "line": 548,
       "signature": "@pytest.mark.asyncio\nasync test_sets_state_to_choosing_payment(self, _delivery_session, clean_user_sessions)",
       "docstring": "Verify FSM transitions to choosing_payment.",
       "parent": "TestSaveDelivery"
@@ -5919,7 +5933,7 @@
       "name": "TestGenerateOrderId",
       "kind": "class",
       "file": "tests/test_order_coverage.py",
-      "line": 569,
+      "line": 571,
       "signature": "",
       "docstring": "Tests for unique order ID generation.",
       "parent": null
@@ -5928,7 +5942,7 @@
       "name": "test_generates_id_with_correct_format",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 573,
+      "line": 575,
       "signature": "@pytest.mark.asyncio\nasync test_generates_id_with_correct_format(self, mock_order_db)",
       "docstring": "Verify order ID follows ORDER_YYYYMMDD_XXXX pattern.",
       "parent": "TestGenerateOrderId"
@@ -5937,7 +5951,7 @@
       "name": "test_generates_unique_ids",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 586,
+      "line": 588,
       "signature": "@pytest.mark.asyncio\nasync test_generates_unique_ids(self, mock_order_db)",
       "docstring": "Verify two generated IDs are different.",
       "parent": "TestGenerateOrderId"
@@ -5946,7 +5960,7 @@
       "name": "test_retries_on_collision",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 596,
+      "line": 598,
       "signature": "@pytest.mark.asyncio\nasync test_retries_on_collision(self)",
       "docstring": "Verify collision detection retries (test by mocking DB collision).",
       "parent": "TestGenerateOrderId"
@@ -5955,7 +5969,7 @@
       "name": "TestNotifyAdminValidationError",
       "kind": "class",
       "file": "tests/test_order_coverage.py",
-      "line": 625,
+      "line": 627,
       "signature": "",
       "docstring": "Tests for admin notification on field validation failure.",
       "parent": null
@@ -5964,7 +5978,7 @@
       "name": "test_sends_message_to_admin",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 629,
+      "line": 631,
       "signature": "@pytest.mark.asyncio\nasync test_sends_message_to_admin(self)",
       "docstring": "Verify admin receives notification with field details.",
       "parent": "TestNotifyAdminValidationError"
@@ -5973,7 +5987,7 @@
       "name": "test_does_not_crash_without_default_routing",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 654,
+      "line": 658,
       "signature": "@pytest.mark.asyncio\nasync test_does_not_crash_without_default_routing(self)",
       "docstring": "Verify no crash when ROUTING has no 'default' key.",
       "parent": "TestNotifyAdminValidationError"
@@ -5982,7 +5996,7 @@
       "name": "test_does_not_crash_without_bot",
       "kind": "method",
       "file": "tests/test_order_coverage.py",
-      "line": 674,
+      "line": 677,
       "signature": "@pytest.mark.asyncio\nasync test_does_not_crash_without_bot(self)",
       "docstring": "Verify no crash when message has no bot attribute.",
       "parent": "TestNotifyAdminValidationError"
@@ -11033,17 +11047,24 @@
     },
     {
       "from": null,
-      "import": "os",
+      "import": "logging",
       "alias": null,
       "file": "tests/test_middleware.py",
       "line": 9
     },
     {
       "from": null,
-      "import": "sys",
+      "import": "os",
       "alias": null,
       "file": "tests/test_middleware.py",
       "line": 10
+    },
+    {
+      "from": null,
+      "import": "sys",
+      "alias": null,
+      "file": "tests/test_middleware.py",
+      "line": 11
     },
     {
       "from": "unittest.mock",
@@ -11051,7 +11072,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 15
+      "line": 16
     },
     {
       "from": "unittest.mock",
@@ -11059,7 +11080,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 15
+      "line": 16
     },
     {
       "from": "unittest.mock",
@@ -11067,14 +11088,14 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 15
+      "line": 16
     },
     {
       "from": null,
       "import": "pytest",
       "alias": null,
       "file": "tests/test_middleware.py",
-      "line": 17
+      "line": 18
     },
     {
       "from": "aiogram.types",
@@ -11082,7 +11103,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 18
+      "line": 19
     },
     {
       "from": "aiogram.types",
@@ -11090,7 +11111,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 18
+      "line": 19
     },
     {
       "from": "aiogram.types",
@@ -11098,7 +11119,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 18
+      "line": 19
     },
     {
       "from": "aiogram.types",
@@ -11106,7 +11127,7 @@
       "alias": null,
       "level": 0,
       "file": "tests/test_middleware.py",
-      "line": 18
+      "line": 19
     },
     {
       "from": null,
