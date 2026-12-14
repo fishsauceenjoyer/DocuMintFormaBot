@@ -13,7 +13,6 @@ These tests verify that:
 import json
 
 import pytest
-
 from sqlalchemy import func, select
 
 from tests.fixtures.db_fixtures import mock_db_session  # noqa: F401

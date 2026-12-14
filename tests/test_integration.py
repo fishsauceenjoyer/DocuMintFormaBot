@@ -13,14 +13,14 @@ together correctly.
 import json
 
 import pytest
+from sqlalchemy import select
+
 from conftest import (  # type: ignore[attr-defined]
     MockBot,
     MockCallback,
     MockFSMContext,
     MockMessage,
 )
-from sqlalchemy import select
-
 from fsm.states import OrderState
 from tests.fixtures.mocks import MockMessage as DuckMockMessage
 from tests.fixtures.mocks import MockPhoto

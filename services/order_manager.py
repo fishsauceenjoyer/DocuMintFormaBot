@@ -9,15 +9,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from services.pricing import currency_symbol
-
-from db.crud import (
-    AsyncSessionLocal,
-    create_order,
-    create_order_item,
-    get_order_by_id,
-)
+from db.crud import AsyncSessionLocal, create_order, create_order_item, get_order_by_id
 from db.models import Order
+from services.pricing import currency_symbol
 
 
 class OrderManager:

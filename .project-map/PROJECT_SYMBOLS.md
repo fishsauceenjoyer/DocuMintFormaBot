@@ -255,10 +255,10 @@ without touching Python code.
 |--------|------|------|-----------|
 | `reload_config` | function | 24 | reload_config() -> None |
 | `_service_to_template` | function | 62 | _service_to_template(service: Any) -> Dict[(str, Any)] |
-| `get_template` | function | 111 | get_template(doc_code: str) -> Optional[Dict[(str, Any)]] |
-| `get_all_templates` | function | 115 | get_all_templates() -> List[tuple] |
-| `get_price_pln` | function | 119 | get_price_pln(doc_code: str) -> int |
-| `get_price_eur` | function | 124 | get_price_eur(doc_code: str) -> int |
+| `get_template` | function | 108 | get_template(doc_code: str) -> Optional[Dict[(str, Any)]] |
+| `get_all_templates` | function | 112 | get_all_templates() -> List[tuple] |
+| `get_price_pln` | function | 116 | get_price_pln(doc_code: str) -> int |
+| `get_price_eur` | function | 121 | get_price_eur(doc_code: str) -> int |
 
 ### Docstrings
 
@@ -344,31 +344,31 @@ bot does not drop connections under heavy traffic.
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `_async_url` | function | 28 | _async_url(url: str) -> str |
-| `get_db` | function | 61 | async get_db() |
-| `get_user_by_username` | function | 76 | async get_user_by_username(db: AsyncSession, username: str) -> Optional[User] |
-| `get_user_by_id` | function | 91 | async get_user_by_id(db: AsyncSession, user_id: int) -> Optional[User] |
-| `create_user` | function | 106 | async create_user(db: AsyncSession, username: str, chat_id: Optional[int], role: str) -> User |
-| `update_user_chat_id` | function | 131 | async update_user_chat_id(db: AsyncSession, user: User, chat_id: int) |
-| `update_user_language` | function | 148 | async update_user_language(db: AsyncSession, user: User, language: str) |
-| `get_document_type` | function | 163 | async get_document_type(db: AsyncSession, code: str) -> Optional[DocumentType] |
-| `get_all_document_types` | function | 178 | async get_all_document_types(db: AsyncSession) -> List[DocumentType] |
-| `create_order` | function | 197 | async create_order(db: AsyncSession, order_id: str, user_id: int, total_price: int, currency: str, status: str, payment_method: Optional[str], payment_proof_file_id: Optional[str], delivery: Optional[dict], documents: Optional[list], commit: bool) -> Order |
-| `get_order_by_id` | function | 255 | async get_order_by_id(db: AsyncSession, order_id: str) -> Optional[Order] |
-| `get_orders_by_user` | function | 270 | async get_orders_by_user(db: AsyncSession, user_id: int) -> List[Order] |
-| `update_order_status` | function | 287 | async update_order_status(db: AsyncSession, order: Order, status: str) |
-| `update_order_tracking` | function | 301 | async update_order_tracking(db: AsyncSession, order: Order, tracking_number: str) |
-| `update_order_payment_proof` | function | 316 | async update_order_payment_proof(db: AsyncSession, order: Order, file_id: str) |
-| `get_all_orders` | function | 331 | async get_all_orders(db: AsyncSession) -> List[Order] |
-| `get_orders_by_status` | function | 345 | async get_orders_by_status(db: AsyncSession, status: str) -> List[Order] |
-| `get_order_stats` | function | 362 | async get_order_stats(db: AsyncSession) -> dict |
-| `create_order_item` | function | 420 | async create_order_item(db: AsyncSession, order_id: int, document_type: str, quantity: int, unit_price: int, data: Optional[dict], commit: bool) -> OrderItem |
-| `init_default_document_types` | function | 462 | async init_default_document_types(db: AsyncSession) |
-| `init_db` | function | 494 | async init_db() |
+| `_async_url` | function | 24 | _async_url(url: str) -> str |
+| `get_db` | function | 57 | async get_db() |
+| `get_user_by_username` | function | 72 | async get_user_by_username(db: AsyncSession, username: str) -> Optional[User] |
+| `get_user_by_id` | function | 87 | async get_user_by_id(db: AsyncSession, user_id: int) -> Optional[User] |
+| `create_user` | function | 102 | async create_user(db: AsyncSession, username: str, chat_id: Optional[int], role: str) -> User |
+| `update_user_chat_id` | function | 127 | async update_user_chat_id(db: AsyncSession, user: User, chat_id: int) |
+| `update_user_language` | function | 144 | async update_user_language(db: AsyncSession, user: User, language: str) |
+| `get_document_type` | function | 159 | async get_document_type(db: AsyncSession, code: str) -> Optional[DocumentType] |
+| `get_all_document_types` | function | 174 | async get_all_document_types(db: AsyncSession) -> List[DocumentType] |
+| `create_order` | function | 193 | async create_order(db: AsyncSession, order_id: str, user_id: int, total_price: int, currency: str, status: str, payment_method: Optional[str], payment_proof_file_id: Optional[str], delivery: Optional[dict], documents: Optional[list], commit: bool) -> Order |
+| `get_order_by_id` | function | 251 | async get_order_by_id(db: AsyncSession, order_id: str) -> Optional[Order] |
+| `get_orders_by_user` | function | 266 | async get_orders_by_user(db: AsyncSession, user_id: int) -> List[Order] |
+| `update_order_status` | function | 283 | async update_order_status(db: AsyncSession, order: Order, status: str) |
+| `update_order_tracking` | function | 297 | async update_order_tracking(db: AsyncSession, order: Order, tracking_number: str) |
+| `update_order_payment_proof` | function | 312 | async update_order_payment_proof(db: AsyncSession, order: Order, file_id: str) |
+| `get_all_orders` | function | 327 | async get_all_orders(db: AsyncSession) -> List[Order] |
+| `get_orders_by_status` | function | 341 | async get_orders_by_status(db: AsyncSession, status: str) -> List[Order] |
+| `get_order_stats` | function | 358 | async get_order_stats(db: AsyncSession) -> dict |
+| `create_order_item` | function | 416 | async create_order_item(db: AsyncSession, order_id: int, document_type: str, quantity: int, unit_price: int, data: Optional[dict], commit: bool) -> OrderItem |
+| `init_default_document_types` | function | 458 | async init_default_document_types(db: AsyncSession) |
+| `init_db` | function | 490 | async init_db() |
 
 ### Docstrings
 
-#### `_async_url` (function, line 28)
+#### `_async_url` (function, line 24)
 
 Convert a sync SQLAlchemy URL to its async driver equivalent.
 
@@ -376,7 +376,7 @@ Convert a sync SQLAlchemy URL to its async driver equivalent.
 - ``sqlite:///`` → ``sqlite+aiosqlite:///``
 - ``postgresql+psycopg2://`` → ``postgresql+asyncpg://``
 
-#### `get_db` (function, line 61)
+#### `get_db` (function, line 57)
 
 Асинхронный генератор для получения сессии базы данных.
 
@@ -386,7 +386,7 @@ Convert a sync SQLAlchemy URL to its async driver equivalent.
 Yields:
     AsyncSession: Асинхронная сессия SQLAlchemy для работы с БД.
 
-#### `get_user_by_username` (function, line 76)
+#### `get_user_by_username` (function, line 72)
 
 Находит пользователя по его username в Telegram.
 
@@ -397,7 +397,7 @@ Args:
 Returns:
     Объект User или None, если пользователь не найден.
 
-#### `get_user_by_id` (function, line 91)
+#### `get_user_by_id` (function, line 87)
 
 Находит пользователя по его ID в локальной БД.
 
@@ -408,7 +408,7 @@ Args:
 Returns:
     Объект User или None, если пользователь не найден.
 
-#### `create_user` (function, line 106)
+#### `create_user` (function, line 102)
 
 Создаёт нового пользователя.
 
@@ -424,7 +424,7 @@ Args:
 Returns:
     Созданный объект User.
 
-#### `update_user_chat_id` (function, line 131)
+#### `update_user_chat_id` (function, line 127)
 
 Обновляет chat_id пользователя.
 
@@ -436,7 +436,7 @@ Args:
     user: Объект пользователя для обновления.
     chat_id: Новый ID чата Telegram.
 
-#### `update_user_language` (function, line 148)
+#### `update_user_language` (function, line 144)
 
 Обновляет выбранный язык интерфейса пользователя.
 
@@ -445,7 +445,7 @@ Args:
     user: Объект пользователя для обновления.
     language: Код языка ('uk' или 'ru').
 
-#### `get_document_type` (function, line 163)
+#### `get_document_type` (function, line 159)
 
 Находит тип документа по его коду.
 
@@ -456,7 +456,7 @@ Args:
 Returns:
     Объект DocumentType или None, если не найден.
 
-#### `get_all_document_types` (function, line 178)
+#### `get_all_document_types` (function, line 174)
 
 Возвращает все активные типы документов.
 
@@ -468,7 +468,7 @@ Args:
 Returns:
     Список активных объектов DocumentType.
 
-#### `create_order` (function, line 197)
+#### `create_order` (function, line 193)
 
 Создаёт новый заказ в базе данных.
 
@@ -491,7 +491,7 @@ Args:
 Returns:
     Созданный объект Order.
 
-#### `get_order_by_id` (function, line 255)
+#### `get_order_by_id` (function, line 251)
 
 Находит заказ по его номеру.
 
@@ -502,7 +502,7 @@ Args:
 Returns:
     Объект Order или None, если не найден.
 
-#### `get_orders_by_user` (function, line 270)
+#### `get_orders_by_user` (function, line 266)
 
 Возвращает все заказы пользователя, отсортированные по дате (сначала новые).
 
@@ -513,7 +513,7 @@ Args:
 Returns:
     Список заказов пользователя.
 
-#### `update_order_status` (function, line 287)
+#### `update_order_status` (function, line 283)
 
 Обновляет статус заказа.
 
@@ -522,7 +522,7 @@ Args:
     order: Объект заказа для обновления.
     status: Новый статус (см. OrderStatus enum).
 
-#### `update_order_tracking` (function, line 301)
+#### `update_order_tracking` (function, line 297)
 
 Добавляет трек-номер к заказу и меняет статус на "shipped".
 
@@ -531,7 +531,7 @@ Args:
     order: Объект заказа для обновления.
     tracking_number: Трек-номер почтовой службы.
 
-#### `update_order_payment_proof` (function, line 316)
+#### `update_order_payment_proof` (function, line 312)
 
 Сохраняет file_id подтверждения оплаты и меняет статус на "paid".
 
@@ -540,7 +540,7 @@ Args:
     order: Объект заказа для обновления.
     file_id: File_id фото/документа с чеком оплаты.
 
-#### `get_all_orders` (function, line 331)
+#### `get_all_orders` (function, line 327)
 
 Возвращает все заказы из базы данных, отсортированные по дате (сначала новые).
 
@@ -550,7 +550,7 @@ Args:
 Returns:
     Список всех заказов.
 
-#### `get_orders_by_status` (function, line 345)
+#### `get_orders_by_status` (function, line 341)
 
 Возвращает заказы с указанным статусом.
 
@@ -561,7 +561,7 @@ Args:
 Returns:
     Список заказов с указанным статусом.
 
-#### `get_order_stats` (function, line 362)
+#### `get_order_stats` (function, line 358)
 
 Возвращает статистику по заказам.
 
@@ -572,7 +572,7 @@ Returns:
     Словарь с ключами total, pending, paid, processing,
     ready, shipped, completed, cancelled.
 
-#### `create_order_item` (function, line 420)
+#### `create_order_item` (function, line 416)
 
 Создаёт позицию заказа (отдельный тип документа с количеством).
 
@@ -589,7 +589,7 @@ Args:
 Returns:
     Созданный объект OrderItem.
 
-#### `init_default_document_types` (function, line 462)
+#### `init_default_document_types` (function, line 458)
 
 Инициализирует типы документов по умолчанию, если они ещё не созданы.
 
@@ -599,7 +599,7 @@ Returns:
 Args:
     db: Асинхронная сессия базы данных для добавления записей.
 
-#### `init_db` (function, line 494)
+#### `init_db` (function, line 490)
 
 Полная инициализация базы данных: создание таблиц и наполнение данными.
 
@@ -715,13 +715,6 @@ JSON data with filled-in fields for each instance.
 Relationships:
     - Linked to an order via *order_id*.
     - Document type references :class:`DocumentType.code`.
-
-## `debug_skip.py`
-
-| Symbol | Type | Line | Signature |
-|--------|------|------|-----------|
-
-### Docstrings
 
 ## `fsm/states.py`
 
@@ -930,23 +923,23 @@ in one free-form message, bypassing the step-by-step FSM.
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `callback_fast_order` | function | 25 | @router.callback_query()
+| `callback_fast_order` | function | 26 | @router.callback_query()
 async callback_fast_order(callback: CallbackQuery, state: FSMContext) |
-| `process_fast_order` | function | 59 | @router.message()
+| `process_fast_order` | function | 60 | @router.message()
 async process_fast_order(message: Message, state: FSMContext) |
 | `cmd_fast_order` | function | 129 | @router.message()
 async cmd_fast_order(message: Message, state: FSMContext) |
 
 ### Docstrings
 
-#### `callback_fast_order` (function, line 25)
+#### `callback_fast_order` (function, line 26)
 
 Handle "I'm a regular customer" button (fast order).
 
 Asks the user to enter their login or phone number for verification,
 then forwards the request to the manager without pre-payment.
 
-#### `process_fast_order` (function, line 59)
+#### `process_fast_order` (function, line 60)
 
 Handle fast-order message from the user.
 
@@ -969,52 +962,52 @@ completed orders are saved through db.crud.
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `_doc_name` | function | 40 | _doc_name(template: Dict[(str, Any)], language: str) -> str |
-| `calculate_total_price` | function | 56 | calculate_total_price(session: Dict[(str, Any)]) -> int |
-| `fallback_choosing_document` | function | 81 | @router.message()
+| `_doc_name` | function | 39 | _doc_name(template: Dict[(str, Any)], language: str) -> str |
+| `calculate_total_price` | function | 55 | calculate_total_price(session: Dict[(str, Any)]) -> int |
+| `fallback_choosing_document` | function | 80 | @router.message()
 async fallback_choosing_document(message: Message, state: FSMContext) |
-| `process_document_choice` | function | 91 | @router.callback_query()
+| `process_document_choice` | function | 90 | @router.callback_query()
 async process_document_choice(callback: CallbackQuery, state: FSMContext) |
-| `fallback_entering_quantity` | function | 150 | @router.message()
+| `fallback_entering_quantity` | function | 149 | @router.message()
 async fallback_entering_quantity(message: Message, state: FSMContext) |
-| `process_quantity` | function | 160 | @router.callback_query()
+| `process_quantity` | function | 159 | @router.callback_query()
 async process_quantity(callback: CallbackQuery, state: FSMContext) |
-| `ask_document_fields` | function | 196 | async ask_document_fields(message: Message, user_id: int, state: FSMContext) |
-| `_notify_admin_validation_error` | function | 299 | async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, raw_value: str, error_message: str) |
-| `process_document_field` | function | 356 | @router.message()
+| `ask_document_fields` | function | 195 | async ask_document_fields(message: Message, user_id: int, state: FSMContext) |
+| `_notify_admin_validation_error` | function | 298 | async _notify_admin_validation_error(message: Any, user_id: int, field_name: str, field_type: str, raw_value: str, error_message: str) |
+| `process_document_field` | function | 355 | @router.message()
 async process_document_field(message: Message, state: FSMContext) |
-| `process_choice_field` | function | 443 | @router.callback_query()
+| `process_choice_field` | function | 442 | @router.callback_query()
 async process_choice_field(callback: CallbackQuery, state: FSMContext) |
-| `fallback_asking_delivery` | function | 534 | @router.message()
+| `fallback_asking_delivery` | function | 533 | @router.message()
 async fallback_asking_delivery(message: Message, state: FSMContext) |
-| `process_delivery_choice` | function | 544 | @router.callback_query()
+| `process_delivery_choice` | function | 543 | @router.callback_query()
 async process_delivery_choice(callback: CallbackQuery, state: FSMContext) |
-| `save_delivery` | function | 594 | @router.message()
+| `save_delivery` | function | 593 | @router.message()
 async save_delivery(message: Message, state: FSMContext) |
-| `fallback_choosing_payment` | function | 655 | @router.message()
+| `fallback_choosing_payment` | function | 654 | @router.message()
 async fallback_choosing_payment(message: Message, state: FSMContext) |
-| `process_payment` | function | 665 | @router.callback_query()
+| `process_payment` | function | 664 | @router.callback_query()
 async process_payment(callback: CallbackQuery, state: FSMContext) |
-| `process_payment_proof` | function | 703 | @router.message()
+| `process_payment_proof` | function | 702 | @router.message()
 async process_payment_proof(message: Message, state: FSMContext) |
-| `callback_add_more` | function | 823 | @router.callback_query()
+| `callback_add_more` | function | 822 | @router.callback_query()
 async callback_add_more(callback: CallbackQuery, state: FSMContext) |
-| `callback_clear_cart` | function | 849 | @router.callback_query()
+| `callback_clear_cart` | function | 848 | @router.callback_query()
 async callback_clear_cart(callback: CallbackQuery, state: FSMContext) |
-| `callback_checkout` | function | 878 | @router.callback_query()
+| `callback_checkout` | function | 877 | @router.callback_query()
 async callback_checkout(callback: CallbackQuery, state: FSMContext) |
-| `_generate_order_id` | function | 947 | async _generate_order_id() -> str |
-| `get_user_session` | function | 967 | async get_user_session(user_id: int) -> Dict[(str, Any)] |
+| `_generate_order_id` | function | 946 | async _generate_order_id() -> str |
+| `get_user_session` | function | 966 | async get_user_session(user_id: int) -> Dict[(str, Any)] |
 
 ### Docstrings
 
-#### `_doc_name` (function, line 40)
+#### `_doc_name` (function, line 39)
 
 Return the document name in the requested language.
 
 Falls back: language → en → ru → first found.
 
-#### `calculate_total_price` (function, line 56)
+#### `calculate_total_price` (function, line 55)
 
 Calculate the total order price including delivery.
 
@@ -1024,29 +1017,29 @@ Args:
 Returns:
     Total price in the session's currency.
 
-#### `fallback_choosing_document` (function, line 81)
+#### `fallback_choosing_document` (function, line 80)
 
 Fallback: user sent text instead of choosing a document button.
 
-#### `process_document_choice` (function, line 91)
+#### `process_document_choice` (function, line 90)
 
 Handle document type selection.
 
 Loads the template, shows price info and asks for quantity.
 
-#### `fallback_entering_quantity` (function, line 150)
+#### `fallback_entering_quantity` (function, line 149)
 
 Fallback: user sent text instead of choosing quantity.
 
-#### `process_quantity` (function, line 160)
+#### `process_quantity` (function, line 159)
 
 Handle quantity selection (1–5).
 
-#### `ask_document_fields` (function, line 196)
+#### `ask_document_fields` (function, line 195)
 
 Recursively ask the user to fill in document fields.
 
-#### `_notify_admin_validation_error` (function, line 299)
+#### `_notify_admin_validation_error` (function, line 298)
 
 Send a validation error notification to the admin.
 
@@ -1058,60 +1051,60 @@ Args:
     raw_value: The raw input that failed.
     error_message: The validation error description.
 
-#### `process_document_field` (function, line 356)
+#### `process_document_field` (function, line 355)
 
 Handle field value input from the user with validation.
 
-#### `process_choice_field` (function, line 443)
+#### `process_choice_field` (function, line 442)
 
 Handle inline choice selection for a "choice" field.
 
 Callback data format: ``choice_{field_id}_{value}``. The field_id may
 contain underscores, so we split with maxsplit=2.
 
-#### `fallback_asking_delivery` (function, line 534)
+#### `fallback_asking_delivery` (function, line 533)
 
 Fallback: user sent text instead of choosing delivery option.
 
-#### `process_delivery_choice` (function, line 544)
+#### `process_delivery_choice` (function, line 543)
 
 Handle delivery choice (yes / no).
 
-#### `save_delivery` (function, line 594)
+#### `save_delivery` (function, line 593)
 
 Save delivery details from the user.
 
-#### `fallback_choosing_payment` (function, line 655)
+#### `fallback_choosing_payment` (function, line 654)
 
 Fallback: user sent text instead of choosing payment method.
 
-#### `process_payment` (function, line 665)
+#### `process_payment` (function, line 664)
 
 Handle payment method selection.
 
-#### `process_payment_proof` (function, line 703)
+#### `process_payment_proof` (function, line 702)
 
 Handle payment proof — photo or PDF receipt.
 
-#### `callback_add_more` (function, line 823)
+#### `callback_add_more` (function, line 822)
 
 Handle "Add more" button — show document list again.
 
-#### `callback_clear_cart` (function, line 849)
+#### `callback_clear_cart` (function, line 848)
 
 Handle "Clear cart" button.
 
-#### `callback_checkout` (function, line 878)
+#### `callback_checkout` (function, line 877)
 
 Handle "Proceed to payment" — show cart summary and payment options.
 
-#### `_generate_order_id` (function, line 947)
+#### `_generate_order_id` (function, line 946)
 
 Generate a unique order ID with collision checking.
 
 Format: ORDER_YYYYMMDD_XXXX (date + 4 random hex chars).
 
-#### `get_user_session` (function, line 967)
+#### `get_user_session` (function, line 966)
 
 Return the user session, creating a new one if necessary.
 
@@ -1595,16 +1588,16 @@ _annotation_str(node: Optional[ast.AST]) -> str |
 | `build_tree` | function | 491 | build_tree(root: Path) -> str |
 | `_collect_dir_lines` | function | 535 | _collect_dir_lines(dir_path: Path, prefix: str, root: Path) -> list[str] |
 | `iter_source_files` | function | 573 | iter_source_files(root: Path) -> list[Path] |
-| `iter_python_files` | function | 597 | iter_python_files(root: Path) -> list[Path] |
-| `extract_symbols` | function | 602 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
-| `build_relationships` | function | 669 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
-| `write_symbols_md` | function | 724 | write_symbols_md(symbols: list[Symbol]) -> str |
-| `write_project_map_json` | function | 787 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
-| `build_map_contents` | function | 816 | build_map_contents(root: Path) -> dict[(str, str)] |
-| `write_files` | function | 861 | write_files(contents: dict[(str, str)], map_dir: Path) -> None |
-| `check_files` | function | 867 | check_files(contents: dict[(str, str)], map_dir: Path) -> list[str] |
-| `generate` | function | 885 | generate(check: bool) -> int |
-| `main` | function | 922 | main() -> None |
+| `iter_python_files` | function | 595 | iter_python_files(root: Path) -> list[Path] |
+| `extract_symbols` | function | 600 | extract_symbols(root: Path) -> tuple[(list[Symbol], list[dict[(str, Any)]])] |
+| `build_relationships` | function | 667 | build_relationships(imports: list[dict[(str, Any)]], python_files: list[Path], root: Path) -> list[dict[(str, str)]] |
+| `write_symbols_md` | function | 722 | write_symbols_md(symbols: list[Symbol]) -> str |
+| `write_project_map_json` | function | 785 | write_project_map_json(project_name: str, files: list[dict[(str, Any)]], symbols: list[Symbol], imports: list[dict[(str, Any)]], relationships: list[dict[(str, str)]]) -> dict[(str, Any)] |
+| `build_map_contents` | function | 814 | build_map_contents(root: Path) -> dict[(str, str)] |
+| `write_files` | function | 859 | write_files(contents: dict[(str, str)], map_dir: Path) -> None |
+| `check_files` | function | 865 | check_files(contents: dict[(str, str)], map_dir: Path) -> list[str] |
+| `generate` | function | 883 | generate(check: bool) -> int |
+| `main` | function | 920 | main() -> None |
 
 ### Docstrings
 
@@ -1675,48 +1668,48 @@ Recursively collect lines for a subdirectory.
 
 Return all files eligible for tree inclusion (not ignored, not secret, not binary).
 
-#### `iter_python_files` (function, line 597)
+#### `iter_python_files` (function, line 595)
 
 Return .py files eligible for symbol analysis.
 
-#### `extract_symbols` (function, line 602)
+#### `extract_symbols` (function, line 600)
 
 Extract symbols and import edges from all Python files.
 
 Returns ``(symbols, imports)`` where ``imports`` is a list of
 ``{"from": ..., "import": ..., "file": ...}`` dicts.
 
-#### `build_relationships` (function, line 669)
+#### `build_relationships` (function, line 667)
 
 Build module-level import relationships from resolved imports.
 
-#### `write_symbols_md` (function, line 724)
+#### `write_symbols_md` (function, line 722)
 
 Generate PROJECT_SYMBOLS.md content.
 
-#### `write_project_map_json` (function, line 787)
+#### `write_project_map_json` (function, line 785)
 
 Assemble the project_map.json structure.
 
-#### `build_map_contents` (function, line 816)
+#### `build_map_contents` (function, line 814)
 
 Build all three artefact contents in memory without writing anything.
 
 The output is deterministic: repeated calls with an unchanged repository
 produce byte-identical results.
 
-#### `write_files` (function, line 861)
+#### `write_files` (function, line 859)
 
 Write every artefact in *contents* into *map_dir*.
 
-#### `check_files` (function, line 867)
+#### `check_files` (function, line 865)
 
 Compare *contents* with the files in *map_dir* without writing anything.
 
 Returns a list of human-readable problem messages (empty when everything
 is up to date).
 
-#### `generate` (function, line 885)
+#### `generate` (function, line 883)
 
 Run the full generation pipeline.
 
@@ -1810,18 +1803,18 @@ directly. This keeps business logic testable and decoupled from ORM details.
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `OrderManager` | class | 23 |  |
-| `OrderManager.create_order` | method | 26 | async create_order(self, order_data: dict) -> Order |
-| `OrderManager.update_status` | method | 65 | async update_status(self, order_number: str, status: str) -> Optional[Order] |
-| `OrderManager.get_order` | method | 85 | async get_order(self, order_number: str) -> Optional[Order] |
+| `OrderManager` | class | 17 |  |
+| `OrderManager.create_order` | method | 20 | async create_order(self, order_data: dict) -> Order |
+| `OrderManager.update_status` | method | 59 | async update_status(self, order_number: str, status: str) -> Optional[Order] |
+| `OrderManager.get_order` | method | 79 | async get_order(self, order_number: str) -> Optional[Order] |
 
 ### Docstrings
 
-#### `OrderManager` (class, line 23)
+#### `OrderManager` (class, line 17)
 
 High-level order API used by handlers and future services.
 
-#### `create_order` (method, line 26)
+#### `create_order` (method, line 20)
 
 Create order header plus line items in one transaction.
 
@@ -1831,7 +1824,7 @@ Args:
 Returns:
     Created Order ORM instance.
 
-#### `update_status` (method, line 65)
+#### `update_status` (method, line 59)
 
 Update order status by order_id string.
 
@@ -1842,7 +1835,7 @@ Args:
 Returns:
     Updated Order or None if not found.
 
-#### `get_order` (method, line 85)
+#### `get_order` (method, line 79)
 
 Fetch order by external order_id.
 
@@ -3260,9 +3253,9 @@ Uses mocked Telegram objects and an in-memory database so it runs offline.
 |--------|------|------|-----------|
 | `test_e2e_full_order_flow` | function | 24 | @pytest.mark.asyncio
 async test_e2e_full_order_flow(clean_user_sessions, mock_order_db) |
-| `test_e2e_cancel_flow` | function | 185 | @pytest.mark.asyncio
+| `test_e2e_cancel_flow` | function | 184 | @pytest.mark.asyncio
 async test_e2e_cancel_flow(clean_user_sessions) |
-| `test_e2e_admin_flow` | function | 221 | @pytest.mark.skip() @pytest.mark.asyncio
+| `test_e2e_admin_flow` | function | 220 | @pytest.mark.skip() @pytest.mark.asyncio
 async test_e2e_admin_flow(clean_user_sessions) |
 
 ### Docstrings
@@ -3277,11 +3270,11 @@ This test validates:
 - Final order is persisted to database
 - Manager is notified
 
-#### `test_e2e_cancel_flow` (function, line 185)
+#### `test_e2e_cancel_flow` (function, line 184)
 
 Test the cancel flow: user starts order, then cancels to main menu.
 
-#### `test_e2e_admin_flow` (function, line 221)
+#### `test_e2e_admin_flow` (function, line 220)
 
 Test admin flow: send document to client.
 
@@ -4230,29 +4223,29 @@ propagation fix is merged (TDD crash tests).
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `_DummyTelegramMethod` | class | 19 |  |
-| `_FailingBot` | class | 26 |  |
-| `_FailingBot.send_message` | method | 29 | async send_message(self, *args, **kwargs) |
-| `_FailingBot.send_photo` | method | 35 | async send_photo(self, *args, **kwargs) |
-| `test_missing_default_routing_id_raises_value_error` | function | 42 | test_missing_default_routing_id_raises_value_error(monkeypatch) |
-| `test_send_order_to_manager_propagates_forbidden_error` | function | 62 | @pytest.mark.asyncio
+| `_DummyTelegramMethod` | class | 18 |  |
+| `_FailingBot` | class | 25 |  |
+| `_FailingBot.send_message` | method | 28 | async send_message(self, *args, **kwargs) |
+| `_FailingBot.send_photo` | method | 34 | async send_photo(self, *args, **kwargs) |
+| `test_missing_default_routing_id_raises_value_error` | function | 41 | test_missing_default_routing_id_raises_value_error(monkeypatch) |
+| `test_send_order_to_manager_propagates_forbidden_error` | function | 61 | @pytest.mark.asyncio
 async test_send_order_to_manager_propagates_forbidden_error() |
 
 ### Docstrings
 
-#### `_DummyTelegramMethod` (class, line 19)
+#### `_DummyTelegramMethod` (class, line 18)
 
 Minimal TelegramMethod stub for constructing TelegramForbiddenError.
 
-#### `_FailingBot` (class, line 26)
+#### `_FailingBot` (class, line 25)
 
 Bot whose send_message raises TelegramForbiddenError.
 
-#### `test_missing_default_routing_id_raises_value_error` (function, line 42)
+#### `test_missing_default_routing_id_raises_value_error` (function, line 41)
 
 Invalid ROUTING_DEFAULT chat id must raise ValueError at initialization.
 
-#### `test_send_order_to_manager_propagates_forbidden_error` (function, line 62)
+#### `test_send_order_to_manager_propagates_forbidden_error` (function, line 61)
 
 router._safe_send must propagate TelegramForbiddenError instead of swallowing it.
 
@@ -4368,78 +4361,78 @@ These tests verify that:
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `TestSQLInjection` | class | 22 |  |
-| `TestSQLInjection.test_sql_injection_stored_as_is` | method | 25 | async test_sql_injection_stored_as_is(self, mock_db_session) |
-| `TestSQLInjection.test_sql_injection_in_delivery_email_stored_as_is` | method | 58 | async test_sql_injection_in_delivery_email_stored_as_is(self, mock_db_session) |
-| `TestMarkdownInjection` | class | 79 |  |
-| `TestMarkdownInjection.test_sanitize_for_telegram_escapes_markdown_link` | method | 82 | test_sanitize_for_telegram_escapes_markdown_link(self) |
-| `TestMarkdownInjection.test_sanitize_for_telegram_escapes_all_special_chars` | method | 94 | test_sanitize_for_telegram_escapes_all_special_chars(self) |
-| `TestMarkdownInjection.test_manager_message_contains_escaped_link` | method | 105 | @pytest.mark.asyncio
+| `TestSQLInjection` | class | 21 |  |
+| `TestSQLInjection.test_sql_injection_stored_as_is` | method | 24 | async test_sql_injection_stored_as_is(self, mock_db_session) |
+| `TestSQLInjection.test_sql_injection_in_delivery_email_stored_as_is` | method | 57 | async test_sql_injection_in_delivery_email_stored_as_is(self, mock_db_session) |
+| `TestMarkdownInjection` | class | 78 |  |
+| `TestMarkdownInjection.test_sanitize_for_telegram_escapes_markdown_link` | method | 81 | test_sanitize_for_telegram_escapes_markdown_link(self) |
+| `TestMarkdownInjection.test_sanitize_for_telegram_escapes_all_special_chars` | method | 93 | test_sanitize_for_telegram_escapes_all_special_chars(self) |
+| `TestMarkdownInjection.test_manager_message_contains_escaped_link` | method | 104 | @pytest.mark.asyncio
 async test_manager_message_contains_escaped_link(self, monkeypatch) |
-| `TestLongInput` | class | 180 |  |
-| `TestLongInput.test_sanitize_for_telegram_truncates_10000_chars` | method | 183 | test_sanitize_for_telegram_truncates_10000_chars(self) |
-| `TestLongInput.test_validate_field_value_rejects_10000_chars` | method | 194 | test_validate_field_value_rejects_10000_chars(self) |
-| `TestLongInput.test_truncate_for_storage_caps_at_db_column_size` | method | 207 | test_truncate_for_storage_caps_at_db_column_size(self) |
-| `TestDeliveryAndFastOrderSanitization` | class | 214 |  |
-| `TestDeliveryAndFastOrderSanitization.test_delivery_fields_stored_capped_but_not_escaped` | method | 217 | test_delivery_fields_stored_capped_but_not_escaped(self, mock_db_session) |
-| `TestDeliveryAndFastOrderSanitization.test_fast_order_text_is_sanitized` | method | 244 | test_fast_order_text_is_sanitized(self) |
+| `TestLongInput` | class | 179 |  |
+| `TestLongInput.test_sanitize_for_telegram_truncates_10000_chars` | method | 182 | test_sanitize_for_telegram_truncates_10000_chars(self) |
+| `TestLongInput.test_validate_field_value_rejects_10000_chars` | method | 193 | test_validate_field_value_rejects_10000_chars(self) |
+| `TestLongInput.test_truncate_for_storage_caps_at_db_column_size` | method | 206 | test_truncate_for_storage_caps_at_db_column_size(self) |
+| `TestDeliveryAndFastOrderSanitization` | class | 213 |  |
+| `TestDeliveryAndFastOrderSanitization.test_delivery_fields_stored_capped_but_not_escaped` | method | 216 | test_delivery_fields_stored_capped_but_not_escaped(self, mock_db_session) |
+| `TestDeliveryAndFastOrderSanitization.test_fast_order_text_is_sanitized` | method | 243 | test_fast_order_text_is_sanitized(self) |
 
 ### Docstrings
 
-#### `TestSQLInjection` (class, line 22)
+#### `TestSQLInjection` (class, line 21)
 
 Verify SQL-injection payloads are stored unchanged and never executed.
 
-#### `test_sql_injection_stored_as_is` (method, line 25)
+#### `test_sql_injection_stored_as_is` (method, line 24)
 
 A DROP TABLE attempt must be saved as plain text, not executed.
 
-#### `test_sql_injection_in_delivery_email_stored_as_is` (method, line 58)
+#### `test_sql_injection_in_delivery_email_stored_as_is` (method, line 57)
 
 A crafted email field with SQL syntax is stored without execution.
 
-#### `TestMarkdownInjection` (class, line 79)
+#### `TestMarkdownInjection` (class, line 78)
 
 Verify Markdown links and formatting are neutralised for the manager.
 
-#### `test_sanitize_for_telegram_escapes_markdown_link` (method, line 82)
+#### `test_sanitize_for_telegram_escapes_markdown_link` (method, line 81)
 
 [click](http://evil.com) must become plain text, not a link.
 
-#### `test_sanitize_for_telegram_escapes_all_special_chars` (method, line 94)
+#### `test_sanitize_for_telegram_escapes_all_special_chars` (method, line 93)
 
 All Markdown special characters are backslash-escaped.
 
-#### `test_manager_message_contains_escaped_link` (method, line 105)
+#### `test_manager_message_contains_escaped_link` (method, line 104)
 
 The manager notification must not contain a clickable link.
 
-#### `TestLongInput` (class, line 180)
+#### `TestLongInput` (class, line 179)
 
 Verify very long input is truncated or rejected without crashing.
 
-#### `test_sanitize_for_telegram_truncates_10000_chars` (method, line 183)
+#### `test_sanitize_for_telegram_truncates_10000_chars` (method, line 182)
 
 10000-char input is truncated to the sanitizer limit.
 
-#### `test_validate_field_value_rejects_10000_chars` (method, line 194)
+#### `test_validate_field_value_rejects_10000_chars` (method, line 193)
 
 Field validation rejects input longer than the field max length.
 
-#### `test_truncate_for_storage_caps_at_db_column_size` (method, line 207)
+#### `test_truncate_for_storage_caps_at_db_column_size` (method, line 206)
 
 truncate_for_storage never returns more than the column size.
 
-#### `TestDeliveryAndFastOrderSanitization` (class, line 214)
+#### `TestDeliveryAndFastOrderSanitization` (class, line 213)
 
 Verify user-controlled values are sanitized before forwarding.
 
-#### `test_delivery_fields_stored_capped_but_not_escaped` (method, line 217)
+#### `test_delivery_fields_stored_capped_but_not_escaped` (method, line 216)
 
 Delivery values are stored unchanged (length-capped); escaping happens
 later in utils.router when composing the manager message.
 
-#### `test_fast_order_text_is_sanitized` (method, line 244)
+#### `test_fast_order_text_is_sanitized` (method, line 243)
 
 Fast-order free text is sanitized before forwarding to the manager.
 
@@ -4658,14 +4651,14 @@ Usage
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `test_telegram_api_dns_resolves` | function | 53 | @pytest.mark.skip()
+| `test_telegram_api_dns_resolves` | function | 54 | @pytest.mark.skip()
 test_telegram_api_dns_resolves() -> None |
-| `test_telegram_getme` | function | 93 | @pytest.mark.asyncio
+| `test_telegram_getme` | function | 94 | @pytest.mark.asyncio
 async test_telegram_getme(request: pytest.FixtureRequest, telegram_available: bool) -> None |
 
 ### Docstrings
 
-#### `test_telegram_api_dns_resolves` (function, line 53)
+#### `test_telegram_api_dns_resolves` (function, line 54)
 
 Verify that ``api.telegram.org`` resolves to at least one IP address.
 
@@ -4679,7 +4672,7 @@ session-scoped ``telegram_available`` fixture reuses the same
 ``_telegram_api_reachable()`` helper and records the result for every
 other test in the suite.
 
-#### `test_telegram_getme` (function, line 93)
+#### `test_telegram_getme` (function, line 94)
 
 Optional smoke test: call ``getMe`` on the real Bot API.
 
@@ -5351,12 +5344,12 @@ and sanitization against SQL injection, XSS and other malicious payloads.
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
 | `_get_config` | function | 116 | _get_config() |
-| `ValidationResult` | class | 133 | @dataclass
+| `ValidationResult` | class | 130 | @dataclass
  |
-| `sanitize_text` | function | 147 | sanitize_text(value: str) -> str |
-| `has_malicious_patterns` | function | 159 | has_malicious_patterns(value: str) -> Optional[str] |
-| `validate_field_value` | function | 191 | validate_field_value(value: str, field_type: str, max_length: Optional[int], field_name: str, choices: Optional[list], min_value: Optional[int], max_value: Optional[int]) -> ValidationResult |
-| `_get_default_max_length` | function | 358 | _get_default_max_length(field_type: str) -> int |
+| `sanitize_text` | function | 144 | sanitize_text(value: str) -> str |
+| `has_malicious_patterns` | function | 156 | has_malicious_patterns(value: str) -> Optional[str] |
+| `validate_field_value` | function | 188 | validate_field_value(value: str, field_type: str, max_length: Optional[int], field_name: str, choices: Optional[list], min_value: Optional[int], max_value: Optional[int]) -> ValidationResult |
+| `_get_default_max_length` | function | 355 | _get_default_max_length(field_type: str) -> int |
 
 ### Docstrings
 
@@ -5364,7 +5357,7 @@ and sanitization against SQL injection, XSS and other malicious payloads.
 
 Lazy-import business config constants.
 
-#### `ValidationResult` (class, line 133)
+#### `ValidationResult` (class, line 130)
 
 Result of a field validation.
 
@@ -5373,7 +5366,7 @@ Attributes:
     error_message: Human-readable error description (empty if valid).
     sanitized_value: Cleaned value safe for storage.
 
-#### `sanitize_text` (function, line 147)
+#### `sanitize_text` (function, line 144)
 
 Remove leading/trailing whitespace and normalize internal whitespace.
 
@@ -5383,7 +5376,7 @@ Args:
 Returns:
     Cleaned string.
 
-#### `has_malicious_patterns` (function, line 159)
+#### `has_malicious_patterns` (function, line 156)
 
 Check if the value contains malicious patterns.
 
@@ -5393,7 +5386,7 @@ Args:
 Returns:
     A description of the first malicious pattern found, or *None* if safe.
 
-#### `validate_field_value` (function, line 191)
+#### `validate_field_value` (function, line 188)
 
 Validate a single field value for type, length and malicious content.
 
@@ -5410,7 +5403,7 @@ Args:
 Returns:
     A :class:`ValidationResult` with the outcome.
 
-#### `_get_default_max_length` (function, line 358)
+#### `_get_default_max_length` (function, line 355)
 
 Return the default max length for a field type based on DB column sizes.
 
