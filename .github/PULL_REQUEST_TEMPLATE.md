@@ -1,14 +1,8 @@
----
-name: Pull Request
-about: Submit a feature, fix, or infrastructure change
-title: "[FEAT/FIX/CHORE]: "
----
-
 ## Summary
 
 <!-- One-liner: what does this PR do and why? -->
 
-Closes: #ISSUE
+Closes: https://github.com/fishsauceenjoyer/ai-pipeline-board/issues/ISSUE_NUMBER
 
 ## What's Changed
 
@@ -16,17 +10,19 @@ Closes: #ISSUE
 
 - [ ] Feature / fix implementation
 - [ ] Tests added / updated (name the files)
-- [ ] Prompt / documentation updates (which files)
-- [ ] CI / infra changes (which workflows or configs)
+- [ ] Documentation / rules updates (`README.md`, `docs/`, `.clinerules`)
+- [ ] CI / infra changes (`.github/workflows/`, `.pre-commit-config.yaml`)
 
 ## Checklist
 
-- [ ] `uv run python -m pytest --no-cov` passes (GREEN)
-- [ ] `uv run black --check .` passes
-- [ ] `uv run flake8 .` passes
-- [ ] `uv run mypy --explicit-package-bases --exclude '^tests/' .` passes
-- [ ] **Аудит безопасности:** Команда `uv run bandit -r handlers/ db/ utils/ data/ services/` не обнаружила уязвимостей.
-- [ ] Docs updated (README, docs/) if behavior changed
+- [ ] `.venv\Scripts\python.exe -m pytest -q` passes (GREEN)
+- [ ] `.venv\Scripts\python.exe -m black --check .` passes
+- [ ] `.venv\Scripts\python.exe -m isort --check-only .` passes
+- [ ] `.venv\Scripts\python.exe -m flake8 .` passes
+- [ ] `.venv\Scripts\python.exe -m mypy --explicit-package-bases --exclude '^tests/' .` passes
+- [ ] `.venv\Scripts\python.exe -m bandit -r handlers/ db/ utils/ data/ services/ fsm/ keyboards/ templates/ -f txt` reports no issues
+- [ ] `.venv\Scripts\python.exe scripts/generate_project_map.py --check` passes (`.project-map/` is up to date)
+- [ ] Docs updated (`README.md`, `docs/`) if structure or behavior changed
 
 ## Notes for Reviewers
 
