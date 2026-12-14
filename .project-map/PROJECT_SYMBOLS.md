@@ -716,6 +716,13 @@ Relationships:
     - Linked to an order via *order_id*.
     - Document type references :class:`DocumentType.code`.
 
+## `debug_skip.py`
+
+| Symbol | Type | Line | Signature |
+|--------|------|------|-----------|
+
+### Docstrings
+
 ## `fsm/states.py`
 
 > FSM состояния (Finite State Machine) для управления диалогами бота.
@@ -1730,17 +1737,17 @@ Usage:
 
 | Symbol | Type | Line | Signature |
 |--------|------|------|-----------|
-| `iter_files` | function | 61 | iter_files() -> list[Path] |
-| `scan_file` | function | 75 | scan_file(path: Path) -> dict[(str, list[tuple[(int, str)]])] |
-| `main` | function | 93 | main() -> None |
+| `iter_files` | function | 69 | iter_files() -> list[Path] |
+| `scan_file` | function | 87 | scan_file(path: Path) -> dict[(str, list[tuple[(int, str)]])] |
+| `main` | function | 105 | main() -> None |
 
 ### Docstrings
 
-#### `iter_files` (function, line 61)
+#### `iter_files` (function, line 69)
 
 Collect all project files eligible for scanning.
 
-#### `scan_file` (function, line 75)
+#### `scan_file` (function, line 87)
 
 Return {keyword: [(line_no, line_text), ...]} for one file.
 

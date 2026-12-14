@@ -16,9 +16,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT_PATH = ROOT / "docs" / "PD_AUDIT.md"
+REPORT_PATH_REL = REPORT_PATH.relative_to(ROOT).as_posix()
 
 # Keywords to search (word-boundary aware to avoid false positives like
 # "running" matching "inn").
+
+# Individual files that must never be scanned (relative to ROOT, posix style).
+SKIP_FILES = {
+    "docs/PD_AUDIT.md",
+}
+
 EN_PATTERN = re.compile(
     r"\b(passport_number|passport|snils|date_of_birth|place_of_birth|inn|"
     r"address|registration)\b",
@@ -41,6 +48,7 @@ SKIP_DIRS = {
     "node_modules",
     ".idea",
     ".vscode",
+    ".project-map",
 }
 
 EXTENSIONS = {
@@ -62,11 +70,15 @@ def iter_files() -> list[Path]:
     """Collect all project files eligible for scanning."""
     files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [
-            d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")
-        ]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for name in filenames:
             path = Path(dirpath) / name
+            try:
+                rel = path.relative_to(ROOT).as_posix()
+            except ValueError:
+                continue
+            if rel in SKIP_FILES:
+                continue
             if path.suffix.lower() in EXTENSIONS:
                 files.append(path)
     return sorted(files)

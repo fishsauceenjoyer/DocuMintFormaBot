@@ -139,7 +139,7 @@
     {
       "path": "docs/PD_AUDIT.md",
       "is_python": false,
-      "size_bytes": 43317
+      "size_bytes": 12555
     },
     {
       "path": "docs/README.md",
@@ -289,7 +289,7 @@
     {
       "path": "scripts/pd_audit_search.py",
       "is_python": true,
-      "size_bytes": 4846
+      "size_bytes": 5199
     },
     {
       "path": "scripts/run_mutations.py",
@@ -1228,6 +1228,15 @@
       "signature": "__repr__(self)",
       "docstring": null,
       "parent": "OrderItem"
+    },
+    {
+      "name": "debug_skip.py",
+      "kind": "module",
+      "file": "debug_skip.py",
+      "line": 1,
+      "signature": null,
+      "docstring": null,
+      "parent": null
     },
     {
       "name": "fsm/states.py",
@@ -2322,7 +2331,7 @@
       "name": "iter_files",
       "kind": "function",
       "file": "scripts/pd_audit_search.py",
-      "line": 61,
+      "line": 69,
       "signature": "iter_files() -> list[Path]",
       "docstring": "Collect all project files eligible for scanning.",
       "parent": null
@@ -2331,7 +2340,7 @@
       "name": "scan_file",
       "kind": "function",
       "file": "scripts/pd_audit_search.py",
-      "line": 75,
+      "line": 87,
       "signature": "scan_file(path: Path) -> dict[(str, list[tuple[(int, str)]])]",
       "docstring": "Return {keyword: [(line_no, line_text), ...]} for one file.",
       "parent": null
@@ -2340,7 +2349,7 @@
       "name": "main",
       "kind": "function",
       "file": "scripts/pd_audit_search.py",
-      "line": 93,
+      "line": 105,
       "signature": "main() -> None",
       "docstring": null,
       "parent": null
