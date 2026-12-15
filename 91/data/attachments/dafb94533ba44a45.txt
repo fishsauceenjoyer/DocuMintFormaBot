@@ -1,0 +1,1 @@
+INFO     utils.middleware:middleware.py:88 Message from @testuser (ID: 123): [text redacted]

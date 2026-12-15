@@ -1,0 +1,1 @@
+INFO  [utils.middleware] Message from @testuser (ID: 123): [text redacted]

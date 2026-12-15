@@ -1,0 +1,2 @@
+INFO     alembic.runtime.migration:migration.py:211 Context impl SQLiteImpl.
+INFO     alembic.runtime.migration:migration.py:214 Will assume non-transactional DDL.
