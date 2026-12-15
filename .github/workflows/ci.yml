@@ -74,12 +74,12 @@ jobs:
 
       - name: 📁 Checkout ветки gh-pages для истории Allure
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         uses: actions/checkout@v5
         with:
           ref: gh-pages
           path: gh-pages
           fetch-depth: 0
-          continue-on-error: true
           # continue-on-error: true intentional for first-run (gh-pages branch may not exist yet).
           # On PRs/other branches step is skipped entirely via if condition.
           # cp error in action logs provides visibility into history restoration result.
