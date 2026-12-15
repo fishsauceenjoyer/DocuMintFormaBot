@@ -149,6 +149,7 @@ Key principles:
 | Type checking | `mypy` | `--explicit-package-bases --exclude '^tests/' .` |
 | Security audit | `bandit` | `bandit -r . -f txt` |
 | Tests | 440+ tests | `pytest`, `pytest-asyncio`, `pytest-cov`; offline mocks by default |
+| Coverage baseline | 74% (`pytest-cov`) | Recorded as baseline only — **not** a quality gate. No `fail_under` configured; any `fail_under` requires per-module risk analysis (ai-pipeline-board#9). |
 | PD audit | `docs/PD_AUDIT.md` | Personal-data audit per 152-ФЗ "О персональных данных" |
 | Repository map | `.project-map/`, `scripts/generate_project_map.py` | Auto-generated tree, symbols, and JSON map; regenerated on each commit |
 | Allure reports | `allure-pytest` | Test reports generated after each CI run |
