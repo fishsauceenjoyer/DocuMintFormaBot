@@ -489,13 +489,14 @@ async def init_default_document_types(db: AsyncSession):
 
 async def init_db():
     """
-    Полная инициализация базы данных: создание таблиц и наполнение данными.
+    Инициализация базы данных: наполнение данными.
 
-    Выполняется при первом запуске для создания структуры БД
-    и добавления стандартных типов документов.
+    Структура БД должна быть создана Alembic-миграциями
+    (``alembic upgrade head``) *перед* вызовом этой функции.
+    ``init_db`` добавляет только стандартные типы документов.
+
+    Вызывается из ``main()`` при старте бота.
     """
-    async with async_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
     async with AsyncSessionLocal() as db:
         await init_default_document_types(db)
 

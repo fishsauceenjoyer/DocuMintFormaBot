@@ -4,6 +4,13 @@ Uses an in-memory SQLite database created by the mock_db_session fixture.
 All tests are async (SQLAlchemy async operations).
 """
 
+import importlib
+from pathlib import Path
+
+import pytest
+from alembic import command
+from alembic.config import Config as AlembicConfig
+
 from tests.fixtures.db_fixtures import mock_db_session  # noqa: F401
 
 
@@ -298,3 +305,66 @@ class TestInitDB:
 
         types = await get_all_document_types(mock_db_session)
         assert len(types) >= 3
+
+    @pytest.mark.asyncio
+    async def test_init_db_works_on_alembic_migrated_schema(self, tmp_path, monkeypatch):  # noqa: F811
+        """
+        Verify that ``init_db`` + ``create_user`` works on a schema built
+        exclusively via ``alembic upgrade head`` (Issue #7 regression test).
+
+        Regression: before the alignment migration (issue #5) every ORM INSERT
+        sent columns (``users.language``) that the migration chain never created
+        and failed with ``OperationalError: no such column``.
+        """
+        # Build a temporary SQLite DB using only alembic upgrade head
+        db_url = f"sqlite:///{tmp_path / 'alembic_schema_test.db'}"
+
+        # Patch DATABASE_URL before reloading crud
+        import config as app_config
+
+        monkeypatch.setattr(app_config, "DATABASE_URL", db_url)
+
+        # Reload db.crud so its module-level engine picks up the new URL
+        import db.crud as crud_module
+        importlib.reload(crud_module)
+
+        # Run Alembic migrations against the test database
+        # Use alembic.ini from the project root (env.py reads config.DATABASE_URL)
+        # Explicitly set script_location to ensure Alembic finds the migration files
+        # test_crud.py is at .../tests/test_crud.py, so parents[1] = .../DocuMintFormaBot/
+        alembic_cfg = AlembicConfig(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+        alembic_cfg.set_main_option("sqlalchemy.url", db_url)
+        # Ensure script_location is set (may be needed when URL is overridden)
+        if not alembic_cfg.get_main_option("script_location"):
+            alembic_cfg.set_main_option("script_location", str(Path(__file__).resolve().parents[1] / "migrations"))
+        command.upgrade(alembic_cfg, "head")
+
+        # Build an async session factory bound to the freshly-migrated test DB
+        from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+        engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'alembic_schema_test.db'}")
+        TestSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+
+        # Patch the AsyncSessionLocal used by handlers and crud
+        import handlers.order as order_module
+        monkeypatch.setattr(order_module, "AsyncSessionLocal", TestSessionLocal)
+
+        # Also patch db.crud.AsyncSessionLocal
+        monkeypatch.setattr(crud_module, "AsyncSessionLocal", TestSessionLocal)
+
+        # Now run init_db — it should NOT call create_all, only seed document types
+        from db.crud import init_db, create_user
+
+        await init_db()
+
+        # Verify: create_user should succeed on the Alembic-only schema
+        async with TestSessionLocal() as db:
+            user = await create_user(db, username="alem_init", chat_id=999, role="user")
+            assert user.username == "alem_init"
+            assert user.chat_id == 999
+            assert user.role == "user"
+            # Language should default to 'en' (set by migration, not create_all)
+            assert user.language == "en"
+
+        # Cleanup
+        await engine.dispose()
