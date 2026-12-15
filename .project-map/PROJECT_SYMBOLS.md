@@ -2765,6 +2765,43 @@ Tests for back_keyboard function.
 
 Verify back keyboard has one back button.
 
+## `tests/test_ci_gates.py`
+
+> CI test-gate verification for issue #9.
+
+Covers the acceptance criteria of
+https://github.com/fishsauceenjoyer/ai-pipeline-board/issues/9:
+- reproducible, documented test command;
+- collection and skip/xfail behaviour verified;
+- coverage baseline (74%) recorded as baseline, not a quality gate;
+- no fail_under introduced without per-module risk analysis.
+
+| Symbol | Type | Line | Signature |
+|--------|------|------|-----------|
+| `_run_pytest` | function | 30 | _run_pytest(args: list[str]) -> subprocess.CompletedProcess |
+| `TestCiGates` | class | 40 |  |
+| `TestCiGates.test_suite_collects_without_errors` | method | 41 | test_suite_collects_without_errors(self) |
+| `TestCiGates.test_skip_and_xfail_markers_are_present` | method | 49 | test_skip_and_xfail_markers_are_present(self) |
+| `TestCiGates.test_coverage_is_baseline_not_quality_gate` | method | 59 | test_coverage_is_baseline_not_quality_gate(self) |
+
+### Docstrings
+
+#### `_run_pytest` (function, line 30)
+
+Run pytest in the project root with addopts reset for reproducibility.
+
+#### `test_suite_collects_without_errors` (method, line 41)
+
+The documented test command must collect the whole suite cleanly.
+
+#### `test_skip_and_xfail_markers_are_present` (method, line 49)
+
+skip/xfail behaviour exists in the suite (verified, not just asserted).
+
+#### `test_coverage_is_baseline_not_quality_gate` (method, line 59)
+
+Coverage (74% baseline) is not enforced as a quality gate: no fail_under.
+
 ## `tests/test_config.py`
 
 > Tests for configuration module.

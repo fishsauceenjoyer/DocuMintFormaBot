@@ -294,7 +294,7 @@
     {
       "path": "README.md",
       "is_python": false,
-      "size_bytes": 14801
+      "size_bytes": 15003
     },
     {
       "path": "scripts/check_db.py",
@@ -400,6 +400,11 @@
       "path": "tests/test_buttons.py",
       "is_python": true,
       "size_bytes": 6659
+    },
+    {
+      "path": "tests/test_ci_gates.py",
+      "is_python": true,
+      "size_bytes": 2398
     },
     {
       "path": "tests/test_config.py",
@@ -4128,6 +4133,60 @@
       "signature": "test_back_keyboard_has_back_button(self)",
       "docstring": "Verify back keyboard has one back button.",
       "parent": "TestBackKeyboard"
+    },
+    {
+      "name": "tests/test_ci_gates.py",
+      "kind": "module",
+      "file": "tests/test_ci_gates.py",
+      "line": 1,
+      "signature": null,
+      "docstring": "CI test-gate verification for issue #9.\n\nCovers the acceptance criteria of\nhttps://github.com/fishsauceenjoyer/ai-pipeline-board/issues/9:\n- reproducible, documented test command;\n- collection and skip/xfail behaviour verified;\n- coverage baseline (74%) recorded as baseline, not a quality gate;\n- no fail_under introduced without per-module risk analysis.",
+      "parent": null
+    },
+    {
+      "name": "_run_pytest",
+      "kind": "function",
+      "file": "tests/test_ci_gates.py",
+      "line": 30,
+      "signature": "_run_pytest(args: list[str]) -> subprocess.CompletedProcess",
+      "docstring": "Run pytest in the project root with addopts reset for reproducibility.",
+      "parent": null
+    },
+    {
+      "name": "TestCiGates",
+      "kind": "class",
+      "file": "tests/test_ci_gates.py",
+      "line": 40,
+      "signature": "",
+      "docstring": null,
+      "parent": null
+    },
+    {
+      "name": "test_suite_collects_without_errors",
+      "kind": "method",
+      "file": "tests/test_ci_gates.py",
+      "line": 41,
+      "signature": "test_suite_collects_without_errors(self)",
+      "docstring": "The documented test command must collect the whole suite cleanly.",
+      "parent": "TestCiGates"
+    },
+    {
+      "name": "test_skip_and_xfail_markers_are_present",
+      "kind": "method",
+      "file": "tests/test_ci_gates.py",
+      "line": 49,
+      "signature": "test_skip_and_xfail_markers_are_present(self)",
+      "docstring": "skip/xfail behaviour exists in the suite (verified, not just asserted).",
+      "parent": "TestCiGates"
+    },
+    {
+      "name": "test_coverage_is_baseline_not_quality_gate",
+      "kind": "method",
+      "file": "tests/test_ci_gates.py",
+      "line": 59,
+      "signature": "test_coverage_is_baseline_not_quality_gate(self)",
+      "docstring": "Coverage (74% baseline) is not enforced as a quality gate: no fail_under.",
+      "parent": "TestCiGates"
     },
     {
       "name": "tests/test_config.py",
@@ -10600,6 +10659,43 @@
       "level": 0,
       "file": "tests/test_buttons.py",
       "line": 12
+    },
+    {
+      "from": "__future__",
+      "import": "annotations",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_ci_gates.py",
+      "line": 11
+    },
+    {
+      "from": null,
+      "import": "subprocess",
+      "alias": null,
+      "file": "tests/test_ci_gates.py",
+      "line": 13
+    },
+    {
+      "from": null,
+      "import": "sys",
+      "alias": null,
+      "file": "tests/test_ci_gates.py",
+      "line": 14
+    },
+    {
+      "from": "pathlib",
+      "import": "Path",
+      "alias": null,
+      "level": 0,
+      "file": "tests/test_ci_gates.py",
+      "line": 15
+    },
+    {
+      "from": null,
+      "import": "pytest",
+      "alias": null,
+      "file": "tests/test_ci_gates.py",
+      "line": 17
     },
     {
       "from": null,
