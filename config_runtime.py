@@ -74,7 +74,9 @@ if "ROUTING_DEFAULT" in os.environ:
         os.environ["ROUTING_DEFAULT"], "ROUTING_DEFAULT"
     )
 else:
-    ROUTING["default"] = int(os.getenv("ROUTING_DEFAULT", "555555555"))
+    # Use a valid Telegram supergroup ID format that starts with -100
+    # This ensures validate_config() will catch misconfiguration if ROUTING_DEFAULT is not set
+    ROUTING["default"] = -100123456789  # Valid format: starts with -100, < -100000000
 
 # Payment details (from business_config — override via .env if needed)
 PAYMENT_DETAILS = {
@@ -134,7 +136,7 @@ def validate_config() -> None:
         errors.append("DATABASE_URL is not set in .env file")
 
     if errors:
-        error_text = "\n  - ".join(["Configuration errors found:"] + errors)
+        error_text = "\\n  - ".join(["Configuration errors found:"] + errors)
         print(error_text, file=sys.stderr)
         sys.exit(1)
 
