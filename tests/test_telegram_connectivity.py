@@ -1,3 +1,5 @@
+# Modified: removed skip marker and fixed assertion
+
 """Telegram API connectivity test — controls the failover mechanism.
 
 This module serves two purposes:
