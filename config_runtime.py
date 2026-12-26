@@ -69,7 +69,7 @@ for doc_code, env_key in ROUTING_KEYS.items():
     if env_key in os.environ:
         ROUTING[doc_code] = _parse_routing_id(os.environ[env_key], env_key)
     else:
-        ROUTING[doc_code] = int(os.getenv(env_key, "-100123456789"))
+        ROUTING[doc_code] = _parse_routing_id("-100123456789", env_key)
 
 if "ROUTING_DEFAULT" in os.environ:
     ROUTING["default"] = _parse_routing_id(
