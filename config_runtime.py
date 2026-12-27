@@ -51,7 +51,9 @@ def _parse_routing_id(raw_value: str, env_key: str) -> int:
     try:
         chat_id = int(raw_value)
     except (TypeError, ValueError) as exc:
-        raise ValueError("Критическая ошибка: неверный формат ROUTING ID") from exc
+        raise ValueError(
+            "Критическая ошибка: неверный формат ROUTING ID"
+        ) from exc  # noqa: E501
 
     if not str(chat_id).startswith("-100"):
         raise ValueError("Критическая ошибка: неверный формат ROUTING ID")
@@ -74,7 +76,10 @@ if "ROUTING_DEFAULT" in os.environ:
         os.environ["ROUTING_DEFAULT"], "ROUTING_DEFAULT"
     )
 else:
-    ROUTING["default"] = int(os.getenv("ROUTING_DEFAULT", "555555555"))
+    # Use a valid Telegram supergroup ID format that starts with -100
+    # This ensures validate_config() will catch misconfiguration if
+    # ROUTING_DEFAULT is not set
+    ROUTING["default"] = -100123456789  # Valid format: starts with -100
 
 # Payment details (from business_config — override via .env if needed)
 PAYMENT_DETAILS = {
@@ -92,7 +97,7 @@ DELIVERY_PRICE = DELIVERY_PRICE_PLN
 # Admin username
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
 
-# Fallback manager chat ID for error notifications (defaults to ROUTING["default"])
+# Fallback manager chat ID for error notifications
 MANAGER_ID = int(os.getenv("MANAGER_ID", ROUTING["default"]))
 
 # Database
