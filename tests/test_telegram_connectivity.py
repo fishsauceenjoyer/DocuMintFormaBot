@@ -66,9 +66,14 @@ def test_telegram_api_dns_resolves() -> None:
     reachable = _telegram_api_reachable()
     token_ok = _bot_token_available()
 
+    # The probe validates that the reachability check itself works and
+    # returns a boolean.  It never fails offline — it only logs the outcome
+    # so that downstream tests can fall back to mocks when the API is
+    # unreachable.  The real behavioral contract is enforced by the
+    # session-scoped ``telegram_available`` fixture in conftest.py.
+    assert isinstance(reachable, bool)
+
     # Record reachability for the session-scoped fixture (side-effect).
-    # The test never fails offline — it only logs the outcome so that
-    # downstream tests can fall back to mocks when the API is unreachable.
     if not reachable:
         logger.info(
             "Telegram API is NOT reachable — all tests will use mocks. "
@@ -123,3 +128,115 @@ async def test_telegram_getme(
         logger.info("Live Telegram API check passed: bot @%s", me.username)
     finally:
         await bot.session.close()
+
+
+# ── Failover behavior tests (no real network) ───────────────────────────
+
+
+class TestBotTokenAvailable:
+    """Tests for _bot_token_available() — no network calls."""
+
+    def test_missing_token_returns_false(self, monkeypatch):
+        """Отсутствующий BOT_TOKEN → False."""
+        import os
+
+        monkeypatch.setattr(os, "getenv", lambda key, default="": "")
+        assert _bot_token_available() is False
+
+    def test_placeholder_token_returns_false(self, monkeypatch):
+        """Placeholder-токен → False (не считается валидным)."""
+        import os
+
+        monkeypatch.setattr(
+            os,
+            "getenv",
+            lambda key, default="": "your_bot_token_here",
+        )
+        assert _bot_token_available() is False
+
+    def test_valid_token_returns_true(self, monkeypatch):
+        """Реальный токен → True."""
+        import os
+
+        monkeypatch.setattr(
+            os,
+            "getenv",
+            lambda key, default="": "123456789:ABCdefGHIjklMNOpqrsTUVwxyz",
+        )
+        assert _bot_token_available() is True
+
+
+class TestTelegramApiReachable:
+    """Tests for _telegram_api_reachable() — no real network calls."""
+
+    def test_dns_failure_returns_false(self, monkeypatch):
+        """Ошибка DNS-резолвинга → False (failover на mocks)."""
+        import socket
+
+        import conftest
+
+        def mock_getaddrinfo(*args, **kwargs):
+            raise socket.gaierror("DNS resolution failed")
+
+        monkeypatch.setattr(socket, "getaddrinfo", mock_getaddrinfo)
+        assert conftest._telegram_api_reachable() is False
+
+    def test_connection_refused_returns_false(self, monkeypatch):
+        """TCP connection refused → False (failover на mocks)."""
+        import socket
+
+        import conftest
+
+        class MockSocket:
+            def settimeout(self, timeout):
+                pass
+
+            def connect(self, addr):
+                raise ConnectionRefusedError("Connection refused")
+
+            def close(self):
+                pass
+
+        mock_addrinfo = [
+            (
+                socket.AF_INET,
+                socket.SOCK_STREAM,
+                6,
+                "",
+                ("127.0.0.1", 443),
+            )
+        ]
+
+        monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: mock_addrinfo)
+        monkeypatch.setattr(socket, "socket", lambda *a, **k: MockSocket())
+        assert conftest._telegram_api_reachable() is False
+
+    def test_successful_connection_returns_true(self, monkeypatch):
+        """Успешное TCP-соединение → True."""
+        import socket
+
+        import conftest
+
+        class MockSocket:
+            def settimeout(self, timeout):
+                pass
+
+            def connect(self, addr):
+                pass
+
+            def close(self):
+                pass
+
+        mock_addrinfo = [
+            (
+                socket.AF_INET,
+                socket.SOCK_STREAM,
+                6,
+                "",
+                ("127.0.0.1", 443),
+            )
+        ]
+
+        monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: mock_addrinfo)
+        monkeypatch.setattr(socket, "socket", lambda *a, **k: MockSocket())
+        assert conftest._telegram_api_reachable() is True
